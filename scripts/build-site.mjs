@@ -263,6 +263,27 @@ async function build(directory = '.') {
       if (directory === '.' && entry.name === 'index.html') page = enhanceHomePage(page);
       if (directory === '.' && entry.name === 'biografia.html') page = enhanceBiography(page);
       if (directory === '.' && entry.name === 'libros.html') page = enhanceBooks(page);
+      // Keep public editorial pages discoverable without restoring the hidden Blog menu tab.
+      if (directory === '.' && ['index.html','biografia.html','libros.html'].includes(entry.name)) {
+        page = page.replace(/<\/footer>/i, '<p><a href="/blog.html">Artículos y reflexiones de Aris Gómez</a> · <a href="/prensa-archivo.html">Archivo de publicaciones en prensa</a></p></footer>');
+      }
+      if (directory === '.' && /^articulo[1-6]\.html$/.test(entry.name)) {
+        const related = [
+          ['articulo1.html','Cómo transformar el dolor en fortaleza'],
+          ['articulo2.html','Aprender a perdonar para avanzar'],
+          ['articulo3.html','La importancia de reconstruir la autoestima'],
+          ['articulo4.html','Mi experiencia tras la Operación Manguera y el Caso Torbe'],
+          ['articulo5.html','De la oscuridad a la libertad: el origen de mi historia'],
+          ['articulo6.html','Reconstruirse después de una relación destructiva']
+        ];
+        const links = related.filter(([file]) => file !== entry.name).map(([file,title]) => '<li><a href="/'+file+'">'+title+'</a></li>').join('');
+        page = page.replace(/<\/article>\s*<\/main>/i, '<section aria-label="Lecturas relacionadas"><h2>Lecturas relacionadas</h2><ul>'+links+'</ul><p><a href="/blog.html">Todos los artículos de Aris Gómez</a></p></section></article></main>');
+        if (!/<meta\s+name=["']robots["']/i.test(page)) page = page.replace(/<\/head>/i, '<meta name="robots" content="index,follow,max-image-preview:large"></head>');
+      }
+      // Normalize only canonical tags for these public pages to match the sitemap.
+      if (directory === '.' && ['libros.html','Relatos.html'].includes(entry.name)) {
+        page = page.replace(/<link\b[^>]*rel=["']canonical["'][^>]*>/gi, '<link rel="canonical" href="https://www.arisgomez.com/'+entry.name+'">');
+      }
       await writeFile(target, page);
     } else {
       await cp(file, target);
