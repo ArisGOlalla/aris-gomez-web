@@ -83,6 +83,9 @@ function enhanceHomePage(html) {
   const at = closingMain !== -1 ? closingMain : (footer ? footer.index : -1);
   if (at === -1) throw new Error('Cannot find the homepage content insertion point');
   let result = html.slice(0, at) + section + html.slice(at);
+  const previousIntro = '<p class="muted">Autora de <em>Aris: de la oscuridad a la libertad</em> y <em>La vida psicológica es un SUGUS</em>. Dos libros que te invitan a explorar tus emociones y a descubrir un camino hacia la libertad.</p>';
+  const currentIntro = '<p class="muted">Escribo sobre la memoria, el silencio y la libertad de volver a decidir. En mis libros conviven el testimonio, la ficción y la reflexión.</p>';
+  result = result.replace(previousIntro, currentIntro);
   const silenceCard = `<section class="coleccion-inicio" id="el-silencio-inicio" aria-labelledby="silencio-inicio-coleccion">
     <div class="coleccion-entrada">
       <p class="kicker">Próximo lanzamiento</p>
