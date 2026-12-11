@@ -245,6 +245,24 @@ body.ag-books-premium{--ag-book-gold:#dfc395;--ag-book-line:rgba(231,204,157,.22
   const intro = '<div class="ag-books-editorial-intro"><p class="ag-books-editorial-kicker">BIBLIOTECA DE AUTORA · ARIS GÓMEZ OLALLA</p><p>Obras que exploran las emociones, la identidad y la libertad. Una selección de publicaciones para descubrir cada historia a tu ritmo.</p></div>';
   if (/<main\b[^>]*>/i.test(result)) result=result.replace(/<main\b[^>]*>/i, tag=>tag+intro);
   else result=result.replace(/<header\b/i, intro+'<header');
+  const silencioCard = `<section class="serie-psicologia" id="el-silencio-del-hombre" aria-labelledby="silencio-coleccion">
+  <div class="serie-cabecera">
+    <p class="kicker">Próximo lanzamiento</p>
+    <h2 id="silencio-coleccion">Ensayo testimonial</h2>
+  </div>
+  <article class="serie-libro" aria-labelledby="silencio-titulo">
+    <div class="serie-portada"><a href="el-silencio-del-hombre.html" aria-label="Ver la ficha de El silencio del hombre"><img src="assets/el-silencio-del-hombre-portada.jpg" width="640" height="960" loading="lazy" decoding="async" alt="Un hombre en sombra se cubre la boca con la mano" style="display:block;width:100%;height:auto;border-radius:6px"></a></div>
+    <div>
+      <h3 id="silencio-titulo">El silencio del hombre</h3>
+      <p>La mente oculta del proxeneta</p>
+      <p>La experiencia de Aris Gómez, dos interludios sobre la trata y quince pausas de reflexión para la lectora.</p>
+      <a class="btn btn-outline" href="el-silencio-del-hombre.html">Leer la sinopsis</a>
+    </div>
+  </article>
+</section>`;
+  const bookMarker = '<section class="serie-psicologia" id="el-poligamo"';
+  if (!result.includes(bookMarker)) throw new Error('Book catalog insertion point not found');
+  result = result.replace(bookMarker, () => silencioCard + '\n' + bookMarker);
   result=result.replace(/<\/head>/i,css+'</head>');
   return result;
 }
