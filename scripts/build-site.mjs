@@ -88,7 +88,7 @@ function enhanceHomePage(html) {
   result = result.replace(previousIntro, currentIntro);
   const silenceCard = `<section class="coleccion-inicio" id="el-silencio-inicio" aria-labelledby="silencio-inicio-coleccion">
     <div class="coleccion-entrada">
-      <p class="kicker">Próximo lanzamiento</p>
+      <p class="kicker">Ya disponible</p>
       <h3 id="silencio-inicio-coleccion">Ensayo testimonial</h3>
       <p>Una puerta abierta no siempre es una salida.</p>
     </div>
@@ -98,6 +98,7 @@ function enhanceHomePage(html) {
         <h4 id="silencio-inicio-titulo">El silencio del hombre</h4>
         <p>La mente oculta del proxeneta</p>
         <a class="btn btn-outline" href="el-silencio-del-hombre.html" aria-label="Ver el libro El silencio del hombre">Ver el libro <span aria-hidden="true">↗</span></a>
+        <a class="btn btn-outline" style="margin-top:8px" href="https://www.amazon.es/dp/B0HVPGCY5S" aria-label="Comprar El silencio del hombre en Amazon">Comprar en Amazon <span aria-hidden="true">↗</span></a>
       </div>
     </article>
   </section>`;
@@ -268,7 +269,7 @@ body.ag-books-premium{--ag-book-gold:#dfc395;--ag-book-line:rgba(231,204,157,.22
   else result=result.replace(/<header\b/i, intro+'<header');
   const silencioCard = `<section class="serie-psicologia" id="el-silencio-del-hombre" aria-labelledby="silencio-coleccion">
   <div class="serie-cabecera">
-    <p class="kicker">Próximo lanzamiento</p>
+    <p class="kicker">Ya disponible</p>
     <h2 id="silencio-coleccion">Ensayo testimonial</h2>
   </div>
   <article class="serie-libro" aria-labelledby="silencio-titulo">
@@ -278,6 +279,7 @@ body.ag-books-premium{--ag-book-gold:#dfc395;--ag-book-line:rgba(231,204,157,.22
       <p>La mente oculta del proxeneta</p>
       <p>La experiencia de Aris Gómez, dos interludios sobre la trata y quince pausas de reflexión para la lectora.</p>
       <a class="btn btn-outline" href="el-silencio-del-hombre.html">Leer la sinopsis</a>
+      <a class="btn btn-outline" style="margin-top:8px" href="https://www.amazon.es/dp/B0HVPGCY5S" aria-label="Comprar El silencio del hombre en Amazon">Comprar en Amazon <span aria-hidden="true">↗</span></a>
     </div>
   </article>
 </section>`;
