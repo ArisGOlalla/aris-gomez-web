@@ -83,6 +83,24 @@ function enhanceHomePage(html) {
   const at = closingMain !== -1 ? closingMain : (footer ? footer.index : -1);
   if (at === -1) throw new Error('Cannot find the homepage content insertion point');
   let result = html.slice(0, at) + section + html.slice(at);
+  const silenceCard = `<section class="coleccion-inicio" id="el-silencio-inicio" aria-labelledby="silencio-inicio-coleccion">
+    <div class="coleccion-entrada">
+      <p class="kicker">Próximo lanzamiento</p>
+      <h3 id="silencio-inicio-coleccion">Ensayo testimonial</h3>
+      <p>Una puerta abierta no siempre es una salida.</p>
+    </div>
+    <article class="libro-secundario" aria-labelledby="silencio-inicio-titulo">
+      <a class="portada-editorial" href="el-silencio-del-hombre.html" aria-label="Ver la ficha de El silencio del hombre"><img src="assets/el-silencio-del-hombre-portada.jpg" width="640" height="960" loading="lazy" decoding="async" alt="Un hombre en sombra se tapa la boca con la mano"></a>
+      <div>
+        <h4 id="silencio-inicio-titulo">El silencio del hombre</h4>
+        <p>La mente oculta del proxeneta</p>
+        <a class="btn btn-outline" href="el-silencio-del-hombre.html" aria-label="Ver el libro El silencio del hombre">Ver el libro <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+  </section>`;
+  const bookMarker = '<section class="coleccion-inicio" aria-labelledby="coleccion-titulo">';
+  if (!result.includes(bookMarker)) throw new Error('Home book catalog insertion point not found');
+  result = result.replace(bookMarker, () => silenceCard + '\n  ' + bookMarker);
   result = result.replace(/<\/head>/i, css + '</head>');
   const seo = 'Aris Gómez, autora y artista: libros, música y trayectoria. Su obra ARIS: De la oscuridad a la libertad cuenta con prólogo de Mabel Lozano.';
   if (/<meta\s+name=["']description["']/i.test(result)) {
