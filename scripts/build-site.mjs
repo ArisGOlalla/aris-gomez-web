@@ -15,6 +15,9 @@ function withoutBlogNavigation(html) {
 
 
 function enhanceHomePage(html) {
+  // Correct the narrative voice and keep the music feature current.
+  html = html.replace("Mi historia de supervivencia y reconstrucción, contada en primera persona.", "Mi historia de supervivencia y reconstrucción, narrada en tercera persona.");
+  html = html.replace("      <p class=\"kicker\">Música · Mis primeros sencillos</p>\n      <h3><a href=\"musica.html#aris-g\">ARIS G</a></h3>\n      <p>«Putito Grillo» y «El ego tiene wifi»: dos canciones en las que llevo al pop urbano el humor y las letras que también me acompañan al escribir.</p>\n      <a class=\"btn btn-outline\" href=\"musica.html#aris-g\">Descubrir mi música <span aria-hidden=\"true\">↗</span></a>", "      <p class=\"kicker\">Música · Nuevo álbum</p>\n      <h3><a href=\"love-frecuency.html\">LOVE FRECUENCY</a></h3>\n      <p>Diez canciones de ARIS G dedicadas al amor y a la conexión con mi pareja, MK MAIK. Letras que escribí pensando en él.</p>\n      <a class=\"btn btn-outline\" href=\"love-frecuency.html\">Descubrir el álbum <span aria-hidden=\"true\">↗</span></a>");
   // An editorial hub rather than another book-feature section.
   const section = `
 <section class="ag-home-signature" aria-labelledby="ag-home-signature-heading">
@@ -90,7 +93,7 @@ function enhanceHomePage(html) {
     <div class="coleccion-entrada">
       <p class="kicker">Ya disponible</p>
       <h3 id="silencio-inicio-coleccion">Ensayo testimonial</h3>
-      <p>Una puerta abierta no siempre es una salida.</p>
+      <p>Un testimonio en primera persona. Una puerta abierta no siempre es una salida.</p>
     </div>
     <article class="libro-secundario" aria-labelledby="silencio-inicio-titulo">
       <a class="portada-editorial" href="el-silencio-del-hombre.html" aria-label="Ver la ficha de El silencio del hombre"><img src="assets/el-silencio-del-hombre-portada.jpg" width="640" height="960" loading="lazy" decoding="async" alt="Un hombre en sombra se tapa la boca con la mano"></a>
@@ -239,6 +242,7 @@ function enhanceBiography(html) {
 
 
 function enhanceBooks(html) {
+  html = html.replace("Mi historia de supervivencia y reconstrucción, contada en primera persona.", "Mi historia de supervivencia y reconstrucción, narrada en tercera persona.");
   // Preserve the full book catalog, imagery, purchase links and existing metadata.
   const css = `<style id="ag-books-premium-design">
 body.ag-books-premium{--ag-book-gold:#dfc395;--ag-book-line:rgba(231,204,157,.22);--ag-book-cream:#f4e9d7;background:radial-gradient(ellipse at 90% 0%,rgba(111,59,107,.22),transparent 42%),linear-gradient(155deg,#07040a 0%,#160b1d 55%,#07040a 100%);color:var(--ag-book-cream)}
@@ -277,7 +281,7 @@ body.ag-books-premium{--ag-book-gold:#dfc395;--ag-book-line:rgba(231,204,157,.22
     <div>
       <h3 id="silencio-titulo">El silencio del hombre</h3>
       <p>La mente oculta del proxeneta</p>
-      <p>La experiencia de Aris Gómez, dos interludios sobre la trata y quince pausas de reflexión para la lectora.</p>
+      <p>La experiencia de Aris Gómez contada en primera persona, dos interludios sobre la trata y quince pausas de reflexión para la lectora.</p>
       <a class="btn btn-outline" href="el-silencio-del-hombre.html">Leer la sinopsis</a>
       <a class="btn btn-outline" style="margin-top:8px" href="https://www.amazon.es/dp/B0HVPGCY5S" aria-label="Comprar El silencio del hombre en Amazon">Comprar en Amazon <span aria-hidden="true">↗</span></a>
     </div>
