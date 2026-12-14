@@ -116,3 +116,6 @@ body[data-editorial-page="prensa"] main .hero-photo img{width:100%;aspect-ratio:
  body[data-editorial-page]:not([data-home-design]) main#contenido .pol-hero{grid-template-columns:1fr;width:min(100% - 36px,680px);gap:26px;padding-block:25px 42px}
  body[data-editorial-page]:not([data-home-design]) main#contenido .pol-hero>.cover{width:min(73%,285px)}
 }
+/* Override legacy zero-padding on the new paper reading panels. */
+body[data-editorial-page]:not([data-home-design]) main#contenido .reading-section{padding:clamp(26px,5vw,58px)!important;margin:20px auto 50px!important;max-width:960px;width:min(100% - 36px,960px)!important}
+body[data-editorial-page]:not([data-home-design]) main#contenido .reading-section>h2:first-child{margin-top:0}
