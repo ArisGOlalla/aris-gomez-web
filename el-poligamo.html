@@ -117,6 +117,10 @@ main#contenido .closing p{text-align:left}
 .pol-hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,6vw,80px);align-items:center}
 .pol-hero .cover{justify-self:center}
 .pol-actions{display:flex;flex-wrap:wrap;gap:12px;margin:27px 0}
+.purchase-price{color:var(--soft);font-size:clamp(26px,3vw,32px);font-weight:600;line-height:1.2;margin:0 0 11px}
+main#contenido .purchase-note{color:var(--muted);font:400 14px/1.6 Manrope,sans-serif;max-width:530px;margin:0}
+.pol-actions.purchase-actions{margin:16px 0 10px}
+.reading-section .pol-actions{margin:25px 0 12px}
 .pol-actions .button{width:auto}
 main .pol-hero .metadata{justify-content:flex-start}
 @media(max-width:720px){.pol-hero{grid-template-columns:minmax(0,1fr)}.pol-hero .cover{justify-self:start}}
@@ -144,10 +148,12 @@ main .pol-hero .metadata{justify-content:flex-start}
 <h1 id="book-title">El polígamo <span>Una novela de Aris Gómez</span></h1>
 <p class="lead">Cuatro vidas. Un mismo hombre. Una verdad capaz de destruirlo todo.</p>
 <div class="metadata"><span>Tapa blanda</span><span>70 páginas</span><span>ISBN 979-13-88603-72-3</span></div>
-<div class="pol-actions">
+<p class="purchase-price">17,31 €</p>
+<div class="pol-actions purchase-actions">
 <a class="button primary" href="https://editorial.talondeaquiles.es/product/el-poligamo/">Comprar en Talón de Aquiles</a>
 <a class="button" href="#sinopsis">Leer la sinopsis</a>
 </div>
+<p class="purchase-note">Envíos a España peninsular y Baleares. Los gastos de envío se muestran antes de confirmar el pedido.</p>
 </div>
 <img class="cover" src="el-poligamo-portada.jpg" alt="Portada oficial de El polígamo, de Aris Gómez" width="1000" height="1600" fetchpriority="high">
 </section>
@@ -160,6 +166,9 @@ main .pol-hero .metadata{justify-content:flex-start}
       <p>Una obra de ficción con una profunda conciencia social que invita a reflexionar sobre los límites del amor, la fortaleza de quienes sobreviven al maltrato y el poder de la unión frente al silencio.</p>
       <p>Porque no todas las cárceles tienen barrotes, ni todas las historias de amor comienzan con la verdad.</p>
     
+<div class="pol-actions">
+<a class="button primary" href="https://editorial.talondeaquiles.es/product/el-poligamo/">Comprar el libro · 17,31 €</a>
+</div>
 <p><a href="https://www.goodreads.com/book/show/268194589-el-pol-gamo">Ver en Goodreads</a> · <a href="libros.html#el-poligamo">Volver a Libros</a></p>
 </section>
 <section class="reading-section wrap" aria-labelledby="origen-novela">
