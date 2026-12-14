@@ -56,6 +56,11 @@ export function editorialShell(page,file) {
   page=page.replace(/<footer\b[\s\S]*?<\/footer>/i,()=>footer);
   // Keep the author's preferred portrait for author-image metadata; leave book/album artwork intact.
   page=page.replaceAll('https://www.arisgomez.com/autora.png','https://www.arisgomez.com/assets/inicio-editorial/retrato-aris.webp');
+  // Keep the preferred portrait local and consistent on the press landing and contact pages.
+  if (['prensa.html','prensa-biografia.html','prensa-contacto.html'].includes(file)) {
+    page=page.replace(/<img\b[^>]*ed651ae4-0be6-40e6-905f-25cec6f9e0cc\.png[^>]*>/i,
+      '<img src="assets/inicio-editorial/retrato-aris.webp" width="1179" height="1747" alt="Retrato profesional de Aris Gómez Olalla con americana blanca" loading="eager" decoding="async">');
+  }
   if (file==='la-vida-psicologica-es-un-sugus.html') {
     page=page.replace(/(<main\b[^>]*>)([\s\S]*?)(<section class="book-context")/i,
       (all,open,content,next)=>open+'<section class="ed-sugus-hero"><div>'+content+'</div><img src="assets/inicio-editorial/sugus-libro.webp" alt="Portada de La vida psicológica es un SUGUS" width="720" height="1080" fetchpriority="high"></section>'+next);
