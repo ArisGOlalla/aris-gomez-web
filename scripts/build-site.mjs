@@ -1,3 +1,4 @@
+import { editorialShell } from './editorial-shell.mjs';
 import { cp, mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
@@ -332,6 +333,7 @@ async function build(directory = '.') {
       if (directory === '.' && ['libros.html','Relatos.html'].includes(entry.name)) {
         page = page.replace(/<link\b[^>]*rel=["']canonical["'][^>]*>/gi, '<link rel="canonical" href="https://www.arisgomez.com/'+entry.name+'">');
       }
+      if (directory === '.') page = editorialShell(page, entry.name);
       await writeFile(target, page);
     } else {
       await cp(file, target);

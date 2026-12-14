@@ -21,3 +21,13 @@
 @media (max-width:1050px){.book-image{--cover-pad:13px}}
 @media (max-width:820px){.book-image{--cover-pad:18px}}
 @media (max-width:590px){.book-image{--cover-pad:10px}}
+
+/* Author story: an editorial quotation rather than another portrait. */
+.about-grid{grid-template-columns:.82fr 1.1fr}
+.about-quote{min-width:0;align-self:stretch;display:flex;flex-direction:column;justify-content:center;position:relative;padding:clamp(28px,5vw,62px);background:linear-gradient(145deg,#322132,#1d1322);border:1px solid var(--line);border-radius:8px;isolation:isolate}
+.about-quote::before{content:"";position:absolute;inset:10px;border:1px solid var(--line);border-radius:4px;pointer-events:none}
+.about-quote-mark{font:400 118px/.65 var(--serif);color:var(--gold);opacity:.75;margin-bottom:12px}
+.about-quote blockquote{font:400 italic clamp(30px,3.8vw,48px)/1.12 var(--serif);letter-spacing:-.02em;color:var(--ink);margin:0 0 29px}
+.about-signature{font:italic 400 2rem/1.1 var(--serif);color:var(--gold2)}
+.about-quote-note{letter-spacing:.13em;color:var(--muted);font:500 .68rem/1.45 var(--sans);margin-top:10px}
+@media(max-width:590px){.about-grid{grid-template-columns:1fr;gap:26px}.about-copy{grid-row:1}.about-quote{padding:42px 28px}.about-quote-mark{font-size:92px}.about-quote blockquote{font-size:36px}.hero h1{font-size:clamp(66px,17vw,98px)}.hero-note{flex-wrap:wrap;white-space:normal;overflow:visible}.hero-note span+span::before{content:none}}
