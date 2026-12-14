@@ -308,7 +308,7 @@ async function build(directory = '.') {
     } else if (/\.html$/i.test(entry.name)) {
       const html = await readFile(file, 'utf8');
       let page = withoutBlogNavigation(html);
-      if (directory === '.' && entry.name === 'index.html') page = enhanceHomePage(page);
+      if (directory === '.' && entry.name === 'index.html' && !page.includes('data-home-design="editorial-2026"')) page = enhanceHomePage(page);
       if (directory === '.' && entry.name === 'biografia.html') page = enhanceBiography(page);
       if (directory === '.' && entry.name === 'libros.html') page = enhanceBooks(page);
       // Keep public editorial pages discoverable without restoring the hidden Blog menu tab.
