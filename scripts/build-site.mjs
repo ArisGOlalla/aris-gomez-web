@@ -15,6 +15,8 @@ function withoutBlogNavigation(html) {
 
 
 function enhanceHomePage(html) {
+  // Use the same literary author identity as the biography and book details.
+  html = html.replace("<script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"Person\", \"name\": \"Aris Gómez\", \"jobTitle\": \"Escritora y conferenciante\", \"description\": \"Autora de Aris: de la oscuridad a la libertad y La vida psicológica es un SUGUS.\", \"url\": \"https://arisgomez.com/\", \"image\": \"https://arisgomez.com/autora.png\"}</script>", "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Person\",\"@id\":\"https://www.arisgomez.com/#aris-gomez\",\"name\":\"Aris Gómez Olalla\",\"alternateName\":[\"Aris Gómez\",\"ARIS G\"],\"jobTitle\":[\"Escritora\",\"Autora musical\"],\"description\":\"Escritora madrileña, autora de ARIS: De la oscuridad a la libertad, La vida psicológica es un SUGUS, El polígamo y El silencio del hombre, y creadora musical como ARIS G.\",\"url\":\"https://www.arisgomez.com/\",\"image\":\"https://www.arisgomez.com/autora.png\",\"sameAs\":[\"https://www.instagram.com/arisgolalla/\",\"https://www.instagram.com/arisgomezautora/\",\"https://www.instagram.com/arisgmusic/\",\"https://isni.org/isni/0000000532441983\",\"https://www.wikidata.org/wiki/Q139817546\"],\"mainEntityOfPage\":{\"@id\":\"https://www.arisgomez.com/\"},\"subjectOf\":[{\"@id\":\"https://www.arisgomez.com/musica.html#pagina\"},{\"@id\":\"https://www.arisgomez.com/aris-g.html#perfil\"}],\"identifier\":{\"@type\":\"PropertyValue\",\"propertyID\":\"ISNI\",\"value\":\"0000000532441983\",\"url\":\"https://isni.org/isni/0000000532441983\"}}</script>");
   // Correct the narrative voice and keep the music feature current.
   html = html.replace("Mi historia de supervivencia y reconstrucción, contada en primera persona.", "Mi historia de supervivencia y reconstrucción, narrada en tercera persona.");
   html = html.replace("      <p class=\"kicker\">Música · Mis primeros sencillos</p>\n      <h3><a href=\"musica.html#aris-g\">ARIS G</a></h3>\n      <p>«Putito Grillo» y «El ego tiene wifi»: dos canciones en las que llevo al pop urbano el humor y las letras que también me acompañan al escribir.</p>\n      <a class=\"btn btn-outline\" href=\"musica.html#aris-g\">Descubrir mi música <span aria-hidden=\"true\">↗</span></a>", "      <p class=\"kicker\">Música · Nuevo álbum</p>\n      <h3><a href=\"love-frecuency.html\">LOVE FRECUENCY</a></h3>\n      <p>LOVE FRECUENCY reúne diez canciones de ARIS G, dedicadas a su pareja, MK MAIK, en quien se inspiró al escribir las letras.</p>\n      <a class=\"btn btn-outline\" href=\"love-frecuency.html\">Descubrir el álbum <span aria-hidden=\"true\">↗</span></a>");
@@ -158,7 +160,7 @@ function enhanceBiography(html) {
       <article class="ag-bio-path-item">
         <span class="ag-bio-number">01 / LITERATURA</span>
         <h3>La palabra escrita</h3>
-        <p>Autora de <cite>ARIS: De la oscuridad a la libertad</cite>, autobiografía narrada en tercera persona publicada por Círculo Rojo, y de <cite>La vida psicológica es un SUGUS</cite>, obra dedicada a explorar las emociones.</p>
+        <p>Aris Gómez Olalla, que publica también como Aris Gómez, es autora de <cite>ARIS: De la oscuridad a la libertad</cite>, autobiografía narrada en tercera persona publicada por Círculo Rojo; <cite>La vida psicológica es un SUGUS</cite>, sobre las emociones; y <cite>El polígamo</cite>, novela de secretos y suspense. En <cite><a href="/el-silencio-del-hombre.html">El silencio del hombre</a></cite>, ensayo testimonial, reflexiona en primera persona sobre el control, la trata y la recuperación de la propia libertad.</p>
         <a href="/libros.html">Ver publicaciones <span aria-hidden="true">↗</span></a>
       </article>
       <article class="ag-bio-path-item">
@@ -222,6 +224,7 @@ function enhanceBiography(html) {
 .ag-bio-number{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.14em;color:var(--ag-gold)}
 .ag-bio-path-item p{font-size:20px;line-height:1.6;margin:0 0 32px}
 .ag-bio-path-item a,.ag-bio-editorial a{margin-top:auto;display:inline-flex;align-items:center;gap:9px;font:600 14px/1.5 system-ui,sans-serif;text-decoration:none;border-bottom:1px solid currentColor;width:max-content;max-width:100%;padding-bottom:6px}
+.ag-bio-path-item p a{display:inline;margin:0;padding:0;width:auto;font:inherit;border:0;text-decoration:underline;text-underline-offset:3px}
 .ag-bio-editorial{display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:start;padding:60px 50px;margin:5px 0 90px;border:1px solid var(--ag-stroke);background:radial-gradient(ellipse at 100% 5%,rgba(104,66,117,.25),transparent 65%),#120c19}
 .ag-bio-editorial h2{font-size:clamp(35px,4vw,50px)!important}
 .ag-bio-editorial p{font-size:23px;line-height:1.55;margin:0 0 23px}
