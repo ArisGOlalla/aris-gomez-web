@@ -166,7 +166,7 @@ function enhanceBiography(html) {
       <article class="ag-bio-path-item">
         <span class="ag-bio-number">02 / MÚSICA</span>
         <h3>La palabra que suena</h3>
-        <p>Aris Gómez Olalla publica su música con el nombre artístico <strong>ARIS G</strong>. Su discografía incluye <cite><a href="/love-frecuency.html">LOVE FRECUENCY</a></cite>, un álbum dedicado a MK MAIK, y <cite><a href="/musica.html#navidad-sin-filtro">NAVIDAD SIN FILTRO</a></cite>, nueve canciones navideñas en español e inglés.</p>
+        <p>Aris Gómez Olalla es letrista y compositora, no cantante. <strong>ARIS G</strong> es su proyecto musical: escribe las letras y compone las canciones, y emplea inteligencia artificial para producirlas y generar las voces. Su discografía incluye <cite><a href="/love-frecuency.html">LOVE FRECUENCY</a></cite>, un álbum dedicado a MK MAIK, y <cite><a href="/musica.html#navidad-sin-filtro">NAVIDAD SIN FILTRO</a></cite>, nueve canciones navideñas en español e inglés.</p>
         <a href="/musica.html">Escuchar música <span aria-hidden="true">↗</span></a>
       </article>
       <article class="ag-bio-path-item">
