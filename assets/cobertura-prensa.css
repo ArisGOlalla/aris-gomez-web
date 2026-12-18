@@ -1,0 +1,16 @@
+.ag-coverage{scroll-margin-top:85px}
+.ag-coverage.ag-coverage--press{margin:0 0 clamp(32px,5vw,68px);padding:clamp(22px,4vw,48px)}
+.ag-coverage .ag-coverage-head h2{font-size:clamp(34px,5vw,55px);max-width:22ch;margin:12px 0 16px;text-wrap:balance}
+.ag-coverage .ag-coverage-head p:not(.eyebrow){max-width:66ch}
+.ag-coverage .ag-coverage-kicker{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 15px;margin-bottom:10px}
+.ag-coverage .ag-coverage-kicker .eyebrow,.ag-coverage .ag-coverage-kicker time{color:var(--gold,#dec48e);margin:0;font:600 10px/1.5 Manrope,sans-serif;letter-spacing:.13em;text-transform:uppercase}
+.ag-coverage .ag-coverage-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:24px 0 0;padding:0;list-style:none}
+.ag-coverage .ag-coverage-grid li{min-width:0;margin:0;padding:0}
+.ag-coverage .ag-coverage-grid a{position:relative;display:grid;align-content:center;gap:5px;height:100%;min-height:84px;padding:13px 38px 13px 16px;background:#1a121d;border:1px solid var(--line,#dec48e50);border-radius:8px;color:#f7ecdb;text-decoration:none}
+.ag-coverage .ag-coverage-grid a:hover,.ag-coverage .ag-coverage-grid a:focus-visible{border-color:var(--gold,#dec48e);background:#2b1d2e}
+.ag-coverage .ag-coverage-grid a:focus-visible{outline:2px solid var(--gold,#dec48e);outline-offset:2px}
+.ag-coverage .ag-coverage-grid strong{font:600 clamp(23px,3vw,31px)/1.05 'Cormorant Garamond',Georgia,serif;overflow-wrap:anywhere}
+.ag-coverage .ag-coverage-tag{color:var(--gold,#dec48e);font:500 10px/1.4 Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.ag-coverage .ag-coverage-arrow{position:absolute;right:13px;top:50%;transform:translateY(-50%);color:var(--gold,#dec48e);font:400 18px/1 sans-serif}
+.ag-coverage .ag-coverage-context{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;color:var(--gold,#dec48e);font:600 12px Manrope,sans-serif;text-underline-offset:4px}
+@media(max-width:550px){.ag-coverage .ag-coverage-grid{grid-template-columns:1fr;gap:8px}.ag-coverage .ag-coverage-grid a{min-height:68px}.ag-coverage.ag-coverage--press{margin-top:20px}}
