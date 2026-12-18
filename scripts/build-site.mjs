@@ -274,6 +274,12 @@ body.ag-books-premium{--ag-book-gold:#dfc395;--ag-book-line:rgba(231,204,157,.22
   const intro = '<div class="ag-books-editorial-intro"><p class="ag-books-editorial-kicker">BIBLIOTECA DE AUTORA · ARIS GÓMEZ OLALLA</p><p>Obras que exploran las emociones, la identidad y la libertad. Una selección de publicaciones para descubrir cada historia a tu ritmo.</p></div>';
   if (/<main\b[^>]*>/i.test(result)) result=result.replace(/<main\b[^>]*>/i, tag=>tag+intro);
   else result=result.replace(/<header\b/i, intro+'<header');
+  const catalogTitle = 'Libros de Aris Gómez Olalla | Obras y dónde comprarlas';
+  const catalogDescription = 'Descubre los libros de Aris Gómez Olalla: El silencio del hombre, El polígamo, ARIS: De la oscuridad a la libertad y La vida psicológica es un SUGUS. Consulta las sinopsis y dónde comprarlos.';
+  result = result
+    .replace(/<title>[^<]*<\/title>/i, '<title>' + catalogTitle + '</title>')
+    .replace(/(<meta (?:name|property)="(?:og:title|twitter:title)" content=")[^"]*"/gi, (_tag, prefix) => prefix + catalogTitle + '"')
+    .replace(/(<meta (?:name|property)="(?:description|og:description|twitter:description)" content=")[^"]*"/gi, (_tag, prefix) => prefix + catalogDescription + '"');
   const silencioCard = `<section class="serie-psicologia" id="el-silencio-del-hombre" aria-labelledby="silencio-coleccion">
   <div class="serie-cabecera">
     <p class="kicker">Ya disponible</p>
@@ -285,7 +291,7 @@ body.ag-books-premium{--ag-book-gold:#dfc395;--ag-book-line:rgba(231,204,157,.22
       <h3 id="silencio-titulo">El silencio del hombre</h3>
       <p>La mente oculta del proxeneta</p>
       <p>La experiencia de Aris Gómez contada en primera persona, dos interludios sobre la trata y quince pausas de reflexión para la lectora.</p>
-      <a class="btn btn-outline" href="el-silencio-del-hombre.html">Leer la sinopsis</a>
+      <a class="btn btn-outline" href="el-silencio-del-hombre.html">Ver la ficha de El silencio del hombre</a>
       <a class="btn btn-outline" style="margin-top:8px" href="https://www.amazon.es/dp/B0HVPGCY5S" aria-label="Comprar El silencio del hombre en Amazon">Comprar en Amazon <span aria-hidden="true">↗</span></a>
     </div>
   </article>
