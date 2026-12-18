@@ -20,7 +20,7 @@ function enhanceHomePage(html) {
   html = html.replace("<script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"Person\", \"name\": \"Aris Gómez\", \"jobTitle\": \"Escritora y conferenciante\", \"description\": \"Autora de Aris: de la oscuridad a la libertad y La vida psicológica es un SUGUS.\", \"url\": \"https://arisgomez.com/\", \"image\": \"https://arisgomez.com/autora.png\"}</script>", "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Person\",\"@id\":\"https://www.arisgomez.com/#aris-gomez\",\"name\":\"Aris Gómez Olalla\",\"alternateName\":[\"Aris Gómez\",\"ARIS G\"],\"jobTitle\":[\"Escritora\",\"Autora musical\"],\"description\":\"Escritora madrileña, autora de ARIS: De la oscuridad a la libertad, La vida psicológica es un SUGUS, El polígamo y El silencio del hombre, y creadora musical como ARIS G.\",\"url\":\"https://www.arisgomez.com/\",\"image\":\"https://www.arisgomez.com/autora.png\",\"sameAs\":[\"https://www.instagram.com/arisgolalla/\",\"https://www.instagram.com/arisgomezautora/\",\"https://www.instagram.com/arisgmusic/\",\"https://isni.org/isni/0000000532441983\",\"https://www.wikidata.org/wiki/Q139817546\"],\"mainEntityOfPage\":{\"@id\":\"https://www.arisgomez.com/\"},\"subjectOf\":[{\"@id\":\"https://www.arisgomez.com/musica.html#pagina\"},{\"@id\":\"https://www.arisgomez.com/aris-g.html#perfil\"}],\"identifier\":{\"@type\":\"PropertyValue\",\"propertyID\":\"ISNI\",\"value\":\"0000000532441983\",\"url\":\"https://isni.org/isni/0000000532441983\"}}</script>");
   // Correct the narrative voice and keep the music feature current.
   html = html.replace("Mi historia de supervivencia y reconstrucción, contada en primera persona.", "Mi historia de supervivencia y reconstrucción, narrada en tercera persona.");
-  html = html.replace("      <p class=\"kicker\">Música · Mis primeros sencillos</p>\n      <h3><a href=\"musica.html#aris-g\">ARIS G</a></h3>\n      <p>«Putito Grillo» y «El ego tiene wifi»: dos canciones en las que llevo al pop urbano el humor y las letras que también me acompañan al escribir.</p>\n      <a class=\"btn btn-outline\" href=\"musica.html#aris-g\">Descubrir mi música <span aria-hidden=\"true\">↗</span></a>", "      <p class=\"kicker\">Música · Nuevo álbum</p>\n      <h3><a href=\"love-frecuency.html\">LOVE FRECUENCY</a></h3>\n      <p>LOVE FRECUENCY reúne diez canciones de ARIS G, dedicadas a su pareja, MK MAIK, en quien se inspiró al escribir las letras.</p>\n      <a class=\"btn btn-outline\" href=\"love-frecuency.html\">Descubrir el álbum <span aria-hidden=\"true\">↗</span></a>");
+  html = html.replace("      <p class=\"kicker\">Música · Mis primeros sencillos</p>\n      <h3><a href=\"musica.html#aris-g\">ARIS G</a></h3>\n      <p>«Putito Grillo» y «El ego tiene wifi»: dos canciones en las que llevo al pop urbano el humor y las letras que también me acompañan al escribir.</p>\n      <a class=\"btn btn-outline\" href=\"musica.html#aris-g\">Descubrir mi música <span aria-hidden=\"true\">↗</span></a>", "      <p class=\"kicker\">Música · Nuevo álbum</p>\n      <h3><a href=\"love-frecuency.html\">LOVE FRECUENCY</a></h3>\n      <p>Aris Gómez Olalla escribe y compone como ARIS G, su proyecto de creación musical con inteligencia artificial. Descubre sus álbumes <a href=\"love-frecuency.html\">LOVE FRECUENCY</a> y <a href=\"musica.html#navidad-sin-filtro\">NAVIDAD SIN FILTRO</a>.</p>\n      <a class=\"btn btn-outline\" href=\"love-frecuency.html\">Descubrir el álbum <span aria-hidden=\"true\">↗</span></a>");
   // An editorial hub rather than another book-feature section.
   const section = `
 <section class="ag-home-signature" aria-labelledby="ag-home-signature-heading">
@@ -131,8 +131,8 @@ function enhanceBiography(html) {
     <div class="ag-bio-hero-copy">
       <p class="ag-bio-eyebrow">BIOGRAFÍA OFICIAL <span aria-hidden="true"> / </span> ARIS GÓMEZ OLALLA</p>
       <h1 id="ag-bio-title">Una vida.<br><em>Muchas formas de contarla.</em></h1>
-      <p class="ag-bio-intro">Escritora, autora de letras y creadora musical. Una trayectoria que une palabra, identidad y libertad de expresión.</p>
-      <p class="ag-bio-about">Nacida en Madrid, Aris Gómez Olalla desarrolla su trabajo creativo entre la literatura y la música. A través de sus obras, transforma experiencias y reflexiones en historias con voz propia.</p>
+      <p class="ag-bio-intro">Escritora, letrista y compositora. Una trayectoria que une literatura y música.</p>
+      <p class="ag-bio-about">Nacida en Madrid, Aris Gómez Olalla escribe sus propias letras y las transforma en ritmo con ayuda de la inteligencia artificial en su proyecto <strong>ARIS G</strong>. Sus álbumes son <cite><a href="/love-frecuency.html">LOVE FRECUENCY</a></cite> y <cite><a href="/musica.html#navidad-sin-filtro">Navidad sin filtro</a></cite>.</p>
       <div class="ag-bio-actions">
         <a href="/libros.html" class="ag-bio-btn ag-bio-btn-solid">Explorar mis libros <span aria-hidden="true">↗</span></a>
         <a href="/aris-g.html" class="ag-bio-btn">Descubrir ARIS G <span aria-hidden="true">↗</span></a>
@@ -167,7 +167,7 @@ function enhanceBiography(html) {
       <article class="ag-bio-path-item">
         <span class="ag-bio-number">02 / MÚSICA</span>
         <h3>La palabra que suena</h3>
-        <p>Bajo el nombre artístico <strong>ARIS G</strong>, desarrolla canciones y letras originales, acercando su voz a nuevos públicos a través de plataformas musicales.</p>
+        <p>Aris Gómez Olalla es letrista y compositora, no cantante. <strong>ARIS G</strong> es su proyecto musical: escribe las letras y compone las canciones, y emplea inteligencia artificial para producirlas y generar las voces. Su discografía incluye <cite><a href="/love-frecuency.html">LOVE FRECUENCY</a></cite>, un álbum dedicado a MK MAIK, y <cite><a href="/musica.html#navidad-sin-filtro">NAVIDAD SIN FILTRO</a></cite>, nueve canciones navideñas en español e inglés.</p>
         <a href="/musica.html">Escuchar música <span aria-hidden="true">↗</span></a>
       </article>
       <article class="ag-bio-path-item">
@@ -275,6 +275,12 @@ body.ag-books-premium{--ag-book-gold:#dfc395;--ag-book-line:rgba(231,204,157,.22
   const intro = '<div class="ag-books-editorial-intro"><p class="ag-books-editorial-kicker">BIBLIOTECA DE AUTORA · ARIS GÓMEZ OLALLA</p><p>Obras que exploran las emociones, la identidad y la libertad. Una selección de publicaciones para descubrir cada historia a tu ritmo.</p></div>';
   if (/<main\b[^>]*>/i.test(result)) result=result.replace(/<main\b[^>]*>/i, tag=>tag+intro);
   else result=result.replace(/<header\b/i, intro+'<header');
+  const catalogTitle = 'Libros de Aris Gómez Olalla | Obras y dónde comprarlas';
+  const catalogDescription = 'Descubre los libros de Aris Gómez Olalla: El silencio del hombre, El polígamo, ARIS: De la oscuridad a la libertad y La vida psicológica es un SUGUS. Consulta las sinopsis y dónde comprarlos.';
+  result = result
+    .replace(/<title>[^<]*<\/title>/i, '<title>' + catalogTitle + '</title>')
+    .replace(/(<meta (?:name|property)="(?:og:title|twitter:title)" content=")[^"]*"/gi, (_tag, prefix) => prefix + catalogTitle + '"')
+    .replace(/(<meta (?:name|property)="(?:description|og:description|twitter:description)" content=")[^"]*"/gi, (_tag, prefix) => prefix + catalogDescription + '"');
   const silencioCard = `<section class="serie-psicologia" id="el-silencio-del-hombre" aria-labelledby="silencio-coleccion">
   <div class="serie-cabecera">
     <p class="kicker">Ya disponible</p>
@@ -286,7 +292,7 @@ body.ag-books-premium{--ag-book-gold:#dfc395;--ag-book-line:rgba(231,204,157,.22
       <h3 id="silencio-titulo">El silencio del hombre</h3>
       <p>La mente oculta del proxeneta</p>
       <p>La experiencia de Aris Gómez contada en primera persona, dos interludios sobre la trata y quince pausas de reflexión para la lectora.</p>
-      <a class="btn btn-outline" href="el-silencio-del-hombre.html">Leer la sinopsis</a>
+      <a class="btn btn-outline" href="el-silencio-del-hombre.html">Ver la ficha de El silencio del hombre</a>
       <a class="btn btn-outline" style="margin-top:8px" href="https://www.amazon.es/dp/B0HVPGCY5S" aria-label="Comprar El silencio del hombre en Amazon">Comprar en Amazon <span aria-hidden="true">↗</span></a>
     </div>
   </article>
