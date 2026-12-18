@@ -15,4 +15,6 @@
 .ag-coverage .ag-coverage-context{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;color:var(--gold,#dec48e);font:600 12px Manrope,sans-serif;text-underline-offset:4px}
 @media(max-width:550px){.ag-coverage .ag-coverage-grid{grid-template-columns:1fr;gap:8px}.ag-coverage .ag-coverage-grid a{min-height:68px}.ag-coverage.ag-coverage--press{margin-top:20px}}
 
-@media (min-width:850px){.ag-coverage .ag-coverage-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:551px){.ag-coverage .ag-coverage-grid{display:flex;flex-wrap:wrap;justify-content:center}.ag-coverage .ag-coverage-grid li{flex:0 0 calc((100% - 10px)/2)}}
+@media (min-width:850px) and (max-width:999px){.ag-coverage .ag-coverage-grid li{flex-basis:calc((100% - 20px)/3)}}
+@media (min-width:1000px){.ag-coverage .ag-coverage-grid li{flex-basis:calc((100% - 30px)/4)}}
