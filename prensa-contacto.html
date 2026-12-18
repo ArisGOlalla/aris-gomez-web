@@ -54,7 +54,7 @@ main{max-width:1060px;margin:auto;padding:0 24px 76px}.breadcrumbs{padding:24px 
 <div class="action"><button type="submit" class="submit">Preparar correo ↗</button></div>
 <p class="form-note full">El formulario abre tu aplicación de correo. El mensaje no se envía automáticamente.</p>
 </form></div>
-<aside class="side"><span class="eyebrow">Contacto directo</span><h2>Para los medios</h2><p>También puedes escribir directamente para concertar entrevistas o proponer colaboraciones.</p><a class="email" href="mailto:oscuridadylibertad@hotmail.com?subject=Solicitud%20de%20prensa">oscuridadylibertad@hotmail.com ↗</a><div class="side-divider"></div><div class="side-links"><a href="prensa-biografia.html">Biografía profesional ↗</a><a href="prensa-ultimas-publicaciones.html">Publicaciones recientes ↗</a><a href="prensa-archivo.html">Publicaciones del libro ↗</a></div></aside>
+<aside class="side"><span class="eyebrow">Contacto directo</span><h2>Para los medios</h2><p>También puedes escribir directamente para concertar entrevistas o proponer colaboraciones.</p><a class="email" href="mailto:info@arisgomez.com?subject=Solicitud%20de%20prensa">info@arisgomez.com ↗</a><div class="side-divider"></div><div class="side-links"><a href="prensa-biografia.html">Biografía profesional ↗</a><a href="prensa-ultimas-publicaciones.html">Publicaciones recientes ↗</a><a href="prensa-archivo.html">Publicaciones del libro ↗</a></div></aside>
 </section>
 <div class="back"><a href="prensa.html">← Volver a la sala de prensa</a></div>
 </main><footer>© 2026 Aris Gómez · Sala de prensa</footer>
@@ -67,6 +67,6 @@ const values=[get('name'),get('email'),get('outlet'),get('topic'),get('message')
 if(values.some(v=>!v))return;
 const subject='Solicitud de prensa · '+values[3]+' · '+values[2];
 const body='Nombre: '+values[0]+'\nCorreo de respuesta: '+values[1]+'\nMedio u organización: '+values[2]+'\nMotivo: '+values[3]+'\n\nMensaje:\n'+values[4];
-window.location.href='mailto:oscuridadylibertad@hotmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+window.location.href='mailto:info@arisgomez.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
 });
 </script></body></html>
