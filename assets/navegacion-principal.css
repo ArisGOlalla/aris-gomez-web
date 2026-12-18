@@ -1,0 +1,24 @@
+/* Only the top navigation. Keep the existing site's page styles. */
+header nav.ag-nav,nav.ag-nav{max-width:1200px;margin:0 auto;padding:10px 20px;box-sizing:border-box;font-family:"Cormorant Garamond",Georgia,serif}
+nav.ag-nav .ag-nav-main,nav.ag-nav .ag-nav-dropdown{list-style:none;padding:0;margin:0}
+nav.ag-nav .ag-nav-main{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 clamp(6px,1.35vw,25px)}
+nav.ag-nav li{margin:0;padding:0;list-style:none}
+nav.ag-nav a,nav.ag-nav summary{box-sizing:border-box;display:flex;align-items:center;gap:5px;width:auto;min-height:44px;padding:4px 8px;line-height:1.15;font-size:19px;font-weight:600;white-space:nowrap;letter-spacing:normal;color:var(--cream,#f6ead2);text-decoration:none;border:0;border-bottom:1px solid transparent;cursor:pointer}
+nav.ag-nav a:hover,nav.ag-nav summary:hover{color:#fff3b0}
+nav.ag-nav [aria-current],nav.ag-nav .ag-nav-current-extra summary{border-bottom-color:var(--gold,#e8d39a);color:var(--gold,#e8d39a)}
+nav.ag-nav a:focus-visible,nav.ag-nav summary:focus-visible{outline:2px solid #e8d39a;outline-offset:1px}
+nav.ag-nav details{position:relative;margin:0;padding:0;background:none;border:0}
+nav.ag-nav summary{list-style:none}
+nav.ag-nav summary::-webkit-details-marker{display:none}
+nav.ag-nav details[open] summary span{transform:rotate(180deg)}
+nav.ag-nav .ag-nav-dropdown{display:block;position:absolute;z-index:90;top:calc(100% + 3px);right:0;min-width:184px;padding:6px;border:1px solid #e8d39a60;border-radius:8px;background:#1b1121;box-shadow:0 12px 25px #0007}
+nav.ag-nav .ag-nav-dropdown a{min-height:44px;padding:7px 10px}
+nav.ag-nav .ag-nav-mobile-only{display:none}
+@media(max-width:720px){
+ header nav.ag-nav,nav.ag-nav{padding:4px 10px}
+ nav.ag-nav .ag-nav-main{gap:0 2px}
+ nav.ag-nav a,nav.ag-nav summary{font-size:clamp(16px,4.4vw,18px);padding-inline:7px}
+ nav.ag-nav .ag-nav-mobile-more{display:none}
+ nav.ag-nav .ag-nav-mobile-only{display:block}
+ nav.ag-nav .ag-nav-current-mobile summary{border-bottom-color:#e8d39a;color:#e8d39a}
+}
