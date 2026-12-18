@@ -1,0 +1,78 @@
+/* Revista: paper, ink and a single vermilion accent. */
+:root{color-scheme:light;--paper:#fbf8f1;--white:#fffdf8;--ink-blue:#202b36;--ink-muted:#505761;--red:#963b32;--red-deep:#742a24;--line-paper:#d7cabe;--blush:#f0e2d9;--ed-bg:var(--paper);--ed-plum:var(--white);--ed-panel:var(--blush);--ed-ink:var(--ink-blue);--ed-gold:var(--red);--ed-gold-light:var(--red-deep);--ed-muted:var(--ink-muted);--ed-line:var(--line-paper);--ed-ivory:var(--white);--ed-dark:var(--ink-blue);--bg:var(--paper);--bg2:var(--white);--ink:var(--ink-blue);--gold:var(--red);--gold2:var(--red-deep);--muted:var(--ink-muted);--line:var(--line-paper);--ivory:var(--white);--ivoryink:var(--ink-blue);--plum:var(--red)}
+#editorial-header{background:rgba(251,248,241,.98);border-bottom:1px solid var(--line-paper);backdrop-filter:none}
+#editorial-header .ed-wordmark,#editorial-footer .ed-wordmark{letter-spacing:-.055em;font-weight:600}
+#editorial-header .ed-contact,#editorial-header .ed-more summary{border-radius:3px}
+#editorial-header .ed-contact,#editorial-header .ed-contact:hover{color:white;background:var(--red);border-color:var(--red)}
+#editorial-header .ed-drop{background:var(--white);border-radius:3px;box-shadow:0 12px 30px #29251225}
+#editorial-header .ed-drop a{border-radius:2px}
+#editorial-footer{background:#eee5d9;color:var(--ink-muted)}
+#editorial-footer a:hover,#editorial-header a:hover{color:var(--red-deep)}
+#editorial-footer .ed-footer-bottom{border-color:var(--line-paper)}
+#editorial-header :focus-visible,#editorial-footer :focus-visible,body[data-editorial-page] main :focus-visible{outline:2px solid var(--red);outline-offset:4px}
+body[data-editorial-page],body[data-editorial-page]:not([data-home-design]){background:var(--paper)!important;color:var(--ink-blue);color-scheme:light}
+
+/* The opening reads like a magazine cover; articles use a quiet paper grid. */
+body[data-home-design] .hero{background:var(--paper);overflow:visible}
+.revista-masthead{width:min(1180px,calc(100% - 88px));margin:0 auto;text-align:center;padding:clamp(34px,6vw,78px) 0 22px;border-bottom:1px solid var(--line-paper)}
+.revista-edition,.revista-byline{font:650 .72rem/1.5 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--red-deep)}
+.revista-edition span{padding:0 8px;color:var(--ink-muted)}
+.revista-byline{margin:12px 0 0;color:var(--ink-muted)}
+body[data-home-design] .revista-masthead h1{max-width:none;color:var(--ink-blue);font:500 clamp(54px,11vw,154px)/.93 var(--serif);letter-spacing:-.07em;margin:10px 0 0}
+body[data-home-design] .revista-masthead h1 em{display:inline;color:var(--red-deep)}
+body[data-home-design] .hero-inner{width:min(1020px,calc(100% - 88px));min-height:0;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(32px,8vw,108px);padding:clamp(36px,5vw,68px) 0}
+body[data-home-design] .hero-copy{grid-column:2;grid-row:1;min-width:0}
+body[data-home-design] .hero-portrait{grid-column:1;grid-row:1;width:min(100%,360px);margin:0;justify-self:start}
+body[data-home-design] .portrait-frame{background:#e5d7cb;border:0;border-radius:2px;box-shadow:none;padding:0;aspect-ratio:4/5}
+body[data-home-design] .portrait-frame img{width:100%;height:100%;object-fit:cover;object-position:center 25%;border-radius:0}
+body[data-home-design] .portrait-edge,body[data-home-design] .feature-glow{display:none}
+body[data-home-design] .hero-manifesto{font:500 clamp(37px,5.5vw,72px)/1.01 var(--serif);letter-spacing:-.045em;color:var(--ink-blue);margin:0 0 17px}
+body[data-home-design] .hero-manifesto em{color:var(--red-deep)}
+body[data-home-design] .hero-label{margin-bottom:13px}
+body[data-home-design] .hero-description{max-width:49ch}
+.revista-index{width:min(1180px,calc(100% - 88px));margin:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--line-paper);padding:13px 0;gap:12px}
+.revista-index a{min-height:44px;display:flex;align-items:center;gap:9px;font:650 .875rem/1.4 var(--sans);color:var(--ink-blue);text-decoration:none}
+.revista-index span{color:var(--red-deep);font-variant-numeric:tabular-nums}
+.revista-index a:hover{text-decoration:underline;text-underline-offset:4px}
+body[data-home-design] :is(.about,.new-work,.library,.media){background:var(--paper);color:var(--ink-blue);border-top:1px solid var(--line-paper)}
+body[data-home-design] .featured{background:var(--blush);color:var(--ink-blue);margin:44px auto;width:min(1180px,calc(100% - 88px));border:1px solid var(--line-paper);padding:clamp(30px,5vw,65px) 0}
+body[data-home-design] .feature-grid{width:calc(100% - clamp(40px,10vw,110px));grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(28px,6vw,80px)}
+body[data-home-design] .feature-art{background:#e3cfc2;border-radius:2px;box-shadow:none}
+body[data-home-design] :is(.feature-art img,.book-image,.work-card,.media-links a,.about-quote){border-radius:2px;box-shadow:none}
+body[data-home-design] .book-image{background:#eee3d7}
+body[data-home-design] .work-card,body[data-home-design] .about-quote,body[data-home-design] .media-links a{background:var(--white);border:1px solid var(--line-paper);color:var(--ink-blue)}
+body[data-home-design] .about-quote::before{display:none}
+body[data-home-design] .filter.active,body[data-home-design] .button.primary{background:var(--red);border-color:var(--red);color:#fff}
+body[data-home-design] .button.outline{color:var(--red-deep);border-color:var(--red)}
+body[data-home-design] .button{border-radius:3px}
+body[data-home-design] :is(.feature-label,.media-links small,.hero-portrait figcaption){color:var(--ink-muted)}
+
+/* Inner pages share the same paper, squared controls and ink. */
+body[data-editorial-page]:not([data-home-design]) main :is(h1,h2,h3,h4,.ag-bio-intro,.ag-bio-path-item h3,.ag-bio-photo-caption){color:var(--ink-blue)!important}
+body[data-editorial-page]:not([data-home-design]) main :is(h1,h2,h3) em{color:var(--red-deep)!important}
+body[data-editorial-page]:not([data-home-design]) main :is(p,li,label,figcaption,.meta,.metadata,.small-text,.muted){color:var(--ink-muted)}
+body[data-editorial-page]:not([data-home-design]) main :is(.eyebrow,.kicker,.ag-bio-eyebrow,.ag-books-editorial-kicker,.album-meta,.book-category){color:var(--red-deep)!important}
+body[data-editorial-page]:not([data-home-design]) main :is(.card,.book,.journey-card,.ag-bio-path-item,.ag-bio-hero,.ag-bio-connect,.ag-bio-statement,.hero-info,.comments-section,.serie-libro,.post,.panel,.contact-area,.front-cover,.special-25n,.band,.book-hero,.pol-hero,.album-hero,.article-heading,.reading-section,.book-context){background:var(--white)!important;color:var(--ink-blue);border-color:var(--line-paper)!important;border-radius:3px!important;box-shadow:none!important}
+body[data-editorial-page]:not([data-home-design]) main :is(.btn,.button,.ag-bio-btn,.contact-btn,.cta-button){border-radius:3px;color:var(--red-deep)!important;border-color:var(--red)!important;background:transparent}
+body[data-editorial-page]:not([data-home-design]) main :is(.btn-primary,.button.primary,.ag-bio-btn-solid){background:var(--red)!important;color:#fff!important}
+body[data-editorial-page]:not([data-home-design]) main :is(.btn,.button,.ag-bio-btn):hover{background:var(--red-deep)!important;color:#fff!important}
+body[data-editorial-page]:not([data-home-design]) main :is(a:not(.btn):not(.button):not(.ag-bio-btn),.ag-bio-path-item a){color:var(--red-deep)}
+body[data-editorial-page] main :is(input:not([type=hidden]),textarea,select){background:var(--white);color:var(--ink-blue);border-color:var(--line-paper)}
+body[data-editorial-page] main :is(dialog,.dialog-panel,.book-modal){background:var(--white);color:var(--ink-blue);border-color:var(--line-paper)}
+body[data-editorial-page] main :is(dialog,.dialog-panel,.book-modal) :is(p,h2,h3){color:var(--ink-blue)}
+@media(max-width:750px){
+ .revista-masthead,.revista-index,body[data-home-design] .hero-inner,body[data-home-design] .featured{width:calc(100% - 36px)}
+ body[data-home-design] .hero-inner{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+ .revista-index{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body[data-home-design] .feature-grid{grid-template-columns:1fr}
+}
+@media(max-width:540px){
+ body[data-home-design] .hero-inner{grid-template-columns:1fr;gap:21px;padding:24px 0 34px}
+ body[data-home-design] .hero-copy{grid-column:1;grid-row:2}
+ body[data-home-design] .hero-portrait{grid-column:1;grid-row:1;width:min(100%,270px);justify-self:center}
+ body[data-home-design] .revista-masthead h1{font-size:clamp(54px,15vw,80px)}
+ body[data-home-design] .hero-manifesto{font-size:clamp(35px,10vw,49px)}
+ .revista-masthead{padding-top:27px}
+ .revista-index{gap:4px 10px;padding-block:6px}
+ .revista-index a{font-size:.77rem}
+}

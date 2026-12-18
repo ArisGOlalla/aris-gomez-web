@@ -65,6 +65,6 @@ export function editorialShell(page,file) {
     page=page.replace(/(<main\b[^>]*>)([\s\S]*?)(<section class="book-context")/i,
       (all,open,content,next)=>open+'<section class="ed-sugus-hero"><div>'+content+'</div><img src="assets/inicio-editorial/sugus-libro.webp" alt="Portada de La vida psicológica es un SUGUS" width="720" height="1080" fetchpriority="high"></section>'+next);
   }
-  page=page.replace(/<\/head>/i,'<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/inicio-editorial/editorial-site.css"></head>');
+  page=page.replace(/<\/head>/i,'<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/inicio-editorial/editorial-site.css"><link rel="stylesheet" href="assets/inicio-editorial/revista.css"></head>');
   return page.replace(/<\/body>/i,'<script src="assets/inicio-editorial/editorial-site.js" defer></script></body>');
 }
