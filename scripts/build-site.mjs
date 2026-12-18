@@ -130,8 +130,8 @@ function enhanceBiography(html) {
     <div class="ag-bio-hero-copy">
       <p class="ag-bio-eyebrow">BIOGRAFÍA OFICIAL <span aria-hidden="true"> / </span> ARIS GÓMEZ OLALLA</p>
       <h1 id="ag-bio-title">Una vida.<br><em>Muchas formas de contarla.</em></h1>
-      <p class="ag-bio-intro">Escritora, autora de letras y creadora musical. Una trayectoria que une palabra, identidad y libertad de expresión.</p>
-      <p class="ag-bio-about">Nacida en Madrid, Aris Gómez Olalla desarrolla su trabajo creativo entre la literatura y la música. A través de sus obras, transforma experiencias y reflexiones en historias con voz propia.</p>
+      <p class="ag-bio-intro">Escritora, letrista y compositora. Una trayectoria que une literatura y música.</p>
+      <p class="ag-bio-about">Nacida en Madrid, Aris Gómez Olalla escribe sus propias letras y las transforma en ritmo con ayuda de la inteligencia artificial en su proyecto <strong>ARIS G</strong>. Sus álbumes son <cite><a href="/love-frecuency.html">LOVE FRECUENCY</a></cite> y <cite><a href="/musica.html#navidad-sin-filtro">Navidad sin filtro</a></cite>.</p>
       <div class="ag-bio-actions">
         <a href="/libros.html" class="ag-bio-btn ag-bio-btn-solid">Explorar mis libros <span aria-hidden="true">↗</span></a>
         <a href="/aris-g.html" class="ag-bio-btn">Descubrir ARIS G <span aria-hidden="true">↗</span></a>
