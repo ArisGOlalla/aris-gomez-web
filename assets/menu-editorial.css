@@ -1,0 +1,30 @@
+/* Menu only. Keep the existing header and page treatment. */
+nav.ag-menu{box-sizing:border-box;max-width:1200px;margin:0 auto;padding:8px 20px;position:relative;font-family:"Cormorant Garamond",Georgia,serif;color:#f8ebd3}
+nav.ag-menu *,nav.ag-menu *::before,nav.ag-menu *::after{box-sizing:border-box}
+nav.ag-menu .ag-menu-links{list-style:none;padding:0;margin:0;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 clamp(10px,2.4vw,36px)}
+nav.ag-menu .ag-menu-links li{padding:0;margin:0;list-style:none}
+nav.ag-menu .ag-menu-links a,nav.ag-menu .ag-menu-details summary{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:4px 8px;font-size:20px;line-height:1.15;font-weight:600;letter-spacing:normal;color:#f8ebd3;text-decoration:none;border:0;border-bottom:1px solid transparent;white-space:nowrap;cursor:pointer;background:transparent}
+nav.ag-menu .ag-menu-links a:hover,nav.ag-menu .ag-menu-details summary:hover{color:#f6d889}
+nav.ag-menu .ag-menu-links a[aria-current],nav.ag-menu .ag-menu-links .ag-menu-parent{color:#f6d889;border-bottom-color:#bfa16a}
+nav.ag-menu :is(a,summary):focus-visible{outline:2px solid #f6d889;outline-offset:-2px;border-radius:3px}
+nav.ag-menu .ag-menu-secondary{width:fit-content;margin-inline:auto;border-top:1px solid #c8a76740;gap:0 clamp(12px,2.6vw,32px)}
+nav.ag-menu .ag-menu-secondary a{font-size:17px;color:#e0cba6}
+nav.ag-menu .ag-menu-mobile{display:none}
+@media(max-width:700px){
+ nav.ag-menu{padding:2px clamp(8px,3vw,16px)}
+ nav.ag-menu .ag-menu-desktop{display:none}
+ nav.ag-menu .ag-menu-mobile{display:flex;align-items:center;justify-content:space-between;gap:5px}
+ nav.ag-menu .ag-menu-shortcuts{flex:1;justify-content:space-evenly;flex-wrap:nowrap;gap:0}
+ nav.ag-menu .ag-menu-links a,nav.ag-menu .ag-menu-details summary{font-size:18px;padding:4px 7px}
+ nav.ag-menu .ag-menu-details{margin:0;padding:0;border:0;background:transparent;position:static}
+ nav.ag-menu .ag-menu-details summary{border:1px solid #c8a76770;border-radius:4px;list-style:none;min-width:76px}
+ nav.ag-menu .ag-menu-details summary::-webkit-details-marker{display:none}
+ nav.ag-menu .ag-menu-icon{display:inline-block;width:11px;height:7px;border-block:1px solid currentColor}
+ nav.ag-menu .ag-menu-details:not([open]) .ag-menu-panel{display:none}
+ nav.ag-menu .ag-menu-panel{position:absolute;inset:auto 0 auto;top:100%;z-index:99;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;padding:15px clamp(14px,5vw,25px);background:#171019;border-block:1px solid #c8a76760;box-shadow:0 12px 24px #0006;max-height:70vh;overflow-y:auto}
+ nav.ag-menu .ag-menu-group>p{margin:0;padding:5px 5px 4px;color:#ddc08b;font:600 10px/1.3 system-ui,sans-serif;letter-spacing:.11em;text-transform:uppercase}
+ nav.ag-menu .ag-menu-group .ag-menu-links{display:block}
+ nav.ag-menu .ag-menu-group .ag-menu-links a{justify-content:flex-start;white-space:normal;border-bottom-color:#c8a76724;padding-inline:5px}
+ nav.ag-menu .ag-menu-group .ag-menu-links a:is([aria-current],.ag-menu-parent){border-bottom-color:#bfa16a}
+}
+@media(max-width:340px){nav.ag-menu .ag-menu-links a,nav.ag-menu .ag-menu-details summary{font-size:17px;padding-inline:5px}}
