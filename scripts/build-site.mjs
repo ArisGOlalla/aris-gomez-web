@@ -131,7 +131,7 @@ function enhanceBiography(html) {
       <p class="ag-bio-eyebrow">BIOGRAFÍA OFICIAL <span aria-hidden="true"> / </span> ARIS GÓMEZ OLALLA</p>
       <h1 id="ag-bio-title">Una vida.<br><em>Muchas formas de contarla.</em></h1>
       <p class="ag-bio-intro">Escritora, letrista y compositora. Una trayectoria que une literatura y música.</p>
-      <p class="ag-bio-about">Nacida en Madrid, Aris Gómez Olalla escribe sus propias letras y las transforma en ritmo con ayuda de la inteligencia artificial en su proyecto <strong>ARIS G</strong>. Sus álbumes son <cite><a href="/love-frecuency.html">LOVE FRECUENCY</a></cite> y <cite><a href="/musica.html#navidad-sin-filtro">Navidad sin filtro</a></cite>.</p>
+      <p class="ag-bio-about">Nacida en Madrid, Aris Gómez Olalla escribe sus propias letras y las transforma en ritmo con ayuda de la inteligencia artificial en su proyecto <strong>ARIS G</strong>. Sus álbumes son <cite><a href="/love-frecuency.html">LOVE FRECUENCY</a></cite> y <cite><a href="/navidad-sin-filtro.html">Navidad sin filtro</a></cite>.</p>
       <div class="ag-bio-actions">
         <a href="/libros.html" class="ag-bio-btn ag-bio-btn-solid">Explorar mis libros <span aria-hidden="true">↗</span></a>
         <a href="/aris-g.html" class="ag-bio-btn">Descubrir ARIS G <span aria-hidden="true">↗</span></a>
@@ -166,7 +166,7 @@ function enhanceBiography(html) {
       <article class="ag-bio-path-item">
         <span class="ag-bio-number">02 / MÚSICA</span>
         <h3>La palabra que suena</h3>
-        <p>Aris Gómez Olalla es letrista y compositora, no cantante. <strong>ARIS G</strong> es su proyecto musical: escribe las letras y compone las canciones, y emplea inteligencia artificial para producirlas y generar las voces. Su discografía incluye <cite><a href="/love-frecuency.html">LOVE FRECUENCY</a></cite>, un álbum dedicado a MK MAIK, y <cite><a href="/musica.html#navidad-sin-filtro">NAVIDAD SIN FILTRO</a></cite>, nueve canciones navideñas en español e inglés.</p>
+        <p>Aris Gómez Olalla es letrista y compositora, no cantante. <strong>ARIS G</strong> es su proyecto musical: escribe las letras y compone las canciones, y emplea inteligencia artificial para producirlas y generar las voces. Su discografía incluye <cite><a href="/love-frecuency.html">LOVE FRECUENCY</a></cite>, un álbum dedicado a MK MAIK, y <cite><a href="/navidad-sin-filtro.html">NAVIDAD SIN FILTRO</a></cite>, nueve canciones navideñas en español e inglés.</p>
         <a href="/musica.html">Escuchar música <span aria-hidden="true">↗</span></a>
       </article>
       <article class="ag-bio-path-item">
