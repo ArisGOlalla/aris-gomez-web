@@ -1,5 +1,6 @@
 import { cp, mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 
 const output = 'dist';
 
@@ -16,10 +17,10 @@ function withoutBlogNavigation(html) {
 
 function enhanceHomePage(html) {
   // Use the same literary author identity as the biography and book details.
-  html = html.replace("<script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"Person\", \"name\": \"Aris Gómez\", \"jobTitle\": \"Escritora y conferenciante\", \"description\": \"Autora de Aris: de la oscuridad a la libertad y La vida psicológica es un SUGUS.\", \"url\": \"https://arisgomez.com/\", \"image\": \"https://arisgomez.com/autora.png\"}</script>", "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Person\",\"@id\":\"https://www.arisgomez.com/#aris-gomez\",\"name\":\"Aris Gómez Olalla\",\"alternateName\":[\"Aris Gómez\",\"ARIS G\"],\"jobTitle\":[\"Escritora\",\"Autora musical\"],\"description\":\"Escritora madrileña, autora de ARIS: De la oscuridad a la libertad, La vida psicológica es un SUGUS, El polígamo y El silencio del hombre, y creadora musical como ARIS G.\",\"url\":\"https://www.arisgomez.com/\",\"image\":\"https://www.arisgomez.com/autora.png\",\"sameAs\":[\"https://www.instagram.com/arisgolalla/\",\"https://www.instagram.com/arisgomezautora/\",\"https://www.instagram.com/arisgmusic/\",\"https://isni.org/isni/0000000532441983\",\"https://www.wikidata.org/wiki/Q139817546\"],\"mainEntityOfPage\":{\"@id\":\"https://www.arisgomez.com/\"},\"subjectOf\":[{\"@id\":\"https://www.arisgomez.com/musica.html#pagina\"},{\"@id\":\"https://www.arisgomez.com/aris-g.html#perfil\"}],\"identifier\":{\"@type\":\"PropertyValue\",\"propertyID\":\"ISNI\",\"value\":\"0000000532441983\",\"url\":\"https://isni.org/isni/0000000532441983\"}}</script>");
+  html = html.replace("<script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"Person\", \"name\": \"Aris Gómez\", \"jobTitle\": \"Escritora y conferenciante\", \"description\": \"Autora de Aris: de la oscuridad a la libertad y La vida psicológica es un SUGUS.\", \"url\": \"https://arisgomez.com/\", \"image\": \"https://arisgomez.com/autora.png\"}</script>", "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Person\",\"@id\":\"https://www.arisgomez.com/#aris-gomez\",\"name\":\"Aris Gómez Olalla\",\"alternateName\":[\"Aris Gómez\",\"ARIS G\"],\"jobTitle\":[\"Escritora\",\"Letrista\",\"Compositora\"],\"description\":\"Escritora, autora de ARIS: De la oscuridad a la libertad, La vida psicológica es un SUGUS, El polígamo y El silencio del hombre, y creadora musical como ARIS G.\",\"url\":\"https://www.arisgomez.com/\",\"image\":\"https://www.arisgomez.com/autora.png\",\"sameAs\":[\"https://www.instagram.com/arisgolalla/\",\"https://www.instagram.com/arisgomezautora/\",\"https://www.instagram.com/arisgmusic/\",\"https://isni.org/isni/0000000532441983\",\"https://www.wikidata.org/wiki/Q139817546\"],\"mainEntityOfPage\":{\"@id\":\"https://www.arisgomez.com/\"},\"subjectOf\":[{\"@id\":\"https://www.arisgomez.com/musica.html#pagina\"},{\"@id\":\"https://www.arisgomez.com/aris-g.html#perfil\"}],\"identifier\":{\"@type\":\"PropertyValue\",\"propertyID\":\"ISNI\",\"value\":\"0000000532441983\",\"url\":\"https://isni.org/isni/0000000532441983\"}}</script>");
   // Correct the narrative voice and keep the music feature current.
   html = html.replace("Mi historia de supervivencia y reconstrucción, contada en primera persona.", "Mi historia de supervivencia y reconstrucción, narrada en tercera persona.");
-  html = html.replace("      <p class=\"kicker\">Música · Mis primeros sencillos</p>\n      <h3><a href=\"musica.html#aris-g\">ARIS G</a></h3>\n      <p>«Putito Grillo» y «El ego tiene wifi»: dos canciones en las que llevo al pop urbano el humor y las letras que también me acompañan al escribir.</p>\n      <a class=\"btn btn-outline\" href=\"musica.html#aris-g\">Descubrir mi música <span aria-hidden=\"true\">↗</span></a>", "      <p class=\"kicker\">Música · Nuevo álbum</p>\n      <h3><a href=\"love-frecuency.html\">LOVE FRECUENCY</a></h3>\n      <p>Aris Gómez Olalla escribe y compone como ARIS G, su proyecto de creación musical con inteligencia artificial. Descubre sus álbumes <a href=\"love-frecuency.html\">LOVE FRECUENCY</a> y <a href=\"musica.html#navidad-sin-filtro\">NAVIDAD SIN FILTRO</a>.</p>\n      <a class=\"btn btn-outline\" href=\"love-frecuency.html\">Descubrir el álbum <span aria-hidden=\"true\">↗</span></a>");
+  html = html.replace("      <p class=\"kicker\">Música · Mis primeros sencillos</p>\n      <h3><a href=\"musica.html#aris-g\">ARIS G</a></h3>\n      <p>«Putito Grillo» y «El ego tiene wifi»: dos canciones en las que llevo al pop urbano el humor y las letras que también me acompañan al escribir.</p>\n      <a class=\"btn btn-outline\" href=\"musica.html#aris-g\">Descubrir mi música <span aria-hidden=\"true\">↗</span></a>", "      <p class=\"kicker\">Música · Álbumes de ARIS G</p>\n      <h3><a href=\"aris-g.html\">ARIS G</a></h3>\n      <p>Descubre <a href=\"love-frecuency.html\">LOVE FRECUENCY</a> y <a href=\"navidad-sin-filtro.html\">NAVIDAD SIN FILTRO</a>, con letras y composición de Aris Gómez Olalla y voces generadas con inteligencia artificial.</p>\n      <a class=\"btn btn-outline\" href=\"aris-g.html\">Ver toda la discografía <span aria-hidden=\"true\">↗</span></a>");
   // An editorial hub rather than another book-feature section.
   const section = `
 <section class="ag-home-signature" aria-labelledby="ag-home-signature-heading">
@@ -89,8 +90,11 @@ function enhanceHomePage(html) {
   if (at === -1) throw new Error('Cannot find the homepage content insertion point');
   let result = html.slice(0, at) + section + html.slice(at);
   const previousIntro = '<p class="muted">Autora de <em>Aris: de la oscuridad a la libertad</em> y <em>La vida psicológica es un SUGUS</em>. Dos libros que te invitan a explorar tus emociones y a descubrir un camino hacia la libertad.</p>';
-  const currentIntro = '<p class="muted">Escribo sobre la memoria, el silencio y la libertad de volver a decidir. En mis libros conviven el testimonio, la ficción y la reflexión.</p>';
-  result = result.replace(previousIntro, currentIntro);
+  const currentIntro = '<p class="muted">Soy <strong>Aris Gómez Olalla</strong>, autora de obras testimoniales, narrativa y reflexión emocional, y creadora del proyecto musical <a href="aris-g.html">ARIS G</a>. Escribo sobre la memoria, el silencio y la libertad de volver a decidir.</p>';
+  result = result.replace(previousIntro, currentIntro)
+    .replace('<p class="kicker">Autora · Superviviente · Inspiración</p>', '<p class="kicker">Escritora · Letrista · Compositora</p>')
+    .replace('<a class="btn btn-outline" href="biografia.html">Conocer mi historia</a></div>', '<a class="btn btn-outline" href="biografia.html">Conocer mi historia</a><a class="btn btn-outline" href="prensa-ultimas-publicaciones.html">Últimas noticias</a></div>');
+  result = result.replace(/(<\/article>\s*<\/section>\s*)(<\/section>\s*<section class="novedades")/, '$1<p style="margin:30px 0 0"><a class="btn btn-outline" href="libros.html">Ver todos mis libros</a></p>\n$2');
   const silenceCard = `<section class="coleccion-inicio" id="el-silencio-inicio" aria-labelledby="silencio-inicio-coleccion">
     <div class="coleccion-entrada">
       <p class="kicker">Ya disponible</p>
@@ -111,13 +115,31 @@ function enhanceHomePage(html) {
   if (!result.includes(bookMarker)) throw new Error('Home book catalog insertion point not found');
   result = result.replace(bookMarker, () => silenceCard + '\n  ' + bookMarker);
   result = result.replace(/<\/head>/i, css + '</head>');
-  const seo = 'Aris Gómez, autora y artista: libros, música y trayectoria. Su obra ARIS: De la oscuridad a la libertad cuenta con prólogo de Mabel Lozano.';
+  const seo = 'Aris Gómez Olalla, escritora, letrista y compositora de ARIS G. Descubre sus libros, El silencio del hombre, su música y las últimas publicaciones en prensa.';
   if (/<meta\s+name=["']description["']/i.test(result)) {
     result = result.replace(/<meta\s+name=["']description["'][^>]*>/i, '<meta name="description" content="' + seo + '">');
   } else {
     result = result.replace(/<\/head>/i, '<meta name="description" content="' + seo + '"></head>');
   }
+  result = result.replace(/(<meta property="og:description" content=")[^"]*"/i, '$1' + seo + '"');
   return result;
+}
+
+// Keep the original artwork byte-for-byte, but serve separately so lazy images no longer inflate the HTML.
+async function externalizeHomeImages(html) {
+  const pattern = /src="data:image\/(jpeg|png);base64,([A-Za-z0-9+/=]+)"/g;
+  const images = [...html.matchAll(pattern)];
+  if (!images.length) return html;
+  const folder = path.join(output, 'assets', 'home-images');
+  await mkdir(folder, { recursive: true });
+  for (const match of images) {
+    const data = Buffer.from(match[2], 'base64');
+    const hash = createHash('sha256').update(data).digest('hex').slice(0, 16);
+    const name = hash + (match[1] === 'jpeg' ? '.jpg' : '.png');
+    await writeFile(path.join(folder, name), data);
+    html = html.replace(match[0], 'src="/assets/home-images/' + name + '"');
+  }
+  return html;
 }
 
 
@@ -317,7 +339,7 @@ async function build(directory = '.') {
     } else if (/\.html$/i.test(entry.name)) {
       const html = await readFile(file, 'utf8');
       let page = withoutBlogNavigation(html);
-      if (directory === '.' && entry.name === 'index.html') page = enhanceHomePage(page);
+      if (directory === '.' && entry.name === 'index.html') page = await externalizeHomeImages(enhanceHomePage(page));
       if (directory === '.' && entry.name === 'biografia.html') page = enhanceBiography(page);
       if (directory === '.' && entry.name === 'libros.html') page = enhanceBooks(page);
       // Keep public editorial pages discoverable without restoring the hidden Blog menu tab.
