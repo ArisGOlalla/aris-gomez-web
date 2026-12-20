@@ -297,8 +297,11 @@ body.ag-books-premium{--ag-book-gold:#dfc395;--ag-book-line:rgba(231,204,157,.22
   </article>
 </section>`;
   const bookMarker = '<section class="serie-psicologia" id="el-poligamo"';
-  if (!result.includes(bookMarker)) throw new Error('Book catalog insertion point not found');
-  result = result.replace(bookMarker, () => silencioCard + '\n' + bookMarker);
+  // The catalog already contains the editorial card; only insert a fallback when absent.
+  if (!/<section\b[^>]*\bid=["']el-silencio-del-hombre["']/i.test(result)) {
+    if (!result.includes(bookMarker)) throw new Error('Book catalog insertion point not found');
+    result = result.replace(bookMarker, () => silencioCard + '\n' + bookMarker);
+  }
   result=result.replace(/<\/head>/i,css+'</head>');
   return result;
 }
