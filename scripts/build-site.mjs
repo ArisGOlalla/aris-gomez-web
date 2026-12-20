@@ -150,13 +150,14 @@ function enhanceBiography(html) {
 <main id="contenido" class="ag-bio">
   <section class="ag-bio-hero" aria-labelledby="ag-bio-title">
     <div class="ag-bio-hero-copy">
-      <p class="ag-bio-eyebrow">BIOGRAFÍA OFICIAL <span aria-hidden="true"> / </span> ARIS GÓMEZ OLALLA</p>
-      <h1 id="ag-bio-title">Una vida.<br><em>Muchas formas de contarla.</em></h1>
-      <p class="ag-bio-intro">Escritora, letrista y compositora. Una trayectoria que une literatura y música.</p>
-      <p class="ag-bio-about">Nacida en Madrid, Aris Gómez Olalla escribe sus propias letras y las transforma en ritmo con ayuda de la inteligencia artificial en su proyecto <strong>ARIS G</strong>. Sus álbumes son <cite><a href="/love-frecuency.html">LOVE FRECUENCY</a></cite> y <cite><a href="/navidad-sin-filtro.html">Navidad sin filtro</a></cite>.</p>
+      <p class="ag-bio-eyebrow">BIOGRAFÍA OFICIAL</p>
+      <h1 id="ag-bio-title">Aris Gómez<br><em>Olalla</em></h1>
+      <p class="ag-bio-intro">Escritora, letrista y compositora. Una vida, muchas formas de contarla.</p>
+      <p class="ag-bio-about">Nacida en Madrid, Aris Gómez Olalla es autora de obras testimoniales, narrativa y reflexión emocional. Su trayectoria une literatura, concienciación social y composición musical a través de su proyecto <strong><a href="/aris-g.html">ARIS G</a></strong>.</p>
       <div class="ag-bio-actions">
         <a href="/libros.html" class="ag-bio-btn ag-bio-btn-solid">Explorar mis libros <span aria-hidden="true">↗</span></a>
         <a href="/aris-g.html" class="ag-bio-btn">Descubrir ARIS G <span aria-hidden="true">↗</span></a>
+        <a href="/prensa.html" class="ag-bio-btn">Prensa y entrevistas <span aria-hidden="true">↗</span></a>
       </div>
       <div class="ag-bio-identities"><span>LITERATURA</span><span>COMPOSICIÓN</span><span>PROYECTOS ARTÍSTICOS</span></div>
     </div>
@@ -182,19 +183,19 @@ function enhanceBiography(html) {
       <article class="ag-bio-path-item">
         <span class="ag-bio-number">01 / LITERATURA</span>
         <h3>La palabra escrita</h3>
-        <p>Aris Gómez Olalla, que publica también como Aris Gómez, es autora de <cite>ARIS: De la oscuridad a la libertad</cite>, autobiografía narrada en tercera persona publicada por Círculo Rojo; <cite>La vida psicológica es un SUGUS</cite>, sobre las emociones; y <cite>El polígamo</cite>, novela de secretos y suspense. En <cite><a href="/el-silencio-del-hombre.html">El silencio del hombre</a></cite>, ensayo testimonial, reflexiona en primera persona sobre el control, la trata y la recuperación de la propia libertad.</p>
+        <p>Aris Gómez Olalla, que publica también como Aris Gómez, es autora de <cite><a href="/aris-de-la-oscuridad-a-la-libertad.html">ARIS: De la oscuridad a la libertad</a></cite>, autobiografía narrada en tercera persona publicada por Círculo Rojo; <cite><a href="/la-vida-psicologica-es-un-sugus.html">La vida psicológica es un SUGUS</a></cite>, sobre las emociones; y <cite><a href="/el-poligamo.html">El polígamo</a></cite>, novela de secretos y suspense. En <cite><a href="/el-silencio-del-hombre.html">El silencio del hombre</a></cite>, ensayo testimonial, reflexiona en primera persona sobre el control, la trata y la recuperación de la propia libertad.</p>
         <a href="/libros.html">Ver publicaciones <span aria-hidden="true">↗</span></a>
       </article>
       <article class="ag-bio-path-item">
         <span class="ag-bio-number">02 / MÚSICA</span>
         <h3>La palabra que suena</h3>
         <p>Aris Gómez Olalla es letrista y compositora, no cantante. <strong>ARIS G</strong> es su proyecto musical: escribe las letras y compone las canciones, y emplea inteligencia artificial para producirlas y generar las voces. Su discografía incluye <cite><a href="/love-frecuency.html">LOVE FRECUENCY</a></cite>, un álbum dedicado a MK MAIK, y <cite><a href="/navidad-sin-filtro.html">NAVIDAD SIN FILTRO</a></cite>, nueve canciones navideñas en español e inglés.</p>
-        <a href="/musica.html">Escuchar música <span aria-hidden="true">↗</span></a>
+        <a href="/aris-g.html">Ver discografía <span aria-hidden="true">↗</span></a>
       </article>
       <article class="ag-bio-path-item">
         <span class="ag-bio-number">03 / COMUNICACIÓN</span>
         <h3>Más allá de las páginas</h3>
-        <p>Entrevistas, prensa y proyectos audiovisuales completan una trayectoria donde la escritura y la creación se abren al diálogo con otras audiencias.</p>
+        <p>Sus <a href="/medios-audiovisuales.html">entrevistas y apariciones en televisión</a> y las <a href="/prensa-ultimas-publicaciones.html">publicaciones recientes en prensa</a> acercan su trayectoria literaria y su labor de concienciación a nuevos públicos.</p>
         <a href="/prensa.html">Ver prensa <span aria-hidden="true">↗</span></a>
       </article>
     </div>
@@ -260,8 +261,9 @@ function enhanceBiography(html) {
   let result = html.replace(/<main\b[^>]*>[\s\S]*?<\/main>/i, page);
   if (result === html) throw new Error('Biography main content not found');
   result = result.replace(/<\/head>/i, css + '</head>');
-  const description = 'Biografía oficial de Aris Gómez Olalla, escritora madrileña y artista ARIS G. Trayectoria literaria, libros, composición musical, prensa y colaboraciones.';
+  const description = 'Biografía oficial de Aris Gómez Olalla, escritora, letrista y compositora. Conoce sus libros, su proyecto musical ARIS G, su trayectoria y sus entrevistas.';
   result = result.replace(/<meta\s+name=["']description["'][^>]*>/i, '<meta name="description" content="' + description + '">');
+  result = result.replace(/(<meta (?:name|property)="(?:og:description|twitter:description)" content=")[^"]*"/gi, '$1' + description + '"');
   return result;
 }
 
