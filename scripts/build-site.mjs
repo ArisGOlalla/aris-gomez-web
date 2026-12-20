@@ -126,8 +126,8 @@ function enhanceHomePage(html) {
 }
 
 // Keep the original artwork byte-for-byte, but serve separately so lazy images no longer inflate the HTML.
-async function externalizeHomeImages(html) {
-  const pattern = /src="data:image\/(jpeg|png);base64,([A-Za-z0-9+/=]+)"/g;
+async function externalizePageImages(html) {
+  const pattern = /src="data:image\/(jpeg|png|webp);base64,([A-Za-z0-9+/=]+)"/g;
   const images = [...html.matchAll(pattern)];
   if (!images.length) return html;
   const folder = path.join(output, 'assets', 'home-images');
@@ -135,7 +135,7 @@ async function externalizeHomeImages(html) {
   for (const match of images) {
     const data = Buffer.from(match[2], 'base64');
     const hash = createHash('sha256').update(data).digest('hex').slice(0, 16);
-    const name = hash + (match[1] === 'jpeg' ? '.jpg' : '.png');
+    const name = hash + (match[1] === 'jpeg' ? '.jpg' : '.' + match[1]);
     await writeFile(path.join(folder, name), data);
     html = html.replace(match[0], 'src="/assets/home-images/' + name + '"');
   }
@@ -327,6 +327,26 @@ body.ag-books-premium{--ag-book-gold:#dfc395;--ag-book-line:rgba(231,204,157,.22
     result = result.replace(bookMarker, () => silencioCard + '\n' + bookMarker);
   }
   result=result.replace(/<\/head>/i,css+'</head>');
+  // Match the catalogue's entity IDs to the standalone book detail pages.
+  result = result.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi, (tag, raw) => {
+    let data;
+    try { data = JSON.parse(raw); } catch { return tag; }
+    const books = data['@type'] === 'CollectionPage'
+      ? (data.mainEntity?.itemListElement || []).map(x => x.item)
+      : data['@type'] === 'Book' ? [data] : [];
+    for (const book of books) {
+      if (!book || book['@type'] !== 'Book' || !book.url) continue;
+      book['@id'] = book.url + '#libro';
+      if (book.author) {
+        book.author['@id'] = 'https://www.arisgomez.com/#aris-gomez';
+        book.author.url = 'https://www.arisgomez.com/biografia.html';
+      }
+      if (book.image === 'https://arisgomez.com/el-poligamo-portada.jpg') {
+        book.image = 'https://www.arisgomez.com/el-poligamo-portada.jpg';
+      }
+    }
+    return '<script type="application/ld+json">' + JSON.stringify(data) + '</script>';
+  });
   return result;
 }
 
@@ -341,9 +361,9 @@ async function build(directory = '.') {
     } else if (/\.html$/i.test(entry.name)) {
       const html = await readFile(file, 'utf8');
       let page = withoutBlogNavigation(html);
-      if (directory === '.' && entry.name === 'index.html') page = await externalizeHomeImages(enhanceHomePage(page));
+      if (directory === '.' && entry.name === 'index.html') page = await externalizePageImages(enhanceHomePage(page));
       if (directory === '.' && entry.name === 'biografia.html') page = enhanceBiography(page);
-      if (directory === '.' && entry.name === 'libros.html') page = enhanceBooks(page);
+      if (directory === '.' && entry.name === 'libros.html') page = await externalizePageImages(enhanceBooks(page));
       // Keep public editorial pages discoverable without restoring the hidden Blog menu tab.
       if (directory === '.' && ['index.html','biografia.html','libros.html'].includes(entry.name)) {
         page = page.replace(/<\/footer>/i, '<p><a href="/blog.html">Artículos y reflexiones de Aris Gómez</a> · <a href="/prensa-archivo.html">Archivo de publicaciones en prensa</a></p></footer>');
