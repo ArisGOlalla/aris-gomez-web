@@ -43,7 +43,7 @@ em{color:var(--gold)}
 [aria-current]{color:var(--gold);box-shadow:0 1px var(--gold)}
 main,footer{width:min(1160px,91%);margin:auto}
 [id]{scroll-margin-top:24px}
-.eyebrow,.ag-coverage-kicker,.mast-bar h2,.story small,.amazon-feature-kicker{font:600 11px/1.6 Manrope,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:var(--gold)}
+.eyebrow,.ag-coverage-kicker,.mast-bar h2,.amazon-feature-kicker{font:600 11px/1.6 Manrope,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:var(--gold)}
 .heading,.links,.press-actions,.section-heading,.mast-bar,.mast-controls,.filters,footer{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .heading,.section-heading,.mast-bar,footer{justify-content:space-between}
 .heading{padding:34px 0 28px}.heading h1{font-size:clamp(46px,5vw,68px);font-weight:400}.heading .eyebrow{letter-spacing:.24em}
@@ -81,13 +81,13 @@ blockquote{margin:0 0 10px;font:italic 500 clamp(23px,2vw,29px)/1.16 var(--serif
 .music{margin:56px 0 32px;display:grid;grid-template-columns:1fr 24% 24%;align-items:center;gap:3%;background:linear-gradient(125deg,#2c1a30,#17101c);border:1px solid var(--line);border-radius:10px;padding:clamp(22px,3vw,44px)}
 .music h2{margin:10px 0;font-size:clamp(54px,5vw,76px)}
 .music p{max-width:40ch;margin-bottom:20px}
-.album img{width:100%;aspect-ratio:1;border-radius:5px;margin-bottom:10px}
+.album img{width:100%;height:auto;aspect-ratio:1;object-fit:contain;border-radius:5px;margin-bottom:10px}
 .album{font-size:14px}
 .games,footer{border-block:1px solid var(--line);padding:24px 0;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .games h3{font-size:34px}
 .media{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:48px}
 .media a{display:flex;align-items:center;gap:22px;border:1px solid var(--line);border-radius:8px;overflow:hidden;padding-right:14px;background:#1a1120}
-.media img{width:34%;object-fit:cover;align-self:stretch;min-height:184px;max-height:215px;object-position:50% 30%}
+.media img{flex:none;width:34%;object-fit:cover;align-self:stretch;min-height:184px;max-height:215px;object-position:50% 30%}
 .media h3{margin:8px 0}
 .media a:hover{border-color:var(--gold)}
 footer{color:var(--muted);font-size:13px;border-bottom:0}
