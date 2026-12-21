@@ -16,134 +16,126 @@ function withoutBlogNavigation(html) {
 
 
 function enhanceHomePage(html) {
-  const prologue = `<aside class="home-prologue" aria-labelledby="home-prologue-name">
-    <a href="aris-de-la-oscuridad-a-la-libertad.html#mabel-lozano-prologo">
-      <span class="home-credit">Prólogo de</span>
-      <strong id="home-prologue-name">Mabel Lozano</strong>
-      <cite>Aris: De la oscuridad a la libertad</cite>
-      <span aria-hidden="true" class="home-arrow">↗</span>
-    </a>
-    <blockquote>«Ha sabido transformar todo su dolor en luz para iluminar un nuevo camino».</blockquote>
-  </aside>`;
-  const creditStyles = `<style>
-  .home-prologue{margin:22px 0 26px;padding:4px 0 4px clamp(14px,2vw,24px);border-left:2px solid #d5b576;background:linear-gradient(90deg,rgba(223,190,126,.055),transparent)}
-  .home-prologue a{position:relative;display:block;padding:6px 32px 4px 0;color:var(--gold-soft);text-decoration:none}
-  .home-credit{display:block;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.21em;text-transform:uppercase;color:#dfc48d}
-  #home-prologue-name{display:block;margin:3px 0 5px;font-size:clamp(32px,4vw,48px);font-weight:500;line-height:1.04}
-  .home-prologue cite{font-size:clamp(19px,2vw,23px);line-height:1.25}
-  .home-prologue a:is(:hover,:focus-visible) cite{text-decoration:underline;text-underline-offset:4px}
-  .home-arrow{position:absolute;right:6px;top:32%;font-size:23px}
-  .home-prologue blockquote{margin:6px 12px 8px 0;padding:0;border:0;font-size:clamp(18px,1.5vw,21px);line-height:1.35;color:#e3d6d3}
-  </style>`;
-  html = html.replace('</head>', creditStyles + '</head>');
-  html = html.replace(/<p class="lead">[^<]+<\/p>/, '<p class="lead">Historias que se leen, se sienten y se escuchan.</p>' + prologue)
-    .replace(/<div class="about-copy">[\s\S]*?<div class="buttons">/, '<div class="about-copy"><p>En mi primer libro elegí contar mi vida en tercera persona. En <em>El silencio del hombre</em> escribo en primera persona sobre la trata y lo que significa recuperar la libertad de decidir.</p><div class="buttons">')
-    .replace('Descubrir mi historia <span', 'Ver el libro <span')
-    .replace('</head>', '<style>@media(max-width:600px){.hero-copy .buttons{display:grid;grid-template-columns:1fr}.hero-copy .buttons a{width:100%;justify-content:center;text-align:center;box-sizing:border-box}}</style></head>');
-  // Use the same literary author identity as the biography and book details.
+  // Retain original embedded artwork for externalizePageImages.
+  const images = html.match(/<img [^>]+>/g);
+  if (!images || images.length !== 4) throw new Error('Review homepage artwork before publishing');
+  const [portrait, memoir, sugus, novel] = images;
   html = html.replace("<script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"Person\", \"name\": \"Aris Gómez\", \"jobTitle\": \"Escritora y conferenciante\", \"description\": \"Autora de Aris: de la oscuridad a la libertad y La vida psicológica es un SUGUS.\", \"url\": \"https://arisgomez.com/\", \"image\": \"https://arisgomez.com/autora.png\"}</script>", "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Person\",\"@id\":\"https://www.arisgomez.com/#aris-gomez\",\"name\":\"Aris Gómez Olalla\",\"alternateName\":[\"Aris Gómez\",\"ARIS G\"],\"jobTitle\":[\"Escritora\",\"Letrista\",\"Compositora\"],\"description\":\"Escritora, autora de ARIS: De la oscuridad a la libertad, La vida psicológica es un SUGUS, El polígamo y El silencio del hombre, y creadora musical como ARIS G.\",\"url\":\"https://www.arisgomez.com/\",\"image\":\"https://www.arisgomez.com/autora.png\",\"sameAs\":[\"https://www.instagram.com/arisgolalla/\",\"https://www.instagram.com/arisgomezautora/\",\"https://www.instagram.com/arisgmusic/\",\"https://isni.org/isni/0000000532441983\",\"https://www.wikidata.org/wiki/Q139817546\"],\"mainEntityOfPage\":{\"@id\":\"https://www.arisgomez.com/\"},\"subjectOf\":[{\"@id\":\"https://www.arisgomez.com/musica.html#pagina\"},{\"@id\":\"https://www.arisgomez.com/aris-g.html#perfil\"}],\"identifier\":{\"@type\":\"PropertyValue\",\"propertyID\":\"ISNI\",\"value\":\"0000000532441983\",\"url\":\"https://isni.org/isni/0000000532441983\"}}</script>");
-  // Correct the narrative voice and keep the music feature current.
-  html = html.replace("Mi historia de supervivencia y reconstrucción, contada en primera persona.", "Mi historia de supervivencia y reconstrucción, narrada en tercera persona. Con prólogo de <strong>Mabel Lozano</strong>.");
-  html = html.replace("      <p class=\"kicker\">Música · Mis primeros sencillos</p>\n      <h3><a href=\"musica.html#aris-g\">ARIS G</a></h3>\n      <p>«Putito Grillo» y «El ego tiene wifi»: dos canciones en las que llevo al pop urbano el humor y las letras que también me acompañan al escribir.</p>\n      <a class=\"btn btn-outline\" href=\"musica.html#aris-g\">Descubrir mi música <span aria-hidden=\"true\">↗</span></a>", "      <p class=\"kicker\">Música · Álbumes de ARIS G</p>\n      <h3><a href=\"aris-g.html\">ARIS G</a></h3>\n      <p>Descubre <a href=\"love-frecuency.html\">LOVE FRECUENCY</a> y <a href=\"navidad-sin-filtro.html\">NAVIDAD SIN FILTRO</a>, con letras y composición de Aris Gómez Olalla y voces generadas con inteligencia artificial.</p>\n      <a class=\"btn btn-outline\" href=\"aris-g.html\">Ver toda la discografía <span aria-hidden=\"true\">↗</span></a>");
-  // An editorial hub rather than another book-feature section.
-  const section = `
-<section class="ag-home-signature" aria-labelledby="ag-home-signature-heading">
-  <div class="ag-home-signature-shell">
-    <div class="ag-home-signature-top">
-      <div>
-        <p class="ag-home-signature-kicker">EL UNIVERSO DE ARIS GÓMEZ</p>
-        <h2 id="ag-home-signature-heading">Historias que se escriben.<br><em>Voces que permanecen.</em></h2>
-      </div>
-      <p class="ag-home-signature-intro">Literatura, música y una trayectoria personal que encuentra nuevas formas de expresión. Descubre los proyectos, las publicaciones y la faceta artística de Aris Gómez.</p>
-    </div>
-    <div class="ag-home-signature-grid">
-      <a href="/biografia.html" class="ag-home-signature-tile">
-        <span class="ag-home-signature-index">01 / IDENTIDAD</span>
-        <strong>La autora</strong>
-        <span>Una trayectoria con voz propia.</span>
-        <span class="ag-home-signature-arrow" aria-hidden="true">↗</span>
-      </a>
-      <a href="/musica.html" class="ag-home-signature-tile">
-        <span class="ag-home-signature-index">02 / CREACIÓN</span>
-        <strong>La música</strong>
-        <span>Palabras que encuentran su ritmo.</span>
-        <span class="ag-home-signature-arrow" aria-hidden="true">↗</span>
-      </a>
-      <a href="/prensa.html" class="ag-home-signature-tile">
-        <span class="ag-home-signature-index">03 / PROYECCIÓN</span>
-        <strong>En los medios</strong>
-        <span>Entrevistas, publicaciones y actualidad.</span>
-        <span class="ag-home-signature-arrow" aria-hidden="true">↗</span>
-      </a>
-    </div>
+  const head = html.split('<style')[0]
+    .replace('family=Cormorant+Garamond:wght@300;400;500;600;700&display', 'family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Manrope:wght@400;500;600&display')
+    .replaceAll('Descubre la web oficial de Aris Gómez Olalla, escritora y artista ARIS G. Conoce sus libros, su biografía, su música y sus proyectos.', 'Sitio oficial de Aris Gómez Olalla. Descubre sus libros, el prólogo de Mabel Lozano, la música de ARIS G y sus entrevistas en televisión.');
+  const menu = html.split('<body>')[1].split('<main')[0].replace('<header>', '<header class="site-header">');
+  return head + `<style>
 
-  </div>
-</section>`;
-  const css = `<style id="ag-home-signature-design">
-.ag-home-signature,.ag-home-signature *{box-sizing:border-box}
-.ag-home-signature{position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 0% 0%,rgba(101,61,120,.17),transparent 45%),linear-gradient(145deg,#09060d,#110b18 65%,#09060d);border-block:1px solid rgba(233,208,154,.2);padding:clamp(58px,8vw,108px) 24px 70px;color:#f4eadb;font-family:'Cormorant Garamond',Georgia,serif}
-.ag-home-signature-shell{width:min(1140px,100%);margin:auto}
-.ag-home-signature-top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);align-items:end;gap:clamp(24px,6vw,85px);padding-bottom:44px}
-.ag-home-signature-kicker{font:600 11px/1.5 system-ui,sans-serif!important;letter-spacing:.22em;color:#d6b77d!important;margin:0 0 22px!important}
-.ag-home-signature h2{margin:0!important;font:400 clamp(42px,5.4vw,74px)/1.04 'Cormorant Garamond',Georgia,serif!important;letter-spacing:-.025em;color:#fff3d7!important}
-.ag-home-signature h2 em{color:#d9ba84;font-weight:400}
-.ag-home-signature-intro{max-width:390px;margin:0 0 5px!important;font:400 clamp(20px,2.1vw,25px)/1.5 'Cormorant Garamond',Georgia,serif!important;color:#cdbfae!important}
-.ag-home-signature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.ag-home-signature-tile{position:relative;display:flex;flex-direction:column;min-height:235px;padding:30px 30px 27px;border:1px solid rgba(233,208,154,.24);border-radius:3px;background:linear-gradient(135deg,rgba(255,255,255,.045),rgba(255,255,255,.01));color:#eee2cf!important;text-decoration:none!important;transition:background .2s,border-color .2s,transform .2s}
-.ag-home-signature-tile:hover,.ag-home-signature-tile:focus-visible{background:rgba(233,208,154,.08);border-color:#d9ba84;transform:translateY(-3px)}
-.ag-home-signature-index{font:600 10px/1.6 system-ui,sans-serif;letter-spacing:.17em;color:#c8aa77}
-.ag-home-signature-tile strong{margin-top:auto;margin-bottom:7px;font:500 clamp(29px,3vw,41px)/1.1 'Cormorant Garamond',Georgia,serif;color:#fff3d7}
-.ag-home-signature-tile>span:nth-last-child(2){font:400 19px/1.35 'Cormorant Garamond',Georgia,serif;color:#cdbfae}
-.ag-home-signature-arrow{position:absolute;right:27px;top:25px;font:400 22px/1 sans-serif;color:#d9ba84}
+:root{--gold:#e7c58c;--paper:#fff6e8;--muted:#d4c7d2;--line:#e7c58c40;--serif:'Cormorant Garamond',Georgia,serif;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;color:var(--paper);background:radial-gradient(ellipse 75% 850px at 85% 0,#2c172f,transparent),#0e0912;font:400 15px/1.7 Manrope,Arial,sans-serif}
+a{color:inherit;text-underline-offset:4px}a:hover{color:var(--gold)}button{cursor:pointer;background:none;color:inherit;font:inherit;border:0}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+[hidden]{display:none!important}
+img{display:block;max-width:100%}figure,h1,h2,h3,p{margin:0}
+h1,h2,h3{font:500 clamp(36px,4vw,56px)/1.04 var(--serif);letter-spacing:-.025em;text-wrap:balance}
+em{color:var(--gold)}
+.skip{position:absolute;top:-150px;background:#100b13;padding:10px;z-index:5}.skip:focus{top:0}
+.site-header{background:#0b070f;border-bottom:1px solid var(--line)}
+.site-header ul{display:flex;flex-wrap:wrap;list-style:none;padding:14px 12px;gap:2px clamp(14px,2.4vw,36px);margin:0;justify-content:center}
+.site-header a{display:block;padding:7px 0;font-size:13px;text-decoration:none}
+[aria-current]{color:var(--gold);box-shadow:0 1px var(--gold)}
+main,footer{width:min(1160px,91%);margin:auto}
+[id]{scroll-margin-top:24px}
+.eyebrow,.ag-coverage-kicker,.mast-bar h2,.story small,.amazon-feature-kicker{font:600 11px/1.6 Manrope,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:var(--gold)}
+.heading,.links,.press-actions,.section-heading,.mast-bar,.mast-controls,.filters,footer{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.heading,.section-heading,.mast-bar,footer{justify-content:space-between}
+.heading{padding:34px 0 28px}.heading h1{font-size:clamp(46px,5vw,68px);font-weight:400}.heading .eyebrow{letter-spacing:.24em}
+.links,.press-actions{font-size:13px;font-weight:600;gap:16px 24px}
+.links a,.press-actions a,.button,footer a{text-decoration:none}
+.button{display:inline-flex;align-items:center;justify-content:center;padding:11px 20px;min-height:44px;border-radius:30px;font:600 13px/1.5 Manrope,sans-serif;border:1px solid var(--line);color:var(--gold)}
+.primary,.button:hover{background:var(--gold);color:#1b1120}.primary:hover{background:#fff0d6;color:#120c17}
 
 
 
+main{width:min(1160px,91%)}
+.front{display:grid;grid-template-columns:52% 48%;position:relative;align-items:center;margin-top:24px;padding:clamp(34px,4vw,60px) 0}
+.portrait{position:absolute;inset:0 0 0 46%;margin:0;mask-image:linear-gradient(to right,transparent,#000 30%);overflow:hidden;border-radius:0 12px 12px 0}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 27%}
+.identity,.story{position:relative;grid-column:1}
+h1{font-size:clamp(66px,7vw,100px);line-height:1;margin:14px 0 20px;letter-spacing:-.045em}
+.identity .eyebrow{letter-spacing:.23em}
+.story>p{max-width:45ch;color:var(--muted);font-size:clamp(16px,1.3vw,19px);text-wrap:pretty}
+.story .links{margin:24px 0 36px}
+.quote{display:block;color:inherit;text-decoration:none;padding-left:20px;border-left:2px solid var(--gold);max-width:460px}
+blockquote{margin:0 0 10px;font:italic 500 clamp(23px,2vw,29px)/1.16 var(--serif)}
+.quote strong{font:500 24px/1.2 var(--serif);color:var(--gold)}
+.quote small{display:block;font-size:12px;margin-top:4px;color:var(--muted)}
+.section-heading{margin:54px 0 24px;align-items:baseline}
+.shelf{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2vw,30px)}
+.shelf article{min-width:0}
+.shelf a,.music a,.media a{text-decoration:none}
+.cover{background:radial-gradient(ellipse at 50% 30%,#443047,#1d1322);border:1px solid var(--line);border-radius:8px;display:grid;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr);place-items:center;aspect-ratio:4/5;padding:11%}
+.cover img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(4px 9px 9px #08040988);min-height:0}
+.shelf a:hover .cover{border-color:var(--gold)}
+.shelf .eyebrow{display:block;margin:16px 0 5px}
+.shelf h3,.media h3{font-size:clamp(25px,2.25vw,33px);line-height:1.1}
+.shelf p,.music p,.media p,.games p{color:var(--muted);font-size:14px;margin-top:9px}
+.shelf article>a.buy{display:inline-block;text-decoration:underline;color:var(--gold);font-size:13px;margin-top:10px}
+.music{margin:56px 0 32px;display:grid;grid-template-columns:1fr 24% 24%;align-items:center;gap:3%;background:linear-gradient(125deg,#2c1a30,#17101c);border:1px solid var(--line);border-radius:10px;padding:clamp(22px,3vw,44px)}
+.music h2{margin:10px 0;font-size:clamp(54px,5vw,76px)}
+.music p{max-width:40ch;margin-bottom:20px}
+.album img{width:100%;aspect-ratio:1;border-radius:5px;margin-bottom:10px}
+.album{font-size:14px}
+.games,footer{border-block:1px solid var(--line);padding:24px 0;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.games h3{font-size:34px}
+.media{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:48px}
+.media a{display:flex;align-items:center;gap:22px;border:1px solid var(--line);border-radius:8px;overflow:hidden;padding-right:14px;background:#1a1120}
+.media img{width:34%;object-fit:cover;align-self:stretch;min-height:184px;max-height:215px;object-position:50% 30%}
+.media h3{margin:8px 0}
+.media a:hover{border-color:var(--gold)}
+footer{color:var(--muted);font-size:13px;border-bottom:0}
+@media(max-width:900px){.shelf{grid-template-columns:1fr 1fr}.media{grid-template-columns:1fr}.story{padding-right:14px}.portrait{left:49%}.identity .eyebrow{letter-spacing:.1em}}
+@media(max-width:700px){
+.site-header a{font-size:12px}.site-header ul{padding:9px}
+.front{grid-template-columns:50% 50%;padding:0;margin-top:16px}
+.portrait{position:static;grid-column:2;grid-row:1;aspect-ratio:4/5;border-radius:0 8px 8px 0}
+.identity{grid-row:1;z-index:1}
+.identity .eyebrow{font-size:10px;max-width:17ch}
+h1{font-size:clamp(48px,13vw,78px);margin:10px 0}h1 em{display:block}
+.story{grid-column:1/-1;padding:0;margin-top:18px}.story .links{margin:18px 0 24px;gap:16px}
+.quote{padding-left:14px}.section-heading{margin:36px 0 18px;gap:12px}
+.music{grid-template-columns:1fr 1fr;gap:20px 14px;margin:34px 0 22px}.music>div{grid-column:1/-1}
+.album{font-size:12px}.media a{gap:14px}.media p{font-size:13px}.media a>div{padding-block:14px}
+.shelf .eyebrow{font-size:10px;letter-spacing:.08em}.shelf{row-gap:26px}
+}
+</style></head><body>${menu}
+<main id="contenido">
+<section class="front" aria-labelledby="nombre">
+<div class="identity"><p class="eyebrow">Escritora · Letrista · Compositora</p><h1 id="nombre">Aris <em>Gómez</em></h1></div>
+<figure class="portrait">${portrait}</figure>
+<div class="story"><p>Soy Aris Gómez Olalla. En mi primer libro conté mi historia en tercera persona. En <i>El silencio del hombre</i> hablo en primera persona sobre la trata y la libertad de volver a decidir.</p>
+<div class="links"><a class="button primary" href="libros.html">Descubrir mis libros →</a><a href="biografia.html" id="sobre-aris">Mi historia ↗</a></div>
+<a class="quote" href="aris-de-la-oscuridad-a-la-libertad.html#mabel-lozano-prologo"><blockquote>«Ha sabido transformar todo su dolor en luz para iluminar un nuevo camino».</blockquote><strong id="home-prologue-name">Mabel Lozano</strong><small>Prólogo de <i>Aris: De la oscuridad a la libertad</i> ↗</small></a>
+</div></section>
+<section aria-labelledby="mis-libros">
+<div class="section-heading"><h2 id="mis-libros">Mis <em>libros</em></h2><a class="button" href="libros.html">Ver todos →</a></div>
+<div class="shelf">
+<article><a href="aris-de-la-oscuridad-a-la-libertad.html"><div class="cover">${memoir}</div><span class="eyebrow">Memorias</span><h3 id="libro-aris-titulo">Aris: De la oscuridad a la libertad</h3></a><p>Con prólogo de Mabel Lozano.</p></article>
+<article id="el-silencio-inicio"><a href="el-silencio-del-hombre.html"><div class="cover"><img src="assets/el-silencio-del-hombre-portada.jpg" width="640" height="960" loading="lazy" alt="Portada de El silencio del hombre"></div><span class="eyebrow" id="silencio-inicio-coleccion">Ensayo testimonial</span><h3 id="silencio-inicio-titulo">El silencio del hombre</h3></a><p>La mente oculta del proxeneta.</p><a class="buy" href="https://www.amazon.es/dp/B0HVPGCY5S" aria-label="Comprar El silencio del hombre en Amazon">Comprar en Amazon ↗</a></article>
+<article><a href="el-poligamo.html"><div class="cover">${novel}</div><span class="eyebrow" id="narrativa-inicio-titulo">Novela</span><h3 id="poligamo-inicio-titulo">El polígamo</h3></a><p>Cuatro mujeres. Cuatro vidas. Una sola mentira.</p></article>
+<article><a href="la-vida-psicologica-es-un-sugus.html"><div class="cover">${sugus}</div><span class="eyebrow">Humor</span><h3 id="coleccion-titulo">La vida psicológica es un SUGUS</h3></a><p>Las emociones cotidianas, contadas con humor.</p></article>
+</div></section>
 
-
-@media(max-width:850px){.ag-home-signature-top{grid-template-columns:1fr}.ag-home-signature-intro{max-width:700px}}
-@media(max-width:650px){.ag-home-signature{padding:58px 18px 50px}.ag-home-signature h2{font-size:clamp(37px,10vw,52px)}.ag-home-signature-grid{grid-template-columns:1fr;gap:10px}.ag-home-signature-tile{min-height:168px;padding:22px 25px}.ag-home-signature-top{padding-bottom:32px}}
-@media(prefers-reduced-motion:reduce){.ag-home-signature-tile{transition:none}}
-</style>`;
-  // Keep the homepage's existing hero and original book section: no second book card.
-  const closingMain = html.toLowerCase().lastIndexOf('</main>');
-  const footer = /<footer\b/i.exec(html);
-  const at = closingMain !== -1 ? closingMain : (footer ? footer.index : -1);
-  if (at === -1) throw new Error('Cannot find the homepage content insertion point');
-  let result = html.slice(0, at) + section + html.slice(at);
-  const previousIntro = '<p class="muted">Autora de <em>Aris: de la oscuridad a la libertad</em> y <em>La vida psicológica es un SUGUS</em>. Dos libros que te invitan a explorar tus emociones y a descubrir un camino hacia la libertad.</p>';
-  const currentIntro = '<p class="muted">Soy <strong>Aris Gómez Olalla</strong>, autora de obras testimoniales, narrativa y reflexión emocional, y creadora del proyecto musical <a href="aris-g.html">ARIS G</a>. Escribo sobre la memoria, el silencio y la libertad de volver a decidir.</p>';
-  result = result.replace(previousIntro, currentIntro)
-    .replace('<p class="kicker">Autora · Superviviente · Inspiración</p>', '<p class="kicker">Escritora · Letrista · Compositora</p>')
-    .replace('<a class="btn btn-outline" href="biografia.html">Conocer mi historia</a></div>', '<a class="btn btn-outline" href="aris-g.html">Escuchar ARIS G</a><a class="btn btn-outline" href="prensa-ultimas-publicaciones.html">Prensa y actualidad</a></div>');
-  result = result.replace(/(<\/article>\s*<\/section>\s*)(<\/section>\s*<section class="novedades")/, '$1<p style="margin:30px 0 0"><a class="btn btn-outline" href="libros.html">Ver todos mis libros</a></p>\n$2');
-  const silenceCard = `<section class="coleccion-inicio" id="el-silencio-inicio" aria-labelledby="silencio-inicio-coleccion">
-    <div class="coleccion-entrada">
-      <p class="kicker">Ya disponible</p>
-      <h3 id="silencio-inicio-coleccion">Ensayo testimonial</h3>
-      <p>Un testimonio en primera persona. Una puerta abierta no siempre es una salida.</p>
-    </div>
-    <article class="libro-secundario" aria-labelledby="silencio-inicio-titulo">
-      <a class="portada-editorial" href="el-silencio-del-hombre.html" aria-label="Ver la ficha de El silencio del hombre"><img src="assets/el-silencio-del-hombre-portada.jpg" width="640" height="960" loading="lazy" decoding="async" alt="Un hombre en sombra se tapa la boca con la mano"></a>
-      <div>
-        <h4 id="silencio-inicio-titulo">El silencio del hombre</h4>
-        <p>La mente oculta del proxeneta</p>
-        <a class="btn btn-outline" href="el-silencio-del-hombre.html" aria-label="Ver el libro El silencio del hombre">Ver el libro <span aria-hidden="true">↗</span></a>
-        <a class="btn btn-outline" style="margin-top:8px" href="https://www.amazon.es/dp/B0HVPGCY5S" aria-label="Comprar El silencio del hombre en Amazon">Comprar en Amazon <span aria-hidden="true">↗</span></a>
-      </div>
-    </article>
-  </section>`;
-  const bookMarker = '<section class="coleccion-inicio" aria-labelledby="coleccion-titulo">';
-  if (!result.includes(bookMarker)) throw new Error('Home book catalog insertion point not found');
-  result = result.replace(bookMarker, () => silenceCard + '\n  ' + bookMarker);
-  result = result.replace(/<\/head>/i, css + '</head>');
-  const seo = 'Aris Gómez Olalla, escritora, letrista y compositora de ARIS G. Descubre sus libros, El silencio del hombre, su música y las últimas publicaciones en prensa.';
-  if (/<meta\s+name=["']description["']/i.test(result)) {
-    result = result.replace(/<meta\s+name=["']description["'][^>]*>/i, '<meta name="description" content="' + seo + '">');
-  } else {
-    result = result.replace(/<\/head>/i, '<meta name="description" content="' + seo + '"></head>');
-  }
-  result = result.replace(/(<meta property="og:description" content=")[^"]*"/i, '$1' + seo + '"');
-  return result;
+<section class="music" aria-labelledby="novedades-titulo">
+<div><span class="eyebrow">Música</span><h2 id="novedades-titulo">ARIS <em>G</em></h2><p>Con el nombre de ARIS G firmo las letras y la composición de mis canciones. Las voces se generan con inteligencia artificial.</p><a class="button primary" href="aris-g.html">Escuchar ARIS G →</a></div>
+<a class="album" href="navidad-sin-filtro.html"><img src="https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a4/5b/c1/a45bc1af-40fe-4711-471a-e8fe083e2039/artwork.jpg/600x600bb.jpg" alt="" width="600" height="600" loading="lazy">Navidad sin filtro ↗</a>
+<a class="album" href="love-frecuency.html"><img src="assets/love-frecuency-cover.jpg" alt="" width="500" height="500" loading="lazy">Love Frecuency ↗</a>
+</section>
+<section aria-labelledby="ag-home-signature-heading">
+<div class="section-heading"><h2 id="ag-home-signature-heading">En los <em>medios</em></h2><a href="prensa-contacto.html" class="button">Solicitar entrevista ↗</a></div>
+<div class="media">
+<a href="medios-audiovisuales.html"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3HpgCbp8PHQ2zTf1E8xLh22Xn4l/f1c99af0-d577-4ab3-ba13-9a97632c7536.jpg" alt="Aris y Jesús besándose, con un ramo de flores, en una fotografía de pareja" loading="lazy" decoding="async"><div><span class="eyebrow">Televisión</span><h3>Y ahora Sonsoles</h3><p>La pedida de mano en Antena 3 y otras apariciones en televisión.</p></div></a>
+<a href="prensa.html"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3HpgCbp8PHQ2zTf1E8xLh22Xn4l/ed651ae4-0be6-40e6-905f-25cec6f9e0cc.png" alt="Aris Gómez Olalla con traje blanco y moño alto" loading="lazy"><div><span class="eyebrow">Prensa</span><h3>Sala de prensa</h3><p>Entrevistas, reportajes y biografía para medios.</p></div></a>
+</div></section>
+<section class="games"><div><span class="eyebrow">Cuadernos de juegos</span><h3>A mi ritmo</h3><p>48 juegos de observación. Disponible en español e inglés.</p></div><a class="button" href="juegos.html">Ver los cuadernos →</a></section>
+</main><footer><p>© 2026 Aris Gómez</p><a href="prensa-ultimas-publicaciones.html">Últimas publicaciones</a><a href="contacto.html">Contacto</a></footer></body></html>`;
 }
 
 // Keep the original artwork byte-for-byte, but serve separately so lazy images no longer inflate the HTML.
