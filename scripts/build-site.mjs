@@ -652,3 +652,17 @@ catalog=catalog.replace('<details class="sugus-personajes">','<details class="su
  .replace('</head>',`<style>.preview-art{display:flex;align-items:center;gap:clamp(14px,4vw,36px);padding-bottom:22px;border-bottom:1px solid var(--line);margin-bottom:22px}.preview-art img{width:clamp(76px,20vw,120px);height:auto;box-shadow:0 10px 24px #0006}.preview-art a{display:block;color:#edd09f;font-size:clamp(18px,3vw,24px);line-height:1.25;padding:10px 0;text-underline-offset:4px}.book-dialog .buttons .btn{min-height:46px}@media(max-width:600px){.book-dialog .buttons .btn{width:100%}}</style></head>`)
  .replace('</body>',`<script>function showCharacters(){if(location.hash==='#personajes')document.getElementById('personajes').open=true}showCharacters();window.addEventListener('hashchange',showCharacters)</script></body>`);
 await writeFile(catalogPath,catalog);
+
+// Keep the primary navigation in Manrope after all page-specific layouts are generated.
+const primaryMenuSelector = 'nav:is([aria-label="Menú principal"],[aria-label="Navegación principal"])';
+for (const entry of await readdir(output, { withFileTypes: true })) {
+  if (!entry.isFile() || !entry.name.endsWith('.html')) continue;
+  const file = path.join(output, entry.name);
+  const html = await readFile(file, 'utf8');
+  if (!/<nav\b[^>]*aria-label="(?:Menú|Navegación) principal"/.test(html)) continue;
+  const hasManrope = /<link\b[^>]*fonts\.googleapis\.com\/css2?\?[^>]*family=Manrope\b/i.test(html);
+  const font = hasManrope ? '' : '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap">\n';
+  const style = '<style id="primary-menu-font">' + primaryMenuSelector + ' a{font-family:Manrope,system-ui,sans-serif!important}</style>\n';
+  if (!/<\/head>/i.test(html)) throw new Error('Missing head in ' + entry.name);
+  await writeFile(file, html.replace(/<\/head>/i, (head) => font + style + head));
+}
