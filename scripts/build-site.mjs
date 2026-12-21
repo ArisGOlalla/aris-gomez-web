@@ -16,7 +16,27 @@ function withoutBlogNavigation(html) {
 
 
 function enhanceHomePage(html) {
-  html = html.replace(/<p class="lead">[^<]+<\/p>/, '<p class="lead">Historias que se leen, se sienten y se escuchan.</p>')
+  const prologue = `<aside class="home-prologue" aria-labelledby="home-prologue-name">
+    <a href="aris-de-la-oscuridad-a-la-libertad.html#mabel-lozano-prologo">
+      <span class="home-credit">Prólogo de</span>
+      <strong id="home-prologue-name">Mabel Lozano</strong>
+      <cite>Aris: De la oscuridad a la libertad</cite>
+      <span aria-hidden="true" class="home-arrow">↗</span>
+    </a>
+    <blockquote>«Ha sabido transformar todo su dolor en luz para iluminar un nuevo camino».</blockquote>
+  </aside>`;
+  const creditStyles = `<style>
+  .home-prologue{margin:22px 0 26px;padding:4px 0 4px clamp(14px,2vw,24px);border-left:2px solid #d5b576;background:linear-gradient(90deg,rgba(223,190,126,.055),transparent)}
+  .home-prologue a{position:relative;display:block;padding:6px 32px 4px 0;color:var(--gold-soft);text-decoration:none}
+  .home-credit{display:block;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.21em;text-transform:uppercase;color:#dfc48d}
+  #home-prologue-name{display:block;margin:3px 0 5px;font-size:clamp(32px,4vw,48px);font-weight:500;line-height:1.04}
+  .home-prologue cite{font-size:clamp(19px,2vw,23px);line-height:1.25}
+  .home-prologue a:is(:hover,:focus-visible) cite{text-decoration:underline;text-underline-offset:4px}
+  .home-arrow{position:absolute;right:6px;top:32%;font-size:23px}
+  .home-prologue blockquote{margin:6px 12px 8px 0;padding:0;border:0;font-size:clamp(18px,1.5vw,21px);line-height:1.35;color:#e3d6d3}
+  </style>`;
+  html = html.replace('</head>', creditStyles + '</head>');
+  html = html.replace(/<p class="lead">[^<]+<\/p>/, '<p class="lead">Historias que se leen, se sienten y se escuchan.</p>' + prologue)
     .replace(/<div class="about-copy">[\s\S]*?<div class="buttons">/, '<div class="about-copy"><p>En mi primer libro elegí contar mi vida en tercera persona. En <em>El silencio del hombre</em> escribo en primera persona sobre la trata y lo que significa recuperar la libertad de decidir.</p><div class="buttons">')
     .replace('Descubrir mi historia <span', 'Ver el libro <span')
     .replace('</head>', '<style>@media(max-width:600px){.hero-copy .buttons{display:grid;grid-template-columns:1fr}.hero-copy .buttons a{width:100%;justify-content:center;text-align:center;box-sizing:border-box}}</style></head>');
