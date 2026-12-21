@@ -24,7 +24,7 @@ main,footer{width:min(1160px,91%);margin:auto}
 .button{display:inline-flex;align-items:center;justify-content:center;padding:11px 20px;min-height:44px;border-radius:30px;font:600 13px/1.5 Manrope,sans-serif;border:1px solid var(--line);color:var(--gold)}
 .primary,.button:hover{background:var(--gold);color:#1b1120}.primary:hover{background:#fff0d6;color:#120c17}
 .cover{display:grid;grid-template-columns:42% 1fr;position:relative;background:linear-gradient(130deg,#352037,#1d1223 75%);border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.portrait{position:relative;min-height:410px}.portrait img{position:absolute;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.portrait{position:relative;min-height:410px}.portrait img{position:absolute;width:100%;height:100%;object-fit:cover;object-position:center top}
 .lead-copy{padding:clamp(28px,4.2vw,62px);align-self:center}
 .ag-coverage-kicker{display:flex;align-items:center;flex-wrap:wrap;gap:8px 15px;letter-spacing:.1em}
 .ag-coverage-kicker span{display:inline-flex;align-items:center;gap:10px}
@@ -48,7 +48,7 @@ summary::-webkit-details-marker{display:none}summary:after{content:'+';font:24px
 .mast-row{padding:18px 0;flex:none}
 .mast-row a{flex:none;gap:10px;justify-content:center;width:clamp(182px,18vw,232px);height:60px;padding:4px 16px;text-decoration:none;text-align:center;text-wrap:balance;color:#1b1220;font:700 18px/1.1 Georgia,serif;border-right:1px solid #dedbe0}
 .mast-row a:hover,.mast-row a:focus-visible{background:#fff5e3;outline-offset:-2px}
-.mast-row img{width:32px;height:32px;object-fit:contain;flex:none}.mast-row .full{width:98%;height:100%}.full:not([hidden])+span{display:none}
+.mast-row img{width:32px;height:32px;object-fit:contain;flex:none}.mast-row .full{width:98%;height:100%}.mast-row .full[src*="seeklogo"]{object-fit:cover;width:min(100%,165px)}.full:not([hidden])+span{display:none}
 .archive-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding:0 0 22px;border-bottom:1px solid var(--line)}
 .filters{gap:6px}.filters button{font-size:13px;border:1px solid var(--line);border-radius:24px;padding:10px 18px;min-height:44px}
 .filters button:hover,.filters [aria-pressed=true]{background:var(--paper);color:#190f1e}
@@ -80,7 +80,7 @@ footer{padding:20px 0 38px;border-top:1px solid var(--line);font-size:12px;color
 .site-header ul{padding:10px;gap:0 14px}.site-header a{font-size:12px;padding:5px 0}
 .heading{padding:22px 0;gap:14px}.heading h1{font-size:44px}.links,.press-actions{gap:10px 16px;font-size:12px}.button{font-size:12px;padding:10px 15px}
 .cover,.feature-grid,.ag-coverage-grid{grid-template-columns:1fr}
-.portrait{min-height:0;height:clamp(220px,66vw,340px)}.portrait img{object-position:center 21%}
+.portrait{min-height:0;height:clamp(220px,66vw,340px)}.portrait img{object-position:center top}
 .lead-copy{padding:22px 18px}.lead-copy h2{font-size:clamp(31px,8.5vw,40px);margin:14px 0}.lead-copy p{font-size:14px}.ag-coverage-kicker{font-size:10px;gap:6px 12px}
 .press-actions{margin-top:18px}summary{padding:12px 18px}.ag-coverage-grid{padding:0 18px 20px}
 .mastheads{margin:18px 0 42px}.mast-bar{gap:4px}.mast-bar h2{font-size:10px;letter-spacing:.1em}.mast-row{padding:10px 0}
