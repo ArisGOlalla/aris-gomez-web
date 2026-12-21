@@ -16,10 +16,14 @@ function withoutBlogNavigation(html) {
 
 
 function enhanceHomePage(html) {
+  html = html.replace(/<p class="lead">[^<]+<\/p>/, '<p class="lead">Historias que se leen, se sienten y se escuchan.</p>')
+    .replace(/<div class="about-copy">[\s\S]*?<div class="buttons">/, '<div class="about-copy"><p>En mi primer libro elegí contar mi vida en tercera persona. En <em>El silencio del hombre</em> escribo en primera persona sobre la trata y lo que significa recuperar la libertad de decidir.</p><div class="buttons">')
+    .replace('Descubrir mi historia <span', 'Ver el libro <span')
+    .replace('</head>', '<style>@media(max-width:600px){.hero-copy .buttons{display:grid;grid-template-columns:1fr}.hero-copy .buttons a{width:100%;justify-content:center;text-align:center;box-sizing:border-box}}</style></head>');
   // Use the same literary author identity as the biography and book details.
   html = html.replace("<script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"Person\", \"name\": \"Aris Gómez\", \"jobTitle\": \"Escritora y conferenciante\", \"description\": \"Autora de Aris: de la oscuridad a la libertad y La vida psicológica es un SUGUS.\", \"url\": \"https://arisgomez.com/\", \"image\": \"https://arisgomez.com/autora.png\"}</script>", "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Person\",\"@id\":\"https://www.arisgomez.com/#aris-gomez\",\"name\":\"Aris Gómez Olalla\",\"alternateName\":[\"Aris Gómez\",\"ARIS G\"],\"jobTitle\":[\"Escritora\",\"Letrista\",\"Compositora\"],\"description\":\"Escritora, autora de ARIS: De la oscuridad a la libertad, La vida psicológica es un SUGUS, El polígamo y El silencio del hombre, y creadora musical como ARIS G.\",\"url\":\"https://www.arisgomez.com/\",\"image\":\"https://www.arisgomez.com/autora.png\",\"sameAs\":[\"https://www.instagram.com/arisgolalla/\",\"https://www.instagram.com/arisgomezautora/\",\"https://www.instagram.com/arisgmusic/\",\"https://isni.org/isni/0000000532441983\",\"https://www.wikidata.org/wiki/Q139817546\"],\"mainEntityOfPage\":{\"@id\":\"https://www.arisgomez.com/\"},\"subjectOf\":[{\"@id\":\"https://www.arisgomez.com/musica.html#pagina\"},{\"@id\":\"https://www.arisgomez.com/aris-g.html#perfil\"}],\"identifier\":{\"@type\":\"PropertyValue\",\"propertyID\":\"ISNI\",\"value\":\"0000000532441983\",\"url\":\"https://isni.org/isni/0000000532441983\"}}</script>");
   // Correct the narrative voice and keep the music feature current.
-  html = html.replace("Mi historia de supervivencia y reconstrucción, contada en primera persona.", "Mi historia de supervivencia y reconstrucción, narrada en tercera persona.");
+  html = html.replace("Mi historia de supervivencia y reconstrucción, contada en primera persona.", "Mi historia de supervivencia y reconstrucción, narrada en tercera persona. Con prólogo de <strong>Mabel Lozano</strong>.");
   html = html.replace("      <p class=\"kicker\">Música · Mis primeros sencillos</p>\n      <h3><a href=\"musica.html#aris-g\">ARIS G</a></h3>\n      <p>«Putito Grillo» y «El ego tiene wifi»: dos canciones en las que llevo al pop urbano el humor y las letras que también me acompañan al escribir.</p>\n      <a class=\"btn btn-outline\" href=\"musica.html#aris-g\">Descubrir mi música <span aria-hidden=\"true\">↗</span></a>", "      <p class=\"kicker\">Música · Álbumes de ARIS G</p>\n      <h3><a href=\"aris-g.html\">ARIS G</a></h3>\n      <p>Descubre <a href=\"love-frecuency.html\">LOVE FRECUENCY</a> y <a href=\"navidad-sin-filtro.html\">NAVIDAD SIN FILTRO</a>, con letras y composición de Aris Gómez Olalla y voces generadas con inteligencia artificial.</p>\n      <a class=\"btn btn-outline\" href=\"aris-g.html\">Ver toda la discografía <span aria-hidden=\"true\">↗</span></a>");
   // An editorial hub rather than another book-feature section.
   const section = `
@@ -52,10 +56,7 @@ function enhanceHomePage(html) {
         <span class="ag-home-signature-arrow" aria-hidden="true">↗</span>
       </a>
     </div>
-    <div class="ag-home-signature-note">
-      <span class="ag-home-signature-note-label">UNA COLABORACIÓN EDITORIAL</span>
-      <p>La cineasta y escritora <strong>Mabel Lozano</strong> firma el prólogo de <a href="/aris-de-la-oscuridad-a-la-libertad.html">ARIS: De la oscuridad a la libertad</a>, obra autobiográfica de Aris Gómez narrada en tercera persona.</p>
-    </div>
+
   </div>
 </section>`;
   const css = `<style id="ag-home-signature-design">
@@ -74,13 +75,13 @@ function enhanceHomePage(html) {
 .ag-home-signature-tile strong{margin-top:auto;margin-bottom:7px;font:500 clamp(29px,3vw,41px)/1.1 'Cormorant Garamond',Georgia,serif;color:#fff3d7}
 .ag-home-signature-tile>span:nth-last-child(2){font:400 19px/1.35 'Cormorant Garamond',Georgia,serif;color:#cdbfae}
 .ag-home-signature-arrow{position:absolute;right:27px;top:25px;font:400 22px/1 sans-serif;color:#d9ba84}
-.ag-home-signature-note{display:grid;grid-template-columns:220px 1fr;gap:30px;align-items:start;padding:34px 0 0;margin-top:38px;border-top:1px solid rgba(233,208,154,.2)}
-.ag-home-signature-note-label{font:600 10px/1.7 system-ui,sans-serif;letter-spacing:.19em;color:#c8aa77}
-.ag-home-signature-note p{max-width:750px;margin:0!important;font:400 clamp(18px,2vw,23px)/1.5 'Cormorant Garamond',Georgia,serif!important;color:#d4c6b5!important}
-.ag-home-signature-note strong{font-weight:600;color:#fff3d7}
-.ag-home-signature-note a{color:#e7ce9f!important;text-underline-offset:5px}
-@media(max-width:850px){.ag-home-signature-top{grid-template-columns:1fr}.ag-home-signature-intro{max-width:700px}.ag-home-signature-note{grid-template-columns:1fr;gap:12px}}
-@media(max-width:650px){.ag-home-signature{padding:58px 18px 50px}.ag-home-signature h2{font-size:clamp(37px,10vw,52px)}.ag-home-signature-grid{grid-template-columns:1fr;gap:10px}.ag-home-signature-tile{min-height:168px;padding:22px 25px}.ag-home-signature-note{margin-top:30px;padding-top:25px}.ag-home-signature-top{padding-bottom:32px}}
+
+
+
+
+
+@media(max-width:850px){.ag-home-signature-top{grid-template-columns:1fr}.ag-home-signature-intro{max-width:700px}}
+@media(max-width:650px){.ag-home-signature{padding:58px 18px 50px}.ag-home-signature h2{font-size:clamp(37px,10vw,52px)}.ag-home-signature-grid{grid-template-columns:1fr;gap:10px}.ag-home-signature-tile{min-height:168px;padding:22px 25px}.ag-home-signature-top{padding-bottom:32px}}
 @media(prefers-reduced-motion:reduce){.ag-home-signature-tile{transition:none}}
 </style>`;
   // Keep the homepage's existing hero and original book section: no second book card.
@@ -93,7 +94,7 @@ function enhanceHomePage(html) {
   const currentIntro = '<p class="muted">Soy <strong>Aris Gómez Olalla</strong>, autora de obras testimoniales, narrativa y reflexión emocional, y creadora del proyecto musical <a href="aris-g.html">ARIS G</a>. Escribo sobre la memoria, el silencio y la libertad de volver a decidir.</p>';
   result = result.replace(previousIntro, currentIntro)
     .replace('<p class="kicker">Autora · Superviviente · Inspiración</p>', '<p class="kicker">Escritora · Letrista · Compositora</p>')
-    .replace('<a class="btn btn-outline" href="biografia.html">Conocer mi historia</a></div>', '<a class="btn btn-outline" href="biografia.html">Conocer mi historia</a><a class="btn btn-outline" href="prensa-ultimas-publicaciones.html">Últimas noticias</a></div>');
+    .replace('<a class="btn btn-outline" href="biografia.html">Conocer mi historia</a></div>', '<a class="btn btn-outline" href="aris-g.html">Escuchar ARIS G</a><a class="btn btn-outline" href="prensa-ultimas-publicaciones.html">Prensa y actualidad</a></div>');
   result = result.replace(/(<\/article>\s*<\/section>\s*)(<\/section>\s*<section class="novedades")/, '$1<p style="margin:30px 0 0"><a class="btn btn-outline" href="libros.html">Ver todos mis libros</a></p>\n$2');
   const silenceCard = `<section class="coleccion-inicio" id="el-silencio-inicio" aria-labelledby="silencio-inicio-coleccion">
     <div class="coleccion-entrada">
@@ -167,12 +168,14 @@ function enhanceBiography(html) {
     </div>
   </section>
   <section class="ag-bio-statement" aria-labelledby="ag-bio-vision">
-    <p class="ag-bio-eyebrow">LA VOZ DETRÁS DE LAS OBRAS</p>
-    <h2 id="ag-bio-vision">Escribir para comprender.<br><em>Crear para seguir adelante.</em></h2>
-    <div class="ag-bio-statement-text">
-      <p>Mi camino como autora nace del deseo de contar historias que importan. La escritura me permite abordar la memoria, las emociones y la capacidad humana para reconstruirse, siempre desde una mirada personal.</p>
-      <p>Con el tiempo, esa necesidad de expresión ha encontrado nuevos lenguajes. La composición y la música amplían mi universo creativo, donde las palabras pueden convertirse también en canciones.</p>
-    </div>
+    <p class="ag-bio-eyebrow">FECHAS DESTACADAS</p>
+    <h2 id="ag-bio-vision">Mi trayectoria <em>en 2026</em></h2>
+    <ol class="ag-milestones">
+      <li><time datetime="2026-05-07">7 mayo 2026</time><a href="/aris-de-la-oscuridad-a-la-libertad.html">Mi primer libro</a><p>Círculo Rojo publica <cite>Aris: de la oscuridad a la libertad</cite>.</p></li>
+      <li><time datetime="2026-08-16">16 agosto 2026</time><a href="/medios-audiovisuales.html">En Antena 3</a><p>Una aparición en <cite>Y ahora Sonsoles</cite> junto a Jesús.</p></li>
+      <li><time datetime="2026-12">Diciembre 2026</time><a href="/aris-g.html">Dos álbumes de ARIS G</a><p><a href="/love-frecuency.html">LOVE FRECUENCY</a> el día 4 y <a href="/navidad-sin-filtro.html">Navidad sin filtro</a> el 15.</p></li>
+      <li><time datetime="2026-12-17">17 diciembre 2026</time><a href="/prensa-ultimas-publicaciones.html">En la prensa</a><p><cite>Faro de Vigo</cite> publica mi testimonio. Consulta la cobertura y las fuentes originales.</p></li>
+    </ol>
   </section>
   <section class="ag-bio-path" aria-labelledby="ag-bio-path-title">
     <div class="ag-bio-section-head">
@@ -237,7 +240,15 @@ function enhanceBiography(html) {
 .ag-bio-photo-caption{display:flex;justify-content:space-between;gap:12px;padding:13px 8px 0 0;font:500 10px/1.5 system-ui,sans-serif;letter-spacing:.13em;color:#c6b194}
 .ag-bio-statement{border-top:1px solid var(--ag-stroke);padding:80px 0 90px}
 .ag-bio-statement h2{max-width:900px}
-.ag-bio-statement-text{display:grid;grid-template-columns:1fr 1fr;gap:70px;margin-top:45px}
+.ag-milestones{list-style:none;padding:0;margin:48px 0 0;display:grid;grid-template-columns:repeat(4,1fr)}
+.ag-milestones li{position:relative;padding:26px 20px 0 0;border-top:1px solid #aa9260}
+.ag-milestones li:before{content:"";position:absolute;top:-5px;left:0;width:9px;height:9px;border-radius:50%;background:#efd397}
+.ag-milestones time{display:block;color:#ecd294;font:500 12px system-ui;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
+.ag-milestones li>a{font-size:clamp(23px,2vw,30px);color:#fff1cf;line-height:1.15}
+.ag-milestones p{font-size:19px;line-height:1.45;margin:10px 0;color:#e3d6d3}
+.ag-milestones p a,.ag-milestones li>a:hover{color:#f3d9a1;text-decoration:underline}
+@media(max-width:940px){.ag-milestones{grid-template-columns:1fr 1fr;row-gap:32px}}
+@media(max-width:600px){.ag-milestones{display:block;margin-left:6px}.ag-milestones li{border:0;border-left:1px solid #aa9260;padding:0 0 22px 22px}.ag-milestones li:before{left:-5px;top:4px}}
 .ag-bio-statement-text p{font-size:clamp(21px,2vw,25px);line-height:1.55;margin:0}
 .ag-bio-path{padding:80px 0 90px;border-top:1px solid var(--ag-stroke)}
 .ag-bio-section-head{display:grid;grid-template-columns:1.4fr .6fr;gap:40px;align-items:end;margin-bottom:43px}
@@ -350,6 +361,50 @@ body.ag-books-premium{--ag-book-gold:#dfc395;--ag-book-line:rgba(231,204,157,.22
   return result;
 }
 
+function artistPage(page) {
+  const finder = page.match(/<section class="music-discover" aria-labelledby="finder-title">[\s\S]*?<\/section>/)?.[0];
+  if (finder && page.includes('<section class="music-catalog"')) {
+    page = page.replace(finder, '').replace('<section class="music-catalog"', () => finder + '\n<section class="music-catalog"');
+  }
+  return page.replace('Detrás de la música</h2>', 'Créditos y colaboraciones</h2>')
+    .replace('>Créditos y colaboraciones</a>', '>Ver mis créditos</a>')
+    .replace('>Contacto profesional</a>', '>Proponer una colaboración</a>')
+    .replace('Su trabajo como letrista incluye también canciones interpretadas por otros artistas.', 'También escribe letras para otros artistas, entre ellos MK MAIK. Para proponer una colaboración, indica el estilo musical y la fase en que se encuentra el proyecto.')
+    .replace('<a class="explore-link" href="#catalogo">', '<a class="explore-link" href="#finder-title">Buscar una canción ↓</a> <a class="explore-link" href="#catalogo">')
+    .replace('<section class="music-discover" aria-labelledby="finder-title">', `<section class="music-discover" aria-labelledby="finder-title" style="scroll-margin-top:120px">`)
+    .replace('<h2 id="finder-title">','<h2 id="finder-title" style="scroll-margin-top:120px">')
+    .replace('<a class="explore-link" href="navidad-sin-filtro.html">', `<div style="margin-top:20px;min-width:0"><p class="kicker">Canción destacada · Bésame en Navidad</p>
+      <iframe title="Bésame en Navidad de ARIS G en Spotify" src="https://open.spotify.com/embed/track/4l4hhw37UVNOHizZFiHlW4?theme=0" width="100%" height="152" style="display:block;border:0;border-radius:12px;margin:12px 0" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe></div>
+      <a class="explore-link" href="navidad-sin-filtro.html">`);
+}
+
+function completeMenu(page) {
+  return page.replace(/<nav\b[^>]*>[\s\S]*?<\/nav>/i, nav => {
+    if (!nav.includes('libros.html') || !nav.includes('prensa.html')) return nav;
+    const insert = (file, title, before) => {
+      if (nav.includes(file)) return;
+      const marker = '<li><a href="' + before + '">';
+      nav = nav.replace(marker, '<li><a href="' + file + '">' + title + '</a></li>' + marker);
+    };
+    insert('juegos.html','Juegos','musica.html');
+    insert('medios-audiovisuales.html','Televisión','prensa.html');
+    insert('Relatos.html','Relatos','medios-audiovisuales.html');
+    insert('cursos.html','Cursos','Relatos.html');
+    return nav;
+  });
+}
+
+// Only send the service name. Never include the destination URL or search input.
+const analytics = `<script>
+window.va = window.va || function(){ (window.vaq = window.vaq || []).push(arguments) };
+document.addEventListener('click', function(e){
+  const link = e.target.closest('a[href]');
+  if (!link) return;
+  const service = {'open.spotify.com':'Spotify','music.apple.com':'Apple Music','www.amazon.es':'Amazon','music.amazon.com':'Amazon Music','music.amazon.es':'Amazon Music'}[link.hostname];
+  if (service) window.va('event',{name:'Salida a plataforma',data:{plataforma:service}});
+},true);
+</script><script defer src="/_vercel/insights/script.js"></script>`;
+
 async function build(directory = '.') {
   for (const entry of await readdir(directory, { withFileTypes: true })) {
     if (entry.name.startsWith('.') || ['dist', 'scripts', 'node_modules', 'vercel.json'].includes(entry.name)) continue;
@@ -384,6 +439,17 @@ async function build(directory = '.') {
       // Normalize only canonical tags for these public pages to match the sitemap.
       if (directory === '.' && ['libros.html','Relatos.html'].includes(entry.name)) {
         page = page.replace(/<link\b[^>]*rel=["']canonical["'][^>]*>/gi, '<link rel="canonical" href="https://www.arisgomez.com/'+entry.name+'">');
+      }
+      if (directory === '.') {
+        page = completeMenu(page);
+        if (entry.name === 'aris-g.html') page = artistPage(page);
+        if (entry.name === 'libros.html') page = page
+          .replace('Descubrir mi historia</button>', 'Ver detalles</button>')
+          .replace('btn btn-outline" href="el-poligamo.html">Ver página del libro</a>', 'btn btn-primary" href="el-poligamo.html">Ver página del libro ↗</a>');
+        if (entry.name === 'el-poligamo.html') page = page.replace('</main>', `<section class="reading-section wrap" aria-labelledby="otras-lecturas"><h2 id="otras-lecturas">Para seguir leyendo</h2><p>Si te interesa cómo influyen los secretos en una relación, en <a href="la-vida-psicologica-es-un-sugus.html">La vida psicológica es un SUGUS</a> exploro las emociones cotidianas desde el humor. En <a href="el-silencio-del-hombre.html">El silencio del hombre</a> abordo el control y la libertad desde el testimonio personal.</p></section></main>`);
+        if (!page.includes('/_vercel/insights/') && /<a [^>]*href="https:\/\/(open\.spotify\.com|music\.apple\.com|www\.amazon\.es|music\.amazon\.)/.test(page)) {
+          page = page.replace('</body>', analytics + '</body>');
+        }
       }
       await writeFile(target, page);
     } else {
