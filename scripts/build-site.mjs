@@ -303,32 +303,69 @@ function enhanceBooks(html) {
   html = html.replace("Mi historia de supervivencia y reconstrucción, contada en primera persona.", "Mi historia de supervivencia y reconstrucción, narrada en tercera persona.");
   // Preserve the full book catalog, imagery, purchase links and existing metadata.
   const css = `<style id="ag-books-premium-design">
-body.ag-books-premium{--ag-book-gold:#dfc395;--ag-book-line:rgba(231,204,157,.22);--ag-book-cream:#f4e9d7;background:radial-gradient(ellipse at 90% 0%,rgba(111,59,107,.22),transparent 42%),linear-gradient(155deg,#07040a 0%,#160b1d 55%,#07040a 100%);color:var(--ag-book-cream)}
-.ag-books-premium main{max-width:1220px;margin-inline:auto}
-.ag-books-premium .ag-books-editorial-intro{width:min(1100px,calc(100% - 42px));margin:0 auto 12px;padding:clamp(44px,7vw,85px) 0 15px;border-bottom:1px solid var(--ag-book-line)}
-.ag-books-premium .ag-books-editorial-kicker{margin:0 0 18px;color:var(--ag-book-gold);font:600 11px/1.6 system-ui,sans-serif;letter-spacing:.21em}
-.ag-books-premium .ag-books-editorial-intro p:last-child{max-width:720px;margin:0 0 25px;color:#d9caba;font:400 clamp(21px,2.3vw,27px)/1.5 'Cormorant Garamond',Georgia,serif}
-.ag-books-premium main h1,.ag-books-premium main h2,.ag-books-premium main h3{font-family:'Cormorant Garamond',Georgia,serif;letter-spacing:-.025em;line-height:1.13;color:#fff0d3}
-.ag-books-premium main h1{font-size:clamp(48px,6vw,83px);font-weight:500}
-.ag-books-premium main h2{font-size:clamp(34px,4vw,56px);font-weight:500}
-.ag-books-premium main h3{font-size:clamp(26px,3vw,36px)}
-.ag-books-premium main p{line-height:1.65}
-.ag-books-premium main a:focus-visible{outline:2px solid var(--ag-book-gold);outline-offset:4px}
-.ag-books-premium main :is(.book-card,.book-item,.libro-card,.libro,.card,.book-box,.book-tile,.tarjeta-libro){border:1px solid var(--ag-book-line);border-radius:16px;background:linear-gradient(145deg,rgba(255,255,255,.035),rgba(109,65,107,.075));box-shadow:0 18px 54px rgba(0,0,0,.16)}
-.ag-books-premium main :is(.book-card,.book-item,.libro-card,.libro,.card,.book-box,.book-tile,.tarjeta-libro) img{max-width:100%;height:auto;object-fit:contain}
-.ag-books-premium main :is(.btn,.button,.cta,.buy-button,.comprar,.btn-primary,.btn-secondary){transition:background .2s,border-color .2s,transform .2s;max-width:100%}
-.ag-books-premium main :is(.btn,.button,.cta,.buy-button,.comprar):hover{transform:translateY(-2px)}
-.ag-books-premium main :is(section,article){scroll-margin-top:28px}
-@media(max-width:700px){.ag-books-premium .ag-books-editorial-intro{padding:36px 0 8px}.ag-books-premium .ag-books-editorial-kicker{font-size:10px;letter-spacing:.12em}.ag-books-premium main h1{overflow-wrap:anywhere}}
-@media(prefers-reduced-motion:reduce){.ag-books-premium main :is(.btn,.button,.cta,.buy-button,.comprar,.btn-primary,.btn-secondary){transition:none}}
+body.ag-books-premium{background:radial-gradient(ellipse at 85% 0%,#28102e,transparent 45%),linear-gradient(145deg,#07040a,#180c1e 54%,#07040a)}
+.ag-books-premium main{width:min(1140px,92%);margin:0 auto 72px}
+.ag-books-premium .gallery-intro{padding:clamp(28px,4vw,54px) 0}
+.ag-books-premium .kicker{font:600 11px/1.6 system-ui,sans-serif;letter-spacing:.18em;color:#dfc395;margin-bottom:12px}
+.ag-books-premium main h1{font-size:clamp(48px,6vw,78px);letter-spacing:-.03em;color:#fff0d3}
+.book-index{display:flex;justify-content:center;flex-wrap:wrap;gap:0 24px;margin-top:12px}
+.book-index a{padding:10px 0;font-size:18px;text-decoration:underline;text-underline-offset:6px;text-decoration-color:#947d58}
+.ag-books-premium main :is(section,article){scroll-margin-top:24px}
+.ag-books-premium .obra-principal{max-width:none;grid-template-columns:2fr 3fr;padding:clamp(25px,4vw,54px);gap:clamp(24px,5vw,64px)}
+.ag-books-premium .obra-portada{width:min(100%,276px)}
+.ag-books-premium main h2{color:#fff0d3}
+.ag-books-premium .obra-texto h2{font-size:clamp(56px,6.6vw,82px);margin:0 0 16px}
+.ag-books-premium .obra-texto h2 span{font-size:clamp(30px,3.8vw,46px);margin-top:7px}
+.ag-books-premium .obra-texto p:not(.kicker),.shelf .serie-libro p{font-size:clamp(19px,1.65vw,22px);line-height:1.45;margin:0 0 14px}
+.prologue-credit{display:block;width:fit-content;padding:12px 0;margin:20px 0;border-block:1px solid var(--line);text-decoration:none;color:#f1d59e}
+.prologue-credit span{display:block;font:600 11px/1.5 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.17em}
+.prologue-credit strong{font-size:clamp(30px,3.2vw,40px);font-weight:500;line-height:1.2}
+.prologue-credit:hover strong{text-decoration:underline;text-underline-offset:5px}
+.ag-books-premium main .btn{font:600 18px/1.25 'Cormorant Garamond',Georgia,serif;padding:12px 19px;min-height:48px;cursor:pointer}
+.ag-books-premium main .btn-primary{background:#e8d39a;border-color:#e8d39a;color:#15091a}
+.ag-books-premium main .btn:hover{background:#fff0d3;color:#15091a}
+.ag-books-premium main :focus-visible{outline:2px solid #fff0d3;outline-offset:4px}
+.shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:30px;align-items:start}
+.shelf .serie-psicologia{margin:0;max-width:none;padding:26px 20px;width:100%;border:1px solid var(--line);border-radius:20px;background:#ffffff05;text-align:center}
+.shelf .serie-cabecera{margin:0 0 21px}
+.shelf .serie-cabecera h2{font:600 11px/1.6 system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#dfc395;margin:0}
+.shelf .serie-libro{display:block;margin:0;max-width:none;background:none;border:0;padding:0}
+.shelf .serie-portada{width:min(74%,185px);margin:0 auto 26px}
+.shelf .serie-portada img{width:100%;height:auto;object-fit:contain}
+@media(min-width:941px){
+.shelf .serie-portada{height:296px;display:grid;align-items:center}
+.shelf .serie-libro>div:last-child{display:flex;flex-direction:column;min-height:345px}
+.shelf .buttons{margin-top:auto!important;padding-top:10px;width:100%}
+}
+.shelf .serie-libro h3{font-size:clamp(29px,2.7vw,36px);line-height:1.08;min-height:2.16em;margin:0 0 13px;color:#fff0d3;text-wrap:balance}
+.shelf .buttons{flex-direction:column;margin:20px auto 0;max-width:320px}
+.shelf .buttons .btn{width:100%}
+.shelf .sugus-personajes summary{border:0;padding:6px;font-size:18px;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:940px){
+.shelf{grid-template-columns:1fr}
+.shelf .serie-libro{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);text-align:left}
+.shelf .serie-portada{margin:auto;width:min(100%,194px)}
+.shelf .serie-libro h3{min-height:0}
+.shelf .buttons{margin-left:0}
+}
+@media(max-width:680px){
+.ag-books-premium .obra-principal,.shelf .serie-libro{grid-template-columns:1fr;text-align:center}
+.ag-books-premium .obra-principal{padding:24px 18px}
+.ag-books-premium .obra-portada{width:min(66%,208px)}
+.ag-books-premium .buttons{flex-direction:column;margin:20px auto 0;max-width:320px}
+.ag-books-premium main .buttons .btn{width:100%}
+.prologue-credit{margin:16px auto}
+.book-index{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}
+.book-index a{line-height:1.25;font-size:17px}
+.shelf .serie-portada{width:min(64%,180px)}
+.shelf .serie-libro{gap:24px}
+.shelf .serie-psicologia{padding:24px 18px}
+}
 </style>`;
   let result=html.replace(/<body\b([^>]*)>/i, (tag,attrs) => {
     if (/\bclass\s*=\s*["']/i.test(attrs)) return tag.replace(/\bclass\s*=\s*(["'])(.*?)\1/i, (_match, quote, classes) => 'class='+quote+classes+' ag-books-premium'+quote);
     return '<body'+attrs+' class="ag-books-premium">';
   });
-  const intro = '<div class="ag-books-editorial-intro"><p class="ag-books-editorial-kicker">BIBLIOTECA DE AUTORA · ARIS GÓMEZ OLALLA</p><p>Obras que exploran las emociones, la identidad y la libertad. Una selección de publicaciones para descubrir cada historia a tu ritmo.</p></div>';
-  if (/<main\b[^>]*>/i.test(result)) result=result.replace(/<main\b[^>]*>/i, tag=>tag+intro);
-  else result=result.replace(/<header\b/i, intro+'<header');
   const catalogTitle = 'Libros de Aris Gómez Olalla | Obras y dónde comprarlas';
   const catalogDescription = 'Descubre los libros de Aris Gómez Olalla: El silencio del hombre, El polígamo, ARIS: De la oscuridad a la libertad y La vida psicológica es un SUGUS. Consulta las sinopsis y dónde comprarlos.';
   result = result
@@ -357,6 +394,50 @@ body.ag-books-premium{--ag-book-gold:#dfc395;--ag-book-line:rgba(231,204,157,.22
     if (!result.includes(bookMarker)) throw new Error('Book catalog insertion point not found');
     result = result.replace(bookMarker, () => silencioCard + '\n' + bookMarker);
   }
+  result = result.replace(/<main\b[^>]*>[\s\S]*?<\/main>/i, main => {
+    const shelf = main.indexOf('<section class="serie-psicologia"');
+    if (shelf < 0) throw new Error('Book shelf missing');
+    const feature = main.slice(0,shelf)
+      .replace('Aris Gómez · Autora', 'Aris Gómez Olalla')
+      .replace('</h1>', `</h1>
+        <div class="book-index" role="navigation" aria-label="Ir a un libro">
+          <a href="#memorias">Mis memorias</a><a href="#el-silencio-del-hombre">El silencio del hombre</a>
+          <a href="#el-poligamo">El polígamo</a><a href="#sugus">SUGUS</a>
+        </div>`)
+      .replace('class="obra-principal"', 'class="obra-principal" id="memorias"')
+      .replace('Mi primer libro · Memorias', 'Memorias · Círculo Rojo')
+      .replace('Mi historia de supervivencia y reconstrucción, narrada en tercera persona.</p>', `En mi primer libro cuento en tercera persona cómo fui recuperando la libertad de decidir sobre mi vida.</p>
+        <a class="prologue-credit" href="aris-de-la-oscuridad-a-la-libertad.html#mabel-lozano-prologo"><span>Prólogo de</span><strong>Mabel Lozano <span aria-hidden="true" style="display:inline;font-size:18px">↗</span></strong></a>`)
+      .replace(/<button class="btn btn-outline ficha-libro"[^>]*>Descubrir mi historia<\/button>/, '<a class="btn btn-outline" href="https://www.fnac.es/a13174609/Aris-Gomez-Olalla-Aris-De-La-Oscuridad-A-La-Libertad">Comprar en Fnac</a>')
+      .replace('<img ', '<img fetchpriority="high" ');
+    const books = main.slice(shelf)
+      .replace(/<div class="serie-cabecera">[\s\S]*?<\/div>/g, header => {
+        const labels = {'ensayo-titulo':'Ensayo testimonial','narrativa-titulo':'Novela de suspense','psicologia-titulo':'Psicología sin filtros'};
+        for (const [id,label] of Object.entries(labels)) {
+          if (header.includes('id="'+id+'"')) return '<div class="serie-cabecera"><h2 id="'+id+'">'+label+'</h2></div>';
+        }
+        return header;
+      })
+      .replace('aria-labelledby="psicologia-titulo"', 'id="sugus" aria-labelledby="psicologia-titulo"')
+      .replace('La mente oculta del proxeneta. Una puerta abierta no siempre es una salida.', '<em>La mente oculta del proxeneta</em>')
+      .replace('Disponible en Kindle, tapa blanda y tapa dura.', 'Un testimonio en primera persona sobre la trata y el control.')
+      .replace('El Polígamo</h3>', 'El polígamo</h3>')
+      .replace('Cuatro mujeres. Cuatro vidas. Una sola mentira.', 'Clara, Valeria, Inés y Lucía creen conocer al hombre que aman. Ninguna sabe que sus cuatro historias están unidas por la misma mentira.')
+      .replace('Cada emoción tiene su propio sabor.', '¿Qué escondemos bajo el envoltorio? Una mirada con humor a nuestras emociones y relaciones a través de 22 personajes.')
+      .replace('width="1024" height="1536"', 'width="1024" height="1536" loading="lazy" decoding="async"')
+      .replace(/<div class="buttons">[\s\S]*?<\/div>/g, group => {
+        if (!group.includes('el-poligamo.html')) return group;
+        return `<div class="buttons"><a class="btn btn-primary" href="el-poligamo.html">Ver página del libro ↗</a>
+          <a class="btn btn-outline" href="https://editorial.talondeaquiles.es/product/el-poligamo/">Comprar en Talón de Aquiles</a></div>`;
+      })
+      .replace('</main>', '</div></main>');
+    return (feature + '<div class="shelf">' + books)
+      .replace(/Ver página del libro\s*↗?/g, 'Ver ficha del libro')
+      .replace(/href="([^"]+\.html)">Ver ficha del libro/g, (link, file) => {
+        const name = {'aris-de-la-oscuridad-a-la-libertad.html':'Aris: De la oscuridad a la libertad','el-silencio-del-hombre.html':'El silencio del hombre','el-poligamo.html':'El polígamo','la-vida-psicologica-es-un-sugus.html':'La vida psicológica es un SUGUS'}[file];
+        return name ? 'href="'+file+'" aria-label="Ver ficha del libro '+name+'">Ver ficha del libro' : link;
+      });
+  });
   result=result.replace(/<\/head>/i,css+'</head>');
   // Match the catalogue's entity IDs to the standalone book detail pages.
   result = result.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi, (tag, raw) => {
@@ -463,9 +544,6 @@ async function build(directory = '.') {
       if (directory === '.') {
         page = completeMenu(page);
         if (entry.name === 'aris-g.html') page = artistPage(page);
-        if (entry.name === 'libros.html') page = page
-          .replace('Descubrir mi historia</button>', 'Ver detalles</button>')
-          .replace('btn btn-outline" href="el-poligamo.html">Ver página del libro</a>', 'btn btn-primary" href="el-poligamo.html">Ver página del libro ↗</a>');
         if (entry.name === 'el-poligamo.html') page = page.replace('</main>', `<section class="reading-section wrap" aria-labelledby="otras-lecturas"><h2 id="otras-lecturas">Para seguir leyendo</h2><p>Si te interesa cómo influyen los secretos en una relación, en <a href="la-vida-psicologica-es-un-sugus.html">La vida psicológica es un SUGUS</a> exploro las emociones cotidianas desde el humor. En <a href="el-silencio-del-hombre.html">El silencio del hombre</a> abordo el control y la libertad desde el testimonio personal.</p></section></main>`);
         if (!page.includes('/_vercel/insights/') && /<a [^>]*href="https:\/\/(open\.spotify\.com|music\.apple\.com|www\.amazon\.es|music\.amazon\.)/.test(page)) {
           page = page.replace('</body>', analytics + '</body>');
