@@ -133,7 +133,56 @@ footer{border-top:1px solid rgba(228,199,137,.19);padding:30px 20px;font-size:11
 @media(max-width:720px){.press-hero.hero{grid-template-columns:minmax(0,1fr);gap:18px;padding-bottom:24px}.press-hero .hero-photo{max-width:260px;margin-top:0}.press-hero .links .button{width:auto}.press-hero .links .button{padding:9px 14px;min-height:44px}.press-feature{margin-top:18px}}
 @media(max-width:550px){#noticias .feature-grid{grid-template-columns:minmax(0,1fr)}}
 </style><link rel="stylesheet" href="/assets/cobertura-prensa.css">
-</head><body><a class="skip" href="#principal">Saltar al contenido</a><header class="site-header">
+<style>
+.press-hero.hero{align-items:center;padding:clamp(24px,4vw,54px) 2%;gap:4%}
+.press-hero.hero h1{font-size:clamp(52px,7.3vw,96px);margin:18px 0}
+.press-hero h1 em{color:var(--gold)}
+.press-hero .hero-photo{max-width:290px;padding:8px;margin:0 auto;border-radius:150px 150px 3px 3px}
+.press-hero .hero-photo img{height:clamp(260px,28vw,360px);object-fit:cover;border-radius:inherit}
+.press-hero .hero-photo:before,.press-hero .hero-photo:after,.press-hero figcaption{display:none}
+.press-hero .links .button:last-child{border:0;background:none;color:var(--gold);padding-inline:10px}
+.mastheads{margin-bottom:clamp(36px,5vw,70px);border-top:1px solid var(--line)}
+.mast-bar,.mast-controls,.mast-row,.mast-row a{display:flex;align-items:center}
+.mast-bar{justify-content:space-between;gap:8px;padding:16px 0}
+.mast-bar h2{margin:0;font:500 clamp(26px,3vw,40px)/1.1 'Cormorant Garamond',Georgia,serif;letter-spacing:-.02em;color:var(--cream)}
+.mast-controls{gap:6px}
+.mast-controls[hidden]{display:none}
+.mast-controls button{border:1px solid var(--line);background:transparent;color:var(--gold);width:44px;height:44px;border-radius:50%;font:21px/1 Arial;cursor:pointer;padding:0}
+.mast-controls button:hover,.mast-controls button:focus-visible{background:var(--gold);color:var(--bg)}
+.mast-controls button:nth-child(2){font-size:14px}
+.mast-track{display:flex;overflow-x:auto;background:#fff;color:#16131a;border-radius:5px;scrollbar-width:thin;overscroll-behavior-x:contain}
+.mast-track.ready{scrollbar-width:none}
+.mast-track.ready::-webkit-scrollbar{display:none}
+.mast-row{flex:none;padding:17px 0}
+.mast-row a{justify-content:center;gap:9px;width:clamp(185px,19vw,240px);height:74px;padding:6px 16px;border-right:1px solid #dedbe0;color:#16131a;text-align:center;text-decoration:none;font:700 19px/1.08 Georgia,serif;text-wrap:balance}
+.mast-row a:hover,.mast-row a:focus-visible{background:#f8efdF;outline:2px solid #9a7032;outline-offset:-3px}
+.mast-row img{width:34px;height:34px;object-fit:contain;flex:none}
+.mast-row img.full{width:94%;height:100%}
+.mast-row img[hidden],.mast-row img.full:not([hidden])+span{display:none}
+.ag-coverage.ag-coverage--press{border-radius:0;border:solid var(--line);border-width:1px 0;background:linear-gradient(110deg,#23162b,#100b15);display:grid;grid-template-columns:1fr auto;align-items:center;gap:16px}
+.ag-coverage-head{grid-column:1/-1}
+.ag-coverage.ag-coverage--press .ag-coverage-head h2{max-width:28ch}
+.ag-coverage details[open]{grid-column:1/-1}
+.ag-coverage summary{cursor:pointer;color:var(--gold);font:600 14px/1.5 Manrope,sans-serif;padding:12px 0}
+.ag-coverage.ag-coverage--press .ag-coverage-context{margin:0}
+#noticias .feature-grid,.panel .editorial-grid{gap:0;border-top:1px solid var(--line)}
+main .panel .story,main .panel .story:first-child{border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;box-shadow:none}
+main .panel .story:hover,main .panel .story:focus-visible{background:#24182a;transform:none}
+@media(max-width:720px){
+.press-hero.hero{grid-template-columns:1fr;gap:18px;position:relative;padding:32px 0 18px}
+.press-hero .hero-photo{position:absolute;right:0;top:24px;width:23%;max-width:98px;padding:4px;border-radius:50%}
+.press-hero .hero-photo img{height:auto;aspect-ratio:1}
+.press-hero.hero h1{font-size:clamp(36px,9vw,54px);max-width:76%;margin:12px 0 26px}
+.press-hero .eyebrow{font-size:10px;letter-spacing:.13em}
+.press-hero .eyebrow:before{width:18px}
+.press-hero .lead{font-size:15px;line-height:1.6}
+.press-hero .links .button{font-size:12px}
+.mast-controls{gap:3px}
+.mast-row{padding:9px 0}
+.mast-row a{height:66px;width:172px;font-size:17px;padding-inline:12px}
+.ag-coverage.ag-coverage--press{grid-template-columns:1fr;gap:6px;padding:22px 16px}
+}
+</style></head><body><a class="skip" href="#principal">Saltar al contenido</a><header class="site-header">
 <nav aria-label="Menú principal"><ul>
 <li><a href="index.html">Inicio</a></li>
 <li><a href="biografia.html">Biografía</a></li>
@@ -151,18 +200,47 @@ footer{border-top:1px solid rgba(228,199,137,.19);padding:30px 20px;font-size:11
 <section class="hero press-hero" aria-labelledby="press-title">
 <div class="press-intro">
 <p class="eyebrow">Aris Gómez Olalla</p>
-<h1 id="press-title">Sala de prensa</h1>
-<p class="lead">Noticias, entrevistas y recursos para medios sobre Aris Gómez Olalla, escritora, letrista y compositora.</p>
+<h1 id="press-title">Sala de <em>prensa</em></h1>
+<p class="lead">Entrevistas y reportajes sobre mis libros y mi trayectoria como escritora, letrista y compositora.</p>
 <div class="links"><a class="button primary" href="prensa-contacto.html">Solicitar entrevista ↗</a><a class="button" href="prensa-biografia.html">Biografía para medios ↗</a><a class="button" href="#faro-de-vigo-17-diciembre">Ver noticias ↓</a></div>
 </div>
 <figure class="hero-photo"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3HpgCbp8PHQ2zTf1E8xLh22Xn4l/ed651ae4-0be6-40e6-905f-25cec6f9e0cc.png" alt="Aris Gómez Olalla sentada, con traje blanco y moño alto" loading="eager"><figcaption>Aris Gómez Olalla · Autora</figcaption></figure></section>
 
 
+<section class="mastheads" aria-labelledby="medios-title" aria-roledescription="carrusel">
+<div class="mast-bar"><h2 id="medios-title">Aris en la prensa</h2>
+<div class="mast-controls" hidden><button type="button" aria-label="Medio anterior">←</button><button type="button" aria-label="Pausar carrusel">Ⅱ</button><button type="button" aria-label="Medio siguiente">→</button></div></div>
+<div class="mast-track"><div class="mast-row">
+<a href="https://www.farodevigo.es/arousa/2026/12/17/vilagarciana-aris-gomez-pide-investigue-137600422.html" target="_blank" rel="noopener noreferrer" aria-label="Leer en Faro de Vigo (abre otra pestaña)"><img class="full" src="https://images.seeklogo.com/logo-png/5/1/faro-de-vigo-logo-png_seeklogo-52122.png" alt="" referrerpolicy="no-referrer" onerror="this.hidden=true"><span>Faro de Vigo</span></a>
+<a href="https://amp.elperiodico.com/es/sociedad/20261217/aris-gomez-denunciante-nacho-vidal-137609458" target="_blank" rel="noopener noreferrer" aria-label="Leer en El Periódico (abre otra pestaña)"><img class="full" src="https://estaticos-cdn.elperiodico.com/epc/logos/elperiodico.png" alt="" referrerpolicy="no-referrer" onerror="this.hidden=true"><span>El Periódico</span></a>
+<a href="https://www.diaridegirona.cat/societat/2026/12/17/aris-gomez-denunciante-nacho-vidal-137611223.html" target="_blank" rel="noopener noreferrer" aria-label="Leer en Diari de Girona (abre otra pestaña)"><img class="full" src="https://images.seeklogo.com/logo-png/42/1/diari-de-girona-logo-png_seeklogo-429268.png" alt="" referrerpolicy="no-referrer" onerror="this.hidden=true"><span>Diari de Girona</span></a>
+<a href="https://www.emporda.info/successos/2026/12/17/aris-gomez-denunciante-nacho-vidal-137611225.html" target="_blank" rel="noopener noreferrer" aria-label="Leer en Empordà (abre otra pestaña)"><img src="https://www.google.com/s2/favicons?domain=emporda.info&amp;sz=128" alt="" referrerpolicy="no-referrer" onerror="this.hidden=true"><span>Empordà</span></a>
+<a href="https://www.epe.es/es/sociedad/20261217/aris-gomez-denunciante-nacho-vidal-137609464" target="_blank" rel="noopener noreferrer" aria-label="Leer en El Periódico de España (abre otra pestaña)"><img src="https://www.google.com/s2/favicons?domain=epe.es&amp;sz=128" alt="" referrerpolicy="no-referrer" onerror="this.hidden=true"><span>El Periódico de España</span></a>
+<a href="https://www.laprovincia.es/sociedad/2026/12/17/aris-gomez-denunciante-nacho-vidal-137609444.html" target="_blank" rel="noopener noreferrer" aria-label="Leer en La Provincia (abre otra pestaña)"><img src="https://www.google.com/s2/favicons?domain=laprovincia.es&amp;sz=128" alt="" referrerpolicy="no-referrer" onerror="this.hidden=true"><span>La Provincia</span></a>
+<a href="https://www.elperiodicoextremadura.com/sociedad/2026/12/17/aris-gomez-denunciante-nacho-vidal-137609459.html" target="_blank" rel="noopener noreferrer" aria-label="Leer en El Periódico Extremadura (abre otra pestaña)"><img class="full" src="https://images.seeklogo.com/logo-png/37/1/el-periodico-extremadura-logo-png_seeklogo-374170.png" alt="" referrerpolicy="no-referrer" onerror="this.hidden=true"><span>El Periódico Extremadura</span></a>
+<a href="https://www.laopiniondemurcia.es/sociedad/2026/12/17/aris-gomez-denunciante-nacho-vidal-137609450.html" target="_blank" rel="noopener noreferrer" aria-label="Leer en La Opinión de Murcia (abre otra pestaña)"><img src="https://www.google.com/s2/favicons?domain=laopiniondemurcia.es&amp;sz=128" alt="" referrerpolicy="no-referrer" onerror="this.hidden=true"><span>La Opinión de Murcia</span></a>
+<a href="https://www.lne.es/sociedad/2026/12/17/aris-gomez-denunciante-nacho-vidal-137609438.html" target="_blank" rel="noopener noreferrer" aria-label="Leer en La Nueva España (abre otra pestaña)"><img class="full" src="https://images.seeklogo.com/logo-png/39/1/la-nueva-espana-logo-png_seeklogo-391153.png" alt="" referrerpolicy="no-referrer" onerror="this.hidden=true"><span>La Nueva España</span></a>
+<a href="https://www.eldia.es/sociedad/2026/12/17/aris-gomez-denunciante-nacho-vidal-137609447.html" target="_blank" rel="noopener noreferrer" aria-label="Leer en El Día (abre otra pestaña)"><img src="https://www.google.com/s2/favicons?domain=eldia.es&amp;sz=128" alt="" referrerpolicy="no-referrer" onerror="this.hidden=true"><span>El Día</span></a>
+<a href="https://www.levante-emv.com/sociedad/2026/12/17/aris-gomez-denunciante-nacho-vidal-137609437.html" target="_blank" rel="noopener noreferrer" aria-label="Leer en Levante-EMV (abre otra pestaña)"><img src="https://www.google.com/s2/favicons?domain=levante-emv.com&amp;sz=128" alt="" referrerpolicy="no-referrer" onerror="this.hidden=true"><span>Levante-EMV</span></a>
+<a href="https://www.diariodemallorca.es/sociedad/2026/12/17/aris-gomez-denunciante-nacho-vidal-137609469.html" target="_blank" rel="noopener noreferrer" aria-label="Leer en Diario de Mallorca (abre otra pestaña)"><img src="https://www.google.com/s2/favicons?domain=diariodemallorca.es&amp;sz=128" alt="" referrerpolicy="no-referrer" onerror="this.hidden=true"><span>Diario de Mallorca</span></a>
+<a href="https://www.elperiodicomediterraneo.com/sociedad/2026/12/17/aris-gomez-denunciante-nacho-vidal-137609453.html" target="_blank" rel="noopener noreferrer" aria-label="Leer en El Periódico Mediterráneo (abre otra pestaña)"><img src="https://www.google.com/s2/favicons?domain=elperiodicomediterraneo.com&amp;sz=128" alt="" referrerpolicy="no-referrer" onerror="this.hidden=true"><span>El Periódico Mediterráneo</span></a>
+<a href="https://www.informacion.es/sociedad/2026/12/17/aris-gomez-denunciante-nacho-vidal-137609442.html" target="_blank" rel="noopener noreferrer" aria-label="Leer en Información (abre otra pestaña)"><img src="https://www.google.com/s2/favicons?domain=informacion.es&amp;sz=128" alt="" referrerpolicy="no-referrer" onerror="this.hidden=true"><span>Información</span></a>
+<a href="https://www.diariodeibiza.es/sociedad/2026/12/17/aris-gomez-denunciante-nacho-vidal-137609454.html" target="_blank" rel="noopener noreferrer" aria-label="Leer en Diario de Ibiza (abre otra pestaña)"><img class="full" src="https://seeklogo.com/images/D/diario-de-ibiza-logo-F4B7F69857-seeklogo.com.png" alt="" referrerpolicy="no-referrer" onerror="this.hidden=true"><span>Diario de Ibiza</span></a>
+<a href="https://www.diariocordoba.com/sociedad/2026/12/17/aris-gomez-denunciante-nacho-vidal-137609452.amp.html" target="_blank" rel="noopener noreferrer" aria-label="Leer en Diario Córdoba (abre otra pestaña)"><img src="https://www.google.com/s2/favicons?domain=diariocordoba.com&amp;sz=128" alt="" referrerpolicy="no-referrer" onerror="this.hidden=true"><span>Diario Córdoba</span></a>
+<a href="https://www.regio7.cat/societat/2026/12/17/aris-gomez-denunciante-nacho-vidal-137611224.amp.html" target="_blank" rel="noopener noreferrer" aria-label="Leer en Regió7 (abre otra pestaña)"><img src="https://www.google.com/s2/favicons?domain=regio7.cat&amp;sz=128" alt="" referrerpolicy="no-referrer" onerror="this.hidden=true"><span>Regió7</span></a>
+<a href="https://d-cerca.com/aris-de-la-oscuridad-a-la-libertad-el-relato-resiliente-que-cautiva/" target="_blank" rel="noopener noreferrer" aria-label="Leer en D-Cerca (abre otra pestaña)"><img src="https://www.google.com/s2/favicons?domain=d-cerca.com&amp;sz=128" alt="" referrerpolicy="no-referrer" onerror="this.hidden=true"><span>D-Cerca</span></a>
+<a href="https://www.madridiario.es/actualidad-empresarial/aris-gomez-publica-aris-de-la-oscuridad-a-la-libertad-una-historia-de-vida-repleta-de-superacion-y-heridas-invisibles-1848" target="_blank" rel="noopener noreferrer" aria-label="Leer en Madridiario (abre otra pestaña)"><img src="https://www.google.com/s2/favicons?domain=madridiario.es&amp;sz=128" alt="" referrerpolicy="no-referrer" onerror="this.hidden=true"><span>Madridiario</span></a>
+<a href="https://www.periodistadigital.com/notas-empresa/?notaid=aris-gomez-publica-aris-de-la-oscuridad-a-la-libertad-una-historia-de-vida-repleta-de-superacion-y-heridas-invisibles-1207" target="_blank" rel="noopener noreferrer" aria-label="Leer en Periodista Digital (abre otra pestaña)"><img src="https://www.google.com/s2/favicons?domain=periodistadigital.com&amp;sz=128" alt="" referrerpolicy="no-referrer" onerror="this.hidden=true"><span>Periodista Digital</span></a>
+<a href="https://www.cantabriaeconomica.com/patrocinado/informacion-al-dia/aris-gomez-publica-aris-de-la-oscuridad-a-la-libertad-una-historia-de-vida-repleta-de-superacion-y-heridas-invisibles/" target="_blank" rel="noopener noreferrer" aria-label="Leer en Cantabria Económica (abre otra pestaña)"><img src="https://www.google.com/s2/favicons?domain=cantabriaeconomica.com&amp;sz=128" alt="" referrerpolicy="no-referrer" onerror="this.hidden=true"><span>Cantabria Económica</span></a>
+<a href="https://www.diariosigloxxi.com/texto-diario/mostrar/5877540/aris-gomez-publica-aris-oscuridad-libertad-historia-vida-repleta-superacion-heridas-invisibles" target="_blank" rel="noopener noreferrer" aria-label="Leer en Diario Siglo XXI (abre otra pestaña)"><img src="https://www.google.com/s2/favicons?domain=diariosigloxxi.com&amp;sz=128" alt="" referrerpolicy="no-referrer" onerror="this.hidden=true"><span>Diario Siglo XXI</span></a>
+<a href="https://hechosdehoy.com/actualidad-empresa/aris-gomez-publica-aris-de-la-oscuridad-a-la-libertad-una-historia-de-vida-repleta-de-superacion-y-heridas-invisibles/" target="_blank" rel="noopener noreferrer" aria-label="Leer en Hechos de Hoy (abre otra pestaña)"><img class="full" src="https://residenciamontebello.es/wp-content/uploads/2023/05/LOGO-hechos-de-hoy.jpg" alt="" referrerpolicy="no-referrer" onerror="this.hidden=true"><span>Hechos de Hoy</span></a>
+<a href="https://www.elboletin.com/notas-empresas/3941-aris-gomez-publica-aris-de-la-oscuridad-a-la-libertad-una-historia-de-vida-repleta-de-superacion-y-heridas-invisibles/" target="_blank" rel="noopener noreferrer" aria-label="Leer en El Boletín (abre otra pestaña)"><img src="https://www.google.com/s2/favicons?domain=elboletin.com&amp;sz=128" alt="" referrerpolicy="no-referrer" onerror="this.hidden=true"><span>El Boletín</span></a>
+</div></div></section>
 <section class="press-feature ag-coverage ag-coverage--press" id="faro-de-vigo-17-diciembre" aria-labelledby="press-feature-title">
 <div class="ag-coverage-head"><div class="ag-coverage-kicker"><span class="eyebrow">Cobertura en medios</span><time datetime="2026-12-17">17 de diciembre de 2026</time></div>
 <h2 id="press-feature-title">Aris Gómez pide investigar su denuncia contra Nacho Vidal</h2>
 <p>Distintos medios recogen la petición de la autora de que se investiguen los hechos que denunció. Su denuncia es distinta del caso por el que se informó de la detención.</p></div>
-<ul class="ag-coverage-grid" aria-label="Publicaciones en los medios">
+<details><summary>Ver las 20 publicaciones</summary><ul class="ag-coverage-grid" aria-label="Publicaciones en los medios">
   <li><a href="https://www.farodevigo.es/arousa/2026/12/17/vilagarciana-aris-gomez-pide-investigue-137600422.html" target="_blank" rel="noopener noreferrer" aria-label="Leer el artículo en Faro de Vigo"><span class="ag-coverage-tag">Arousa</span><strong>Faro de Vigo</strong><span class="ag-coverage-arrow" aria-hidden="true">↗</span></a></li>
   <li><a href="https://amp.elperiodico.com/es/sociedad/20261217/aris-gomez-denunciante-nacho-vidal-137609458" target="_blank" rel="noopener noreferrer" aria-label="Leer el artículo en El Periódico"><span class="ag-coverage-tag">Sociedad</span><strong>El Periódico</strong><span class="ag-coverage-arrow" aria-hidden="true">↗</span></a></li>
   <li><a href="https://www.diaridegirona.cat/societat/2026/12/17/aris-gomez-denunciante-nacho-vidal-137611223.html" target="_blank" rel="noopener noreferrer" aria-label="Leer el artículo en Diari de Girona"><span class="ag-coverage-tag">Societat</span><strong>Diari de Girona</strong><span class="ag-coverage-arrow" aria-hidden="true">↗</span></a></li>
@@ -183,7 +261,7 @@ footer{border-top:1px solid rgba(228,199,137,.19);padding:30px 20px;font-size:11
   <li><a href="https://www.elperiodico.cat/societat/20261217/aris-gomez-denunciant-de-nacho-137609458" target="_blank" rel="noopener noreferrer" aria-label="Leer el artículo en El Periódico (català)"><span class="ag-coverage-tag">Edición en catalán</span><strong>El Periódico (català)</strong><span class="ag-coverage-arrow" aria-hidden="true">↗</span></a></li>
   <li><a href="https://periodico.top/pontevedra/aris-gomez-pide-investigar-su-denuncia-contra-nacho-vidal-y-muestra-su-apoyo-a-l" target="_blank" rel="noopener noreferrer" aria-label="Leer el artículo en Periódico de Pontevedra"><span class="ag-coverage-tag">Redacción automática</span><strong>Periódico de Pontevedra</strong><span class="ag-coverage-arrow" aria-hidden="true">↗</span></a></li>
   <li><a href="https://periodico.top/palma/aris-gomez-pide-investigar-su-denuncia-contra-nacho-vidal-y-los-hechos-vinculado" target="_blank" rel="noopener noreferrer" aria-label="Leer el artículo en Periódico de Palma"><span class="ag-coverage-tag">Redacción automática</span><strong>Periódico de Palma</strong><span class="ag-coverage-arrow" aria-hidden="true">↗</span></a></li>
-</ul>
+</ul></details>
 <a class="ag-coverage-context" href="prensa-ultimas-publicaciones.html#faro-de-vigo-17-diciembre">Contexto de la noticia ↗</a>
 </section>
 <section class="panel" id="noticias" aria-labelledby="press-news-title"><div class="section-heading"><div><p class="eyebrow">Actualidad en los medios</p><h2 id="press-news-title">Noticias y entrevistas</h2><p>Reportajes, entrevistas y vídeos de la hemeroteca.</p></div><a class="button" href="prensa-ultimas-publicaciones.html">Todas las noticias ↗</a></div><div class="feature-grid"><a class="story" href="https://www.farodevigo.es/arousa/2026/11/25/vilagarciana-aris-gomez-transforma-experiencias-136849386.html" target="_blank" rel="noopener noreferrer"><small>Faro de Vigo · 25 de noviembre de 2026</small><h3>Aris Gómez en Faro de Vigo por el 25N</h3><p>Faro de Vigo dedica un artículo a las vivencias de Aris Gómez con motivo del Día Internacional de la Eliminación de la Violencia contra la Mujer.</p><strong>Leer en Faro de Vigo ↗</strong></a><a class="story" href="https://www.farodevigo.es/arousa/2026/09/18/mk-maik-aris-gomez-infancia-134418281.html" target="_blank" rel="noopener noreferrer"><small>Faro de Vigo · 18 septiembre 2026</small><h3>MK MAIK y Aris Gómez en Faro de Vigo</h3><p>Una publicación de Arousa sobre MK MAIK y Aris Gómez.</p><strong>Leer en el medio original ↗</strong></a><a class="story" href="https://www.farodevigo.es/arousa/2026/06/22/aris-gomez-victima-trata-lanza-131690400.html" target="_blank" rel="noopener noreferrer"><small>Faro de Vigo · 22 junio 2026</small><h3>Aris Gómez: una historia llevada a los medios</h3><p>Artículo publicado en Faro de Vigo en junio de 2026.</p><strong>Leer en el medio original ↗</strong></a><a class="story" href="https://www.farodevigo.es/videos/arousa/2026/06/20/aris-gomez-victima-trata-personas-131613960.html" target="_blank" rel="noopener noreferrer"><small>Faro de Vigo · Vídeo · 20 junio 2026</small><h3>Un testimonio en primera persona</h3><p>Entrevista audiovisual publicada por Faro de Vigo.</p><strong>Leer en el medio original ↗</strong></a></div></section>
@@ -213,4 +291,57 @@ footer{border-top:1px solid rgba(228,199,137,.19);padding:30px 20px;font-size:11
   </div>
 </section>
 <section class="panel"><div class="section-heading"><div><p class="eyebrow">Publicaciones sobre el libro</p><h2>ARIS: De la oscuridad a la libertad</h2><p>Noticias y notas publicadas en medios sobre la obra editada por Círculo Rojo. Accede a una selección de artículos y al archivo completo.</p></div><a class="button" href="prensa-archivo.html">Ver publicaciones del libro ↗</a></div><div class="editorial-grid"><a class="story" href="https://d-cerca.com/aris-de-la-oscuridad-a-la-libertad-el-relato-resiliente-que-cautiva/" target="_blank" rel="noopener noreferrer"><small>DCerca · Publicación editorial</small><h3>«ARIS: De la oscuridad a la libertad», un relato de resiliencia</h3><strong>Leer publicación ↗</strong></a><a class="story" href="https://www.madridiario.es/actualidad-empresarial/aris-gomez-publica-aris-de-la-oscuridad-a-la-libertad-una-historia-de-vida-repleta-de-superacion-y-heridas-invisibles-1848" target="_blank" rel="noopener noreferrer"><small>Madrid Diario · Publicación editorial</small><h3>Aris Gómez publica su historia de superación</h3><strong>Leer publicación ↗</strong></a><a class="story" href="https://www.periodistadigital.com/notas-empresa/?notaid=aris-gomez-publica-aris-de-la-oscuridad-a-la-libertad-una-historia-de-vida-repleta-de-superacion-y-heridas-invisibles-1207" target="_blank" rel="noopener noreferrer"><small>Periodista Digital · Publicación editorial</small><h3>Una historia de vida y heridas invisibles</h3><strong>Leer publicación ↗</strong></a></div></section>
-<section class="cta"><p class="eyebrow">Prensa · Entrevistas · Colaboraciones</p><h2>¿Tienes una propuesta?</h2><p>Encuentra los datos profesionales y un canal directo para solicitar entrevistas y colaboraciones.</p><a class="button primary" href="prensa-contacto.html">Contacto de prensa ↗</a></section></main><footer>© 2026 Aris Gómez · Prensa oficial</footer></body></html>
+<section class="cta"><p class="eyebrow">Prensa · Entrevistas · Colaboraciones</p><h2>¿Tienes una propuesta?</h2><p>Encuentra los datos profesionales y un canal directo para solicitar entrevistas y colaboraciones.</p><a class="button primary" href="prensa-contacto.html">Contacto de prensa ↗</a></section></main><footer>© 2026 Aris Gómez · Prensa oficial</footer><script>
+(()=>{
+ const root=document.querySelector('.mastheads'), track=root.querySelector('.mast-track'), row=track.firstElementChild;
+ const controls=root.querySelector('.mast-controls'), [prev,toggle,next]=controls.children;
+ const motion=matchMedia('(prefers-reduced-motion: reduce)');
+ const copy=row.cloneNode(true);
+ copy.setAttribute('aria-hidden','true');
+ for(const a of copy.children)a.tabIndex=-1;
+ track.append(copy);
+ controls.hidden=false;
+ track.classList.add('ready');
+ let paused=motion.matches,hover=false,last=0,offset=0;
+ function setPaused(value){
+   paused=value;
+   toggle.textContent=paused?'▶':'Ⅱ';
+   toggle.setAttribute('aria-label',paused?'Reproducir carrusel':'Pausar carrusel');
+ }
+ setPaused(paused);
+ motion.addEventListener('change',()=>setPaused(motion.matches));
+ function move(x){
+   const width=row.offsetWidth;
+   offset=(x+width)%width;
+   track.scrollLeft=offset;
+ }
+ function step(direction){
+   setPaused(true);
+   const size=row.firstElementChild.getBoundingClientRect().width;
+   move((Math.round(track.scrollLeft/size)+direction)*size);
+ }
+ prev.onclick=()=>step(-1);
+ next.onclick=()=>step(1);
+ toggle.onclick=()=>{offset=track.scrollLeft;setPaused(!paused)};
+ track.onpointerenter=e=>{hover=e.pointerType==='mouse'};
+ track.onpointerleave=()=>{hover=false};
+ track.onpointerdown=track.onwheel=()=>setPaused(true);
+ track.onfocusin=e=>{
+   setPaused(true);
+   if(row.contains(e.target)) e.target.scrollIntoView({block:'nearest',inline:'nearest'});
+ };
+ track.onkeydown=e=>{
+   if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+     e.preventDefault();
+     const index=Array.from(row.children).indexOf(e.target);
+     row.children[(index+(e.key==='ArrowRight'?1:-1)+row.children.length)%row.children.length].focus();
+   }
+ };
+ function tick(now){
+   if(!paused&&!hover&&!document.hidden)move(offset+Math.min(50,now-last)*.032);
+   last=now;
+   requestAnimationFrame(tick);
+ }
+ requestAnimationFrame(tick);
+})();
+</script></body></html>
