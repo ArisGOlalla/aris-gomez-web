@@ -133,7 +133,81 @@ h1{font-size:clamp(58px,16vw,86px);margin:8px 0}.roles{font-size:clamp(17px,5vw,
 .mastheads{margin-bottom:36px}.mast-bar{gap:9px}
 .lead-copy{padding-bottom:22px}.lead-copy h2{font-size:33px}.archive-head{margin-top:44px}
 }
-</style></head><body><a class="skip" href="#principal">Saltar al contenido</a><header class="site-header">
+</style><style>
+.switch{display:flex;justify-content:center;gap:6px;position:sticky;top:0;background:#100b14f7;padding:8px;z-index:20;border-bottom:1px solid var(--line)}
+.switch button{font:600 13px Manrope,sans-serif;padding:12px 20px;border-radius:26px;color:var(--gold)}
+.switch [aria-pressed=true]{background:var(--gold);color:#160e19}
+#editions{scroll-margin-top:68px;margin-top:64px}
+#editions h2{font-size:clamp(44px,6vw,80px);margin-bottom:20px}
+.shelf{padding:30px 0;border-top:1px solid var(--line)}
+.shelf header{display:flex;align-items:center;gap:16px;margin-bottom:20px}
+.shelf header h3{font-size:clamp(29px,3vw,42px);flex:1}
+.arrows{display:flex;gap:6px}.arrows button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);font-size:20px;color:var(--gold)}
+.arrows button:hover{background:#39283c}
+.reel{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#775c42 transparent;padding-bottom:12px}
+.frame{display:flex;position:relative;isolation:isolate;overflow:hidden;flex:0 0 39%;scroll-snap-align:start;flex-direction:column;justify-content:end;align-items:flex-start;padding:clamp(18px,2.4vw,32px);min-height:350px;border-radius:8px;text-decoration:none;background:#2c1e2f;color:#fff8ee}
+.frame img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;object-position:center 21%;z-index:-2;transition:transform .5s}
+.frame:hover img{transform:scale(1.045)}
+.frame:focus-visible{outline-offset:-4px}
+.frame:before{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#08060afa 0%,#0d0811d9 26%,transparent 73%);z-index:-1}
+.frame small,.strip small{font:600 10px/1.5 Manrope,sans-serif;text-transform:uppercase;letter-spacing:.13em;color:#ffdea6}
+.frame b{font:500 clamp(26px,2.4vw,36px)/1.07 var(--serif);margin:8px 0;text-wrap:balance}
+.frame span{font-size:12px}
+.shelf>p{margin:-6px 0 24px;color:var(--muted);max-width:65ch}
+.shelf>p strong{color:var(--gold)}
+.shelf>a{display:inline-block;margin-top:14px;color:var(--gold);font-size:13px}
+#libros-prensa .frame{min-height:290px;flex-basis:42%;background:radial-gradient(ellipse at 10% 12%,#59314b,#291a30 75%);justify-content:center;padding-left:39%}
+#libros-prensa .frame{padding-left:clamp(120px,15vw,184px)}
+#libros-prensa .frame:nth-child(2){background:linear-gradient(145deg,#583730,#201621)}
+#libros-prensa .frame img{width:29%;height:auto;inset:50% auto auto 6%;transform:translateY(-50%) rotate(-5deg);box-shadow:6px 14px 21px #0007}
+#libros-prensa .frame:before{display:none}
+#los-15-de-amazon .frame{flex-basis:46%;min-height:390px}
+#los-15-de-amazon img{object-position:center 35%}
+.bio-block{margin-top:24px;padding:36px 0;border-top:1px solid var(--line)}
+.gloss #editions{color:#261824;background:#faf3e8;padding:clamp(20px,4vw,55px)}
+.gloss #editions h2{text-align:center;font-size:clamp(46px,8vw,106px);letter-spacing:-.06em;line-height:1;font-weight:400;padding-bottom:24px;border-bottom:4px double #846e59;margin:0}
+.gloss .arrows,.gloss .shelf header{display:none}
+.gloss .shelf{border-color:#87694155;padding:38px 0}
+.gloss .reel{display:block;overflow:visible;padding:0}
+.gloss .frame,.gloss #libros-prensa .frame,.gloss #los-15-de-amazon .frame{background:none;color:#271a25;border-radius:0;padding:16px 0;min-height:0;overflow:visible}
+.gloss .frame:before,.gloss .frame img{display:none}
+.gloss .frame small,.gloss .shelf>a,.gloss .shelf>p strong{color:#835833}
+.gloss .frame:hover b{font-style:italic}
+.gloss .shelf>p{color:#473742;margin:0 0 20px}
+.gloss #noticias .reel{display:grid;grid-template-columns:1.13fr 1fr;gap:0 5%;align-items:center}
+.gloss #noticias .frame:first-child{grid-row:span 3;padding:0;align-items:center;text-align:center}
+.gloss #noticias .frame:first-child img{display:block;position:static;height:auto;aspect-ratio:1.08;object-position:center 24%;margin-bottom:22px;transform:none}
+.gloss #noticias .frame:first-child b{font-size:clamp(38px,4vw,58px);letter-spacing:-.035em;font-style:italic}
+.gloss #noticias .frame:nth-child(n+3),.gloss #libros-prensa .frame+.frame{border-top:1px solid #87694155}
+.gloss #libros-prensa{display:grid;grid-template-columns:38% 1fr;gap:0 7%;align-items:center}
+.gloss #libros-prensa:before{content:'';grid-row:1/5;align-self:stretch;background:url(portada.jpg) center/contain no-repeat;min-height:330px}
+.gloss #libros-prensa .frame b{font-size:27px}
+.gloss #los-15-de-amazon .reel{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.gloss #los-15-de-amazon .frame{padding:0}
+.gloss #los-15-de-amazon .frame:first-child{grid-column:1/-1}
+.gloss #los-15-de-amazon img{display:block;position:static;aspect-ratio:1.6;height:auto;transform:none}
+.gloss #los-15-de-amazon b{font-size:23px}
+.gloss .shelf:after{display:none}
+.gloss .shelf header{display:block;font-style:italic}
+.gloss #noticias header{text-align:center}
+.gloss #libros-prensa header{grid-column:2}
+.gloss .bio-block{text-align:center;display:block;max-width:730px;margin:0 auto}
+.gloss .bio-block .press-actions{justify-content:center}
+@media(max-width:900px){.frame,#libros-prensa .frame,#los-15-de-amazon .frame{flex-basis:66%}#libros-prensa .frame{padding-left:23vw}}
+@media(max-width:650px){
+.switch button{padding:12px;font-size:12px}
+.shelf header h3{font-size:26px}.shelf header{gap:6px}.reel{gap:12px}
+.frame,#libros-prensa .frame,#los-15-de-amazon .frame{flex-basis:87%;min-height:320px}
+#libros-prensa .frame{padding-left:30vw;min-height:256px}
+#libros-prensa .frame b{font-size:23px}
+.gloss #noticias .reel,.gloss #libros-prensa,.gloss #los-15-de-amazon .reel{display:block}
+.gloss #libros-prensa:before{display:block;min-height:250px;margin-bottom:24px}
+.gloss #noticias .frame:first-child{margin-bottom:22px}
+.gloss #los-15-de-amazon .frame{margin-bottom:18px}
+.gloss .frame b{font-size:26px}
+}
+@media(prefers-reduced-motion:reduce){.frame img{transition:none}}
+</style></head><body><div class="switch" role="group" aria-label="Comparar hemerotecas"><button>C · Cine</button><button>A · Revista de lujo</button></div><a class="skip" href="#principal">Saltar al contenido</a><header class="site-header">
 <nav aria-label="Menú principal"><ul>
 <li><a href="index.html">Inicio</a></li>
 <li><a href="biografia.html">Biografía</a></li>
@@ -215,36 +289,32 @@ h1{font-size:clamp(58px,16vw,86px);margin:8px 0}.roles{font-size:clamp(17px,5vw,
 
 </section></div>
 
-<div class="archive-head"><h2>Hemeroteca</h2><div class="filters" role="group" aria-label="Filtrar hemeroteca" hidden>
-<button aria-pressed="true" data-view="all">Todo</button><button aria-pressed="false" data-view="noticias">Entrevistas</button><button aria-pressed="false" data-view="libros-prensa">Libros</button><button aria-pressed="false" data-view="los-15-de-amazon">Eventos</button></div></div>
-<section class="panel" id="noticias" aria-labelledby="press-news-title"><div class="section-heading"><div><h2 id="press-news-title">Entrevistas y reportajes</h2></div><a class="button" href="prensa-ultimas-publicaciones.html">Todas las noticias ↗</a></div><div class="feature-grid"><a class="story" href="https://www.farodevigo.es/arousa/2026/11/25/vilagarciana-aris-gomez-transforma-experiencias-136849386.html" target="_blank" rel="noopener noreferrer"><small>Faro de Vigo · 25 de noviembre de 2026</small><h3>Aris Gómez y el 25N, Día Internacional de la Eliminación de la Violencia contra la Mujer</h3><strong>Leer artículo ↗</strong></a><a class="story" href="https://www.farodevigo.es/arousa/2026/09/18/mk-maik-aris-gomez-infancia-134418281.html" target="_blank" rel="noopener noreferrer"><small>Faro de Vigo · 18 septiembre 2026</small><h3>MK MAIK y Aris Gómez en Faro de Vigo</h3><strong>Leer artículo ↗</strong></a><a class="story" href="https://www.farodevigo.es/arousa/2026/06/22/aris-gomez-victima-trata-lanza-131690400.html" target="_blank" rel="noopener noreferrer"><small>Faro de Vigo · 22 junio 2026</small><h3>Aris Gómez: una historia llevada a los medios</h3><strong>Leer artículo ↗</strong></a><a class="story" href="https://www.farodevigo.es/videos/arousa/2026/06/20/aris-gomez-victima-trata-personas-131613960.html" target="_blank" rel="noopener noreferrer"><small>Faro de Vigo · Vídeo · 20 junio 2026</small><h3>Entrevista en vídeo con Aris Gómez</h3><strong>Ver vídeo ↗</strong></a></div></section>
-<section class="panel book-press" id="libros-prensa"><div class="section-heading"><a href="aris-de-la-oscuridad-a-la-libertad.html"><img class="book-cover" src="portada.jpg" loading="lazy" alt="Ficha de ARIS: De la oscuridad a la libertad"></a><div><p class="eyebrow">Libros en la prensa</p><h2>ARIS: De la oscuridad a la libertad</h2><p>Círculo Rojo · Prólogo de <strong>Mabel Lozano</strong></p></div><a class="button" href="prensa-archivo.html">Archivo del libro ↗</a></div><div class="editorial-grid"><a class="story" href="https://d-cerca.com/aris-de-la-oscuridad-a-la-libertad-el-relato-resiliente-que-cautiva/" target="_blank" rel="noopener noreferrer"><small>DCerca · Publicación editorial</small><h3>«ARIS: De la oscuridad a la libertad», un relato de resiliencia</h3><strong>Leer publicación ↗</strong></a><a class="story" href="https://www.madridiario.es/actualidad-empresarial/aris-gomez-publica-aris-de-la-oscuridad-a-la-libertad-una-historia-de-vida-repleta-de-superacion-y-heridas-invisibles-1848" target="_blank" rel="noopener noreferrer"><small>Madrid Diario · Publicación editorial</small><h3>Aris Gómez publica su historia de superación</h3><strong>Leer publicación ↗</strong></a><a class="story" href="https://www.periodistadigital.com/notas-empresa/?notaid=aris-gomez-publica-aris-de-la-oscuridad-a-la-libertad-una-historia-de-vida-repleta-de-superacion-y-heridas-invisibles-1207" target="_blank" rel="noopener noreferrer"><small>Periodista Digital · Publicación editorial</small><h3>Una historia de vida y heridas invisibles</h3><strong>Leer publicación ↗</strong></a></div></section>
-<section class="amazon-feature" id="los-15-de-amazon" aria-labelledby="amazon-feature-title">
-  <div class="amazon-photo-grid" aria-label="Fotografías originales de la participación en Los 15 de Amazon">
-        <figure><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3HpgCbp8PHQ2zTf1E8xLh22Xn4l/59c72e5f-6a3e-49b7-8e97-c16408783aa3.jpg" alt="Fotografía del encuentro durante la grabación, mostrando el libro ARIS: De la oscuridad a la libertad junto a otro libro" loading="lazy" decoding="async"></figure>
-        <figure><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3HpgCbp8PHQ2zTf1E8xLh22Xn4l/03c9162e-4b28-46fc-9178-218d9c9de785.jpg" alt="Fotografía de recuerdo en el evento Los 15 de Amazon, con el logotipo de la campaña al fondo" loading="lazy" decoding="async"></figure>
-        <figure><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3HpgCbp8PHQ2zTf1E8xLh22Xn4l/46d72d02-0e5b-43ad-947c-58f5c60f7268.jpg" alt="Fotografía de grupo durante la jornada de grabación del concurso" loading="lazy" decoding="async"></figure>
-      </div><div class="amazon-feature-copy">
-      <p class="amazon-feature-kicker">Octubre de 2026 · 15.º aniversario de Amazon España</p><h2 id="amazon-feature-title"><em>Los 15 de Amazon</em></h2>
-      <p>La historia personal de <strong>Aris Gómez Olalla</strong>, plasmada en su libro <em>ARIS: De la oscuridad a la libertad</em>, fue elegida por <strong>Xuso Jones</strong> como una de las historias seleccionadas de la iniciativa «Los 15 de Amazon».</p>
-      <p>La celebración contó también con la participación de creadores como <strong>Lola Lolita</strong> y <strong>Peldanyos</strong>. Para la autora, la experiencia supuso la oportunidad de compartir el recorrido de una historia de supervivencia, reconstrucción y libertad.</p>
-      
-      <a class="button primary" href="https://www.instagram.com/reel/DfWtHMjiYMI/" target="_blank" rel="noopener noreferrer" aria-label="Ver vídeo de Los 15 de Amazon en Instagram">Ver reel de la campaña ↗</a>
-    </div></section>
-<section class="bio-block" id="recursos"><div><p class="eyebrow">Recursos para medios</p><h2>Biografía y contacto</h2><p class="signature">Escritora · Letrista · Compositora</p></div><div><p>Entre sus libros figuran <a href="aris-de-la-oscuridad-a-la-libertad.html"><em>ARIS: De la oscuridad a la libertad</em></a>, <a href="la-vida-psicologica-es-un-sugus.html"><em>La vida psicológica es un SUGUS</em></a>, <a href="el-poligamo.html"><em>El polígamo</em></a> y <a href="el-silencio-del-hombre.html"><em>El silencio del hombre</em></a>.</p><p>En <a href="aris-g.html">ARIS G</a> escribe sus propias letras y las transforma en ritmo con herramientas de inteligencia artificial. Las voces se generan con IA.</p><div class="press-actions"><a class="button primary" href="prensa-contacto.html">Contacto de prensa ↗</a><a href="prensa-biografia.html">Biografía para medios →</a></div></div></section></main><footer>© 2026 Aris Gómez Olalla<a href="#principal">Volver arriba ↑</a></footer><script>
+<div id="editions"><h2>Hemeroteca</h2><section class="shelf" id="noticias"><header><h3>Entrevistas y reportajes</h3><div class="arrows"><button aria-label="Anterior en Entrevistas y reportajes">←</button><button aria-label="Siguiente en Entrevistas y reportajes">→</button></div></header><div class="reel"><a class="frame" href="https://www.farodevigo.es/arousa/2026/11/25/vilagarciana-aris-gomez-transforma-experiencias-136849386.html" target="_blank" rel="noopener noreferrer"><img src="/assets/home-images/1878fca8a72cd19f.jpg" loading="lazy" alt=""><small>Faro de Vigo · 25 nov 2026</small><b>Aris Gómez y el 25N</b><span>Leer artículo ↗</span></a>
+<a class="frame" href="https://www.farodevigo.es/arousa/2026/09/18/mk-maik-aris-gomez-infancia-134418281.html" target="_blank" rel="noopener noreferrer"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3HpgCbp8PHQ2zTf1E8xLh22Xn4l/f1c99af0-d577-4ab3-ba13-9a97632c7536.jpg" loading="lazy" alt=""><small>Faro de Vigo · 18 sept 2026</small><b>MK MAIK y Aris Gómez</b><span>Leer artículo ↗</span></a>
+<a class="frame" href="https://www.farodevigo.es/arousa/2026/06/22/aris-gomez-victima-trata-lanza-131690400.html" target="_blank" rel="noopener noreferrer"><img src="portada.jpg" loading="lazy" alt=""><small>Faro de Vigo · 22 jun 2026</small><b>Una historia llevada a los medios</b><span>Leer artículo ↗</span></a>
+<a class="frame" href="https://www.farodevigo.es/videos/arousa/2026/06/20/aris-gomez-victima-trata-personas-131613960.html" target="_blank" rel="noopener noreferrer"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3HpgCbp8PHQ2zTf1E8xLh22Xn4l/ed651ae4-0be6-40e6-905f-25cec6f9e0cc.png" loading="lazy" alt=""><small>Faro de Vigo · 20 jun 2026</small><b>Entrevista en primera persona</b><span>Ver vídeo ↗</span></a></div><a href="prensa-ultimas-publicaciones.html">Todas las noticias ↗</a></section><section class="shelf" id="libros-prensa"><header><h3>Libros en la prensa</h3><div class="arrows"><button aria-label="Anterior en Libros en la prensa">←</button><button aria-label="Siguiente en Libros en la prensa">→</button></div></header><p><a href="aris-de-la-oscuridad-a-la-libertad.html">ARIS: De la oscuridad a la libertad</a> · Círculo Rojo · Prólogo de <strong>Mabel Lozano</strong></p><div class="reel"><a class="frame" href="https://d-cerca.com/aris-de-la-oscuridad-a-la-libertad-el-relato-resiliente-que-cautiva/" target="_blank" rel="noopener noreferrer"><img src="portada.jpg" loading="lazy" alt=""><small>DCerca</small><b>Un relato de resiliencia</b><span>Leer publicación ↗</span></a>
+<a class="frame" href="https://www.madridiario.es/actualidad-empresarial/aris-gomez-publica-aris-de-la-oscuridad-a-la-libertad-una-historia-de-vida-repleta-de-superacion-y-heridas-invisibles-1848" target="_blank" rel="noopener noreferrer"><img src="portada.jpg" loading="lazy" alt=""><small>Madrid Diario</small><b>Aris Gómez publica su historia de superación</b><span>Leer publicación ↗</span></a>
+<a class="frame" href="https://www.periodistadigital.com/notas-empresa/?notaid=aris-gomez-publica-aris-de-la-oscuridad-a-la-libertad-una-historia-de-vida-repleta-de-superacion-y-heridas-invisibles-1207" target="_blank" rel="noopener noreferrer"><img src="portada.jpg" loading="lazy" alt=""><small>Periodista Digital</small><b>Una historia de vida y heridas invisibles</b><span>Leer publicación ↗</span></a></div><a href="prensa-archivo.html">Archivo del libro ↗</a></section><section class="shelf" id="los-15-de-amazon"><header><h3>Los 15 de Amazon</h3><div class="arrows"><button aria-label="Anterior en Los 15 de Amazon">←</button><button aria-label="Siguiente en Los 15 de Amazon">→</button></div></header><p>Xuso Jones eligió la historia de Aris Gómez Olalla para el 15.º aniversario de Amazon España. Lola Lolita y Peldanyos también participaron en la celebración.</p><div class="reel"><a class="frame" href="https://d2ol7oe51mr4n9.cloudfront.net/user_3HpgCbp8PHQ2zTf1E8xLh22Xn4l/59c72e5f-6a3e-49b7-8e97-c16408783aa3.jpg" target="_blank" rel="noopener noreferrer"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3HpgCbp8PHQ2zTf1E8xLh22Xn4l/59c72e5f-6a3e-49b7-8e97-c16408783aa3.jpg" loading="lazy" alt=""><small>Octubre de 2026</small><b>El libro en la grabación</b><span>Ampliar foto ↗</span></a>
+<a class="frame" href="https://d2ol7oe51mr4n9.cloudfront.net/user_3HpgCbp8PHQ2zTf1E8xLh22Xn4l/03c9162e-4b28-46fc-9178-218d9c9de785.jpg" target="_blank" rel="noopener noreferrer"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3HpgCbp8PHQ2zTf1E8xLh22Xn4l/03c9162e-4b28-46fc-9178-218d9c9de785.jpg" loading="lazy" alt=""><small>Octubre de 2026</small><b>Tras las cámaras</b><span>Ampliar foto ↗</span></a>
+<a class="frame" href="https://d2ol7oe51mr4n9.cloudfront.net/user_3HpgCbp8PHQ2zTf1E8xLh22Xn4l/46d72d02-0e5b-43ad-947c-58f5c60f7268.jpg" target="_blank" rel="noopener noreferrer"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3HpgCbp8PHQ2zTf1E8xLh22Xn4l/46d72d02-0e5b-43ad-947c-58f5c60f7268.jpg" loading="lazy" alt=""><small>Octubre de 2026</small><b>La foto de grupo</b><span>Ampliar foto ↗</span></a></div><a href="https://www.instagram.com/reel/DfWtHMjiYMI/">Ver vídeo en Instagram ↗</a></section></div><section class="bio-block" id="recursos"><div><p class="eyebrow">Recursos para medios</p><h2>Biografía y contacto</h2><p class="signature">Escritora · Letrista · Compositora</p></div><div><p>Entre sus libros figuran <a href="aris-de-la-oscuridad-a-la-libertad.html"><em>ARIS: De la oscuridad a la libertad</em></a>, <a href="la-vida-psicologica-es-un-sugus.html"><em>La vida psicológica es un SUGUS</em></a>, <a href="el-poligamo.html"><em>El polígamo</em></a> y <a href="el-silencio-del-hombre.html"><em>El silencio del hombre</em></a>.</p><p>En <a href="aris-g.html">ARIS G</a> escribe sus propias letras y las transforma en ritmo con herramientas de inteligencia artificial. Las voces se generan con IA.</p><div class="press-actions"><a class="button primary" href="prensa-contacto.html">Contacto de prensa ↗</a><a href="prensa-biografia.html">Biografía para medios →</a></div></div></section></main><footer>© 2026 Aris Gómez Olalla<a href="#principal">Volver arriba ↑</a></footer><script>
 (()=>{
- const menu=document.querySelector('.filters');
- const panels=[...document.querySelectorAll('.panel,.amazon-feature')];
- function show(id){
-   for(const panel of panels) panel.hidden=id!=='all' && panel.id!==id;
-   for(const button of menu.children) button.setAttribute('aria-pressed',String(button.dataset.view===id));
- }
- menu.hidden=false;
- for(const button of menu.children)button.onclick=()=>show(button.dataset.view);
- window.addEventListener('hashchange',()=>{
-   const panel=document.getElementById(location.hash.slice(1))?.closest('.panel,.amazon-feature');
-   if(panel?.hidden){show('all');panel.scrollIntoView()}
+const modes=document.querySelectorAll('.switch button'), area=document.querySelector('#editions');
+function switchMode(isA){
+ document.body.classList.toggle('gloss',isA);
+ modes.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===Number(isA))));
+ document.querySelectorAll('.reel').forEach(r=>r.scrollLeft=0);
+}
+modes.forEach((b,i)=>b.onclick=()=>{switchMode(i===1);area.scrollIntoView()});
+for(const shelf of document.querySelectorAll('.shelf')){
+ const reel=shelf.querySelector('.reel');
+ shelf.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{
+ const edge=reel.scrollWidth-reel.clientWidth, step=reel.children[1].offsetLeft-reel.children[0].offsetLeft;
+ const left=i?(reel.scrollLeft>=edge-2?0:reel.scrollLeft+step):(reel.scrollLeft<2?edge:reel.scrollLeft-step);
+ reel.scrollTo({left,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
  });
+}
+switchMode(location.hash==='#revista');
+if(['#revista','#cine'].includes(location.hash))area.scrollIntoView();
 })();
 </script><script>
 (()=>{
