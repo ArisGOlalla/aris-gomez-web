@@ -558,3 +558,105 @@ async function build(directory = '.') {
 
 await mkdir(output, { recursive: true });
 await build();
+
+// Share covers and purchase links with the catalogue.
+const catalogPath=path.join(output,'libros.html');
+let catalog=await readFile(catalogPath,'utf8');
+const titles=[
+ ['aris-de-la-oscuridad-a-la-libertad','memorias','ARIS','De la oscuridad a la libertad','Memorias · Círculo Rojo','206 páginas · Mayo de 2026','Una autobiografía narrada en tercera persona sobre el camino que recorrió Aris para recuperar la libertad de decidir.','sobre-aris','aris'],
+ ['el-silencio-del-hombre','el-silencio-del-hombre','El silencio del hombre','La mente oculta del proxeneta','Ensayo testimonial','15 capítulos · 208 páginas en papel','Una puerta abierta no siempre es una salida. ¿Qué ocurre cuando quien dice cuidarte empieza a controlar cada uno de tus pasos?','sinopsis'],
+ ['el-poligamo','el-poligamo','El polígamo','','Novela de suspense · Talón de Aquiles','Tapa blanda · 70 páginas · ISBN 979-13-88603-72-3','Clara, Valeria, Inés y Lucía creen conocer al hombre que aman. ¿Qué pasará cuando descubran que es el mismo?','sinopsis','poligamo'],
+ ['la-vida-psicologica-es-un-sugus','sugus','La vida psicológica es un SUGUS','','Psicología cotidiana · Humor','22 personajes · 2026','BIEN sonríe para que nadie pregunte demasiado. MINIMÍN siempre encuentra pequeño el dolor ajeno. ¿A cuál de los dos te has encontrado hoy?','sobre-sugus','sugus']
+].map(([slug,anchor,title,sub,genre,format,lead,intro,dialog])=>{
+ const img=catalog.split('id="'+anchor+'"')[1].match(/<img [^>]+>/)[0].replace(/ (loading|fetchpriority)="[^"]+"/g,'');
+ return {slug,anchor,title,sub,genre,format,lead,intro,dialog,img};
+});
+const css=`
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 75% 4%,#2b122f,transparent 42%),#0c0610;color:#e5d8cd;font:400 21px/1.58 'Cormorant Garamond',Georgia,serif}
+a{color:#f2d69f;text-underline-offset:4px}a:hover{color:white}:focus-visible{outline:2px solid #fff0c8;outline-offset:5px}
+.skip{position:absolute;left:8px;top:-150px;background:#120818;padding:10px;z-index:5}.skip:focus{top:8px}
+header,footer{background:#09050c;border-bottom:1px solid #dfbe8a38}
+nav ul,.choices{display:flex;flex-wrap:wrap;gap:12px}
+nav ul{margin:auto;justify-content:center;padding:22px;gap:10px 28px;list-style:none;font-size:18px}
+nav a,.button,.trail a,.related a{text-decoration:none}nav a[aria-current]{border-bottom:1px solid}
+main{width:min(1120px,91%);margin:auto}
+.trail,footer,.format,small,.eyebrow,.author,.button{font:500 14px/1.6 Manrope,system-ui,sans-serif}
+.trail{padding:25px 0}
+.feature{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);align-items:center;gap:clamp(30px,5vw,75px);padding:clamp(28px,5vw,58px);background:linear-gradient(120deg,#fbd2950d,#34183d38);border:1px solid #f3d09d38;border-radius:22px}
+.feature img,.related img{display:block;width:min(100%,310px);height:auto;margin:auto;box-shadow:0 20px 34px #0008;border-radius:3px 8px 8px 3px}
+small,.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.17em;color:#e5c28c}
+h1,h2,h3{font-weight:500;line-height:1.08;color:#fff0d3;text-wrap:balance;overflow-wrap:break-word}
+h1{font-size:clamp(43px,5.2vw,72px);margin:14px 0 16px;letter-spacing:-.03em}
+h1 span{display:block;font-size:.57em;letter-spacing:0;margin-top:8px}
+.copy>p{margin:18px 0;line-height:1.42}.copy .format{color:#d7c6ba;font-size:13px}
+.byline{display:block;width:fit-content;font-size:32px;text-decoration:none;line-height:1.15;padding-left:16px;border-left:2px solid #ddbd86}.byline small{display:block}
+.button{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:12px 21px;border-radius:32px;border:1px solid #dfc395}
+.primary,.button:hover{background:#eed4a3;color:#170b18}
+section:not(.feature){width:min(100%,760px);margin:0 auto;padding:clamp(36px,5vw,64px) 0;border-bottom:1px solid #d6bd8538}
+h2{font-size:clamp(33px,4vw,49px);margin:12px 0 24px}h3{font-size:28px;margin:29px 0 12px}p{margin:0 0 18px}
+blockquote{margin:26px 0;font-size:clamp(28px,3vw,38px);font-style:italic;line-height:1.25;color:#f8db9c}
+[id]{scroll-margin-top:26px}.editions,.related{text-align:center}.editions .choices{justify-content:center}.pol-actions{margin-bottom:18px}
+.related>div{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.related img{width:124px;margin:10px auto 22px}.related a{font-size:21px;line-height:1.24}
+footer{text-align:center;padding:28px}
+@media(max-width:760px){
+nav ul{font-size:16px;padding:16px 10px;gap:9px 16px}
+.feature{grid-template-columns:minmax(0,1fr);padding:24px 18px;text-align:center;gap:20px}
+.feature img{width:min(60%,195px)}.byline{margin:auto;padding:10px 0;border:0;border-block:1px solid #d6bd8555}
+body{font-size:20px}.trail{padding:15px 0}.choices .button{flex:1 1 190px}
+.related>div{grid-template-columns:1fr}.related a{display:flex;align-items:center;text-align:left;gap:22px}.related img{width:74px;margin:0}}
+`;
+for(const book of titles){
+ const {slug,anchor,title,sub,genre,format,lead,intro,dialog,img}=book;
+ const file=path.join(output,slug+'.html');
+ let page=await readFile(file,'utf8');
+ const original=page.match(/<main[^>]*>([\s\S]*?)<\/main>/)[1];
+ const aris=dialog==='aris',sugus=dialog==='sugus',pol=dialog==='poligamo';
+ const extra=aris?'<a class="byline" href="#mabel-lozano-prologo"><small>Prólogo de</small>Mabel Lozano ↘</a>':sugus?'<a href="libros.html#personajes">Conoce a los 22 personajes ↗</a>':pol?'<a href="#origen-novela">El origen de la novela ↓</a>':'<a href="#sobre-el-libro">Preguntas sobre el libro ↓</a>';
+ let reading=original.slice(original.indexOf(sugus?'<section class="book-context"':'<section class="reading-section'));
+ let purchase='',buy='Elegir edición en Amazon',target='#comprar';
+ if(aris){
+   reading=reading.split('<section class="closing"')[0].replace('Una historia que merece ser contada','Sinopsis de <em>ARIS</em>')
+     .replace(/<h3>Mabel Lozano y sus libros[\s\S]*?<\/section>/,'<h3>La música del libro</h3><p>La canción <a href="musica.html#creditos-muso-guerrera">Guerrera</a>, con letra de Aris Gómez e interpretada por MK MAIK, acompaña la historia.</p></section>');
+   buy='Elegir librería';
+   const options=catalog.split('id="dialog-aris"')[1].split('</dialog>')[0];
+   const names={'www.fnac.es':'Fnac','www.elcorteingles.es':'El Corte Inglés','libros.cc':'Libros.cc','www.buscalibre.es':'Buscalibre','www.amazon.es':'Buscar en Amazon'};
+   const links=[...options.matchAll(/href="(https:[^"]+)"/g)].map(m=>m[1]);
+   purchase='<section class="editions" id="comprar"><h2>Dónde comprar el libro</h2><p>Círculo Rojo · ISBN 979-13-7046-354-0</p><div class="choices">'+Object.entries(names).map(([host,name])=>{
+    const url=links.find(u=>new URL(u).hostname===host);
+    return url?'<a class="button" href="'+url+'">'+name+' ↗</a>':'';
+   }).join('')+'</div></section>';
+ }else if(pol){
+   target=original.match(/class="button primary" href="([^"]+)"/)[1];
+   buy='Comprar en Talón de Aquiles';
+   reading=reading.split('<section class="reading-section wrap" aria-labelledby="otras-lecturas">')[0];
+ }else{
+   if(sugus) reading=reading.split('</section>')[0]+'</section>';
+   const editions=[...original.matchAll(/<a class="button[^"]*" href="(https:\/\/www.amazon.es\/dp\/[^"]+)"[^>]*>([^<]+)<\/a>/g)];
+   if(editions.length!==3)throw Error('Check editions for '+slug);
+   purchase='<section id="comprar" class="editions"><h2>Comprar en Amazon</h2><p>Elige una edición para consultar su precio.</p><div class="choices">'+editions.map(([,url,label])=>'<a class="button" href="'+url+'">'+label.replace('Comprar ','').replace(/^t/,'T')+' ↗</a>').join('')+'</div></section>';
+ }
+ const hero=`<main id="contenido"><div class="trail"><a href="libros.html#${anchor}">← Todos los libros</a></div>
+ <section class="feature" aria-labelledby="book-title">${img.replace('<img ','<img fetchpriority="high" ')}
+ <div class="copy"><small>${genre}</small>
+ <h1 id="book-title">${title}${sub?'<span>'+sub+'</span>':''}</h1>
+ <a class="author" href="biografia.html">Aris Gómez Olalla</a>
+ <p>${lead}</p>${extra}<p class="format">${format}</p>
+ <div class="choices"><a class="button primary" href="${target}">${buy}</a><a class="button" href="#${intro}">Leer sinopsis</a></div></div></section>`;
+ const more=titles.filter(x=>x!==book).map(x=>'<a href="'+x.slug+'.html">'+x.img.replace('<img ','<img loading="lazy" ').replace(/alt="[^"]*"/,'alt=""')+'<span>'+x.title+(x.sub?' · '+x.sub:'')+'</span></a>').join('');
+ const related='<section class="related"><h2>Más libros de Aris Gómez</h2><div>'+more+'</div></section>';
+ page=page.replace(/<main[^>]*>[\s\S]*?<\/main>/,()=>hero+reading+purchase+related+'</main>').replace(/<style>[\s\S]*?<\/style>/,()=>'<style>'+css+'</style>');
+ if(!page.includes('class="skip"'))page=page.replace('<body>','<body><a class="skip" href="#contenido">Saltar al contenido</a>');
+ await writeFile(file,page);
+ if(dialog){
+   const start=catalog.indexOf('id="dialog-'+dialog+'"');
+   const pos=catalog.indexOf('<div class="book-heading">',start);
+   if(start<0||pos<0)throw Error('Missing quick view: '+dialog);
+   const preview='<div class="preview-art">'+img.replace('<img ','<img loading="lazy" ')+'<div><a href="'+slug+'.html">Ver ficha completa ↗</a>'+(aris?'<a href="'+slug+'.html#mabel-lozano-prologo">Prólogo de Mabel Lozano ↗</a>':'')+'</div></div>';
+   catalog=catalog.slice(0,pos)+preview+catalog.slice(pos);
+ }
+}
+catalog=catalog.replace('<details class="sugus-personajes">','<details class="sugus-personajes" id="personajes">')
+ .replace('</head>',`<style>.preview-art{display:flex;align-items:center;gap:clamp(14px,4vw,36px);padding-bottom:22px;border-bottom:1px solid var(--line);margin-bottom:22px}.preview-art img{width:clamp(76px,20vw,120px);height:auto;box-shadow:0 10px 24px #0006}.preview-art a{display:block;color:#edd09f;font-size:clamp(18px,3vw,24px);line-height:1.25;padding:10px 0;text-underline-offset:4px}.book-dialog .buttons .btn{min-height:46px}@media(max-width:600px){.book-dialog .buttons .btn{width:100%}}</style></head>`)
+ .replace('</body>',`<script>function showCharacters(){if(location.hash==='#personajes')document.getElementById('personajes').open=true}showCharacters();window.addEventListener('hashchange',showCharacters)</script></body>`);
+await writeFile(catalogPath,catalog);
