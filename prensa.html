@@ -87,7 +87,7 @@ footer{padding:20px 0 38px;border-top:1px solid var(--line);font-size:12px;color
 .filters{display:grid;width:100%;grid-template-columns:auto auto auto auto;gap:4px}.filters button{padding:8px 5px;font-size:12px}
 .panel,.amazon-feature,.bio-block{padding:32px 0}.feature-grid .story{padding:20px}.book-cover{width:28%;margin-right:14px}.book-press .section-heading h2{font-size:29px}.book-press p{font-size:13px}
 }
-</style><style>
+</style><style id="styleB">
 body{background:#100b14}
 .front{position:relative;isolation:isolate;display:flex;align-items:center;min-height:clamp(410px,40vw,590px);background:#100b14}
 .portrait{position:absolute;inset:0 0 0 auto;width:55%;min-height:0;z-index:-1}
@@ -133,7 +133,67 @@ h1{font-size:clamp(58px,16vw,86px);margin:8px 0}.roles{font-size:clamp(17px,5vw,
 .mastheads{margin-bottom:36px}.mast-bar{gap:9px}
 .lead-copy{padding-bottom:22px}.lead-copy h2{font-size:33px}.archive-head{margin-top:44px}
 }
-</style></head><body><a class="skip" href="#principal">Saltar al contenido</a><header class="site-header">
+</style><style>
+.compare{position:sticky;top:0;z-index:20;background:#211825;color:#ffefd6;display:flex;align-items:center;justify-content:center;gap:12px 30px;padding:8px 6px;border-bottom:1px solid var(--line);font:500 12px Manrope,sans-serif}
+.compare label{display:flex;align-items:center;gap:7px}.compare select{background:#100b14;border:1px solid #806c56;color:inherit;padding:8px;border-radius:6px;font:inherit}
+.compare a{color:var(--gold)}
+#hemeroteca,#principal,main [id]{scroll-margin-top:68px}
+#hemeroteca{margin:66px 0 0;padding:0 0 24px}
+#hemeroteca h2{font-size:clamp(48px,6vw,78px);font-weight:400}
+#hemeroteca .filters button{border:0;border-bottom:1px solid transparent;border-radius:0;color:var(--muted);background:none}
+#hemeroteca .filters button[aria-pressed=true],#hemeroteca .filters button:hover{border-color:var(--gold);color:var(--gold)}
+main .feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 4%}
+main .feature-grid .story{display:flex;gap:8px;padding:20px 0;justify-content:center}
+main .feature-grid h3{font-size:clamp(23px,2vw,29px)}
+main .feature-grid .story:first-child{grid-row:span 3;padding:clamp(24px,3vw,44px);color:#271c26;background:linear-gradient(130deg,#fff8eb,#efe0c9);justify-content:space-between;border:0;gap:18px}
+main .feature-grid .story:first-child:before{content:'Faro de Vigo';font:600 clamp(28px,3vw,42px)/1 var(--serif);border-bottom:3px double #846e59;padding-bottom:18px;width:100%;letter-spacing:-.04em}
+main .feature-grid .story:first-child h3{font:500 clamp(31px,3vw,44px)/1.07 var(--serif)}
+main .feature-grid .story:first-child :is(small,strong){color:#6b4935}
+main .feature-grid .story:first-child:hover h3{text-decoration:underline;text-decoration-thickness:1px}
+main .book-press .section-heading{background:radial-gradient(ellipse at left,#543349,#251627 65%);padding:clamp(20px,3vw,40px);display:flow-root}
+main .book-press .book-cover{width:37%}
+main .book-press h2{font-size:clamp(28px,2.4vw,36px)}
+main .amazon-feature-copy{grid-column:1;grid-row:1}
+main .amazon-photo-grid{gap:4px}
+main .amazon-photo-grid img{border-radius:0}
+main .bio-block{background:#211524;padding:clamp(28px,4vw,54px);margin:38px 0}
+main .bio-block h2{font-style:italic}
+.folio{border-bottom:1px solid var(--line)}
+.folio summary{display:grid;grid-template-columns:44px 150px 1fr 44px;gap:clamp(18px,3vw,45px);padding:22px 10px;align-items:center}
+.folio summary>img{width:150px;height:104px;object-fit:cover;object-position:50% 24%}
+.folio:nth-of-type(2) summary>img{object-fit:contain;background:#291c29}
+.folio summary b{display:block;color:var(--paper);font:500 clamp(30px,4vw,50px)/1.08 var(--serif);letter-spacing:-.025em}
+.folio summary small{display:block;margin-top:8px;color:var(--muted);font:400 14px/1.5 Manrope,sans-serif}
+.folio summary:after{border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;width:42px;height:42px}
+.folio summary:hover,.folio[open] summary{background:#241728}
+.folio[open] summary b{color:var(--gold)}
+.folio section{border:none;margin:0;padding:24px 12px 36px}
+.folio #press-news-title,.folio .bio-block>div:first-child,.folio .book-cover,.folio #amazon-feature-title{display:none}
+.folio .bio-block{grid-template-columns:1fr;background:none}
+.folio .section-heading{margin-bottom:0}
+.folio #noticias .section-heading{justify-content:end;margin-bottom:12px}
+.folio .feature-grid{display:block}
+.folio .feature-grid a.story{display:grid;grid-template-columns:23% 1fr auto;gap:3%;background:none;color:var(--paper);padding:22px 0;border-top:1px solid var(--line)}
+.folio .feature-grid .story:first-child:before{display:none}
+.folio .feature-grid .story:first-child h3{font-size:clamp(23px,2vw,29px)}
+.folio .feature-grid .story:first-child :is(small,strong){color:var(--gold)}
+.folio .book-press .section-heading{background:none;padding:0}
+@media(max-width:900px){main .book-press .book-cover{max-width:145px}}
+@media(max-width:700px){
+.compare{font-size:11px;gap:6px}.compare label{gap:3px}.compare select{padding:9px 3px;max-width:110px}.compare a{font-size:0}.compare a:after{content:"↓";font-size:16px}
+#hemeroteca{margin-top:42px;padding-bottom:12px}
+#hemeroteca .filters button{padding:8px 2px}
+main .feature-grid{grid-template-columns:1fr}
+main .feature-grid .story:first-child{grid-row:auto;margin-bottom:18px}
+.folio summary{grid-template-columns:72px 1fr 28px;gap:12px;padding:18px 0}
+.folio summary>span:first-child{display:none}
+.folio summary>img{width:72px;height:90px}
+.folio summary b{font-size:25px}.folio summary small{font-size:12px}
+.folio summary:after{width:26px;height:26px;font-size:19px}
+.folio section{padding:12px 0 28px}
+.folio .feature-grid a.story{display:flex;gap:8px}
+}
+</style></head><body><div class="compare"><label>Portada <select id="topChoice"><option value="B">B · Autora</option><option value="A">A · Noticia</option></select></label><label>Hemeroteca <select id="layout"><option value="1">1 · Revista</option><option value="2">2 · Índice</option></select></label><a href="#hemeroteca">Ver diseños ↓</a></div><a class="skip" href="#principal">Saltar al contenido</a><header class="site-header">
 <nav aria-label="Menú principal"><ul>
 <li><a href="index.html">Inicio</a></li>
 <li><a href="biografia.html">Biografía</a></li>
@@ -147,7 +207,9 @@ h1{font-size:clamp(58px,16vw,86px);margin:8px 0}.roles{font-size:clamp(17px,5vw,
 <li><a href="prensa.html" aria-current="page">Prensa</a></li>
 <li><a href="contacto.html">Contacto</a></li>
 </ul></nav>
-</header><main id="principal"><header class="front">
+</header><main id="principal"><div class="heading" hidden><div><p class="eyebrow">Aris Gómez Olalla</p><h1>Sala de <em>prensa</em></h1></div>
+<div class="links"><a href="prensa-biografia.html">Biografía para medios ↗</a><a class="button primary" href="prensa-contacto.html">Solicitar entrevista ↗</a></div></div>
+<header class="front">
 <figure class="portrait"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3HpgCbp8PHQ2zTf1E8xLh22Xn4l/ed651ae4-0be6-40e6-905f-25cec6f9e0cc.png" alt="Aris Gómez Olalla sentada, con traje blanco y moño alto" fetchpriority="high"></figure>
 <div class="byline">
 <p class="eyebrow">Sala de prensa</p>
@@ -215,7 +277,7 @@ h1{font-size:clamp(58px,16vw,86px);margin:8px 0}.roles{font-size:clamp(17px,5vw,
 
 </section></div>
 
-<div class="archive-head"><h2>Hemeroteca</h2><div class="filters" role="group" aria-label="Filtrar hemeroteca" hidden>
+<div class="archive-head" id="hemeroteca"><h2>Hemeroteca</h2><div class="filters" role="group" aria-label="Filtrar hemeroteca" hidden>
 <button aria-pressed="true" data-view="all">Todo</button><button aria-pressed="false" data-view="noticias">Entrevistas</button><button aria-pressed="false" data-view="libros-prensa">Libros</button><button aria-pressed="false" data-view="los-15-de-amazon">Eventos</button></div></div>
 <section class="panel" id="noticias" aria-labelledby="press-news-title"><div class="section-heading"><div><h2 id="press-news-title">Entrevistas y reportajes</h2></div><a class="button" href="prensa-ultimas-publicaciones.html">Todas las noticias ↗</a></div><div class="feature-grid"><a class="story" href="https://www.farodevigo.es/arousa/2026/11/25/vilagarciana-aris-gomez-transforma-experiencias-136849386.html" target="_blank" rel="noopener noreferrer"><small>Faro de Vigo · 25 de noviembre de 2026</small><h3>Aris Gómez y el 25N, Día Internacional de la Eliminación de la Violencia contra la Mujer</h3><strong>Leer artículo ↗</strong></a><a class="story" href="https://www.farodevigo.es/arousa/2026/09/18/mk-maik-aris-gomez-infancia-134418281.html" target="_blank" rel="noopener noreferrer"><small>Faro de Vigo · 18 septiembre 2026</small><h3>MK MAIK y Aris Gómez en Faro de Vigo</h3><strong>Leer artículo ↗</strong></a><a class="story" href="https://www.farodevigo.es/arousa/2026/06/22/aris-gomez-victima-trata-lanza-131690400.html" target="_blank" rel="noopener noreferrer"><small>Faro de Vigo · 22 junio 2026</small><h3>Aris Gómez: una historia llevada a los medios</h3><strong>Leer artículo ↗</strong></a><a class="story" href="https://www.farodevigo.es/videos/arousa/2026/06/20/aris-gomez-victima-trata-personas-131613960.html" target="_blank" rel="noopener noreferrer"><small>Faro de Vigo · Vídeo · 20 junio 2026</small><h3>Entrevista en vídeo con Aris Gómez</h3><strong>Ver vídeo ↗</strong></a></div></section>
 <section class="panel book-press" id="libros-prensa"><div class="section-heading"><a href="aris-de-la-oscuridad-a-la-libertad.html"><img class="book-cover" src="portada.jpg" loading="lazy" alt="Ficha de ARIS: De la oscuridad a la libertad"></a><div><p class="eyebrow">Libros en la prensa</p><h2>ARIS: De la oscuridad a la libertad</h2><p>Círculo Rojo · Prólogo de <strong>Mabel Lozano</strong></p></div><a class="button" href="prensa-archivo.html">Archivo del libro ↗</a></div><div class="editorial-grid"><a class="story" href="https://d-cerca.com/aris-de-la-oscuridad-a-la-libertad-el-relato-resiliente-que-cautiva/" target="_blank" rel="noopener noreferrer"><small>DCerca · Publicación editorial</small><h3>«ARIS: De la oscuridad a la libertad», un relato de resiliencia</h3><strong>Leer publicación ↗</strong></a><a class="story" href="https://www.madridiario.es/actualidad-empresarial/aris-gomez-publica-aris-de-la-oscuridad-a-la-libertad-una-historia-de-vida-repleta-de-superacion-y-heridas-invisibles-1848" target="_blank" rel="noopener noreferrer"><small>Madrid Diario · Publicación editorial</small><h3>Aris Gómez publica su historia de superación</h3><strong>Leer publicación ↗</strong></a><a class="story" href="https://www.periodistadigital.com/notas-empresa/?notaid=aris-gomez-publica-aris-de-la-oscuridad-a-la-libertad-una-historia-de-vida-repleta-de-superacion-y-heridas-invisibles-1207" target="_blank" rel="noopener noreferrer"><small>Periodista Digital · Publicación editorial</small><h3>Una historia de vida y heridas invisibles</h3><strong>Leer publicación ↗</strong></a></div></section>
@@ -233,18 +295,50 @@ h1{font-size:clamp(58px,16vw,86px);margin:8px 0}.roles{font-size:clamp(17px,5vw,
     </div></section>
 <section class="bio-block" id="recursos"><div><p class="eyebrow">Recursos para medios</p><h2>Biografía y contacto</h2><p class="signature">Escritora · Letrista · Compositora</p></div><div><p>Entre sus libros figuran <a href="aris-de-la-oscuridad-a-la-libertad.html"><em>ARIS: De la oscuridad a la libertad</em></a>, <a href="la-vida-psicologica-es-un-sugus.html"><em>La vida psicológica es un SUGUS</em></a>, <a href="el-poligamo.html"><em>El polígamo</em></a> y <a href="el-silencio-del-hombre.html"><em>El silencio del hombre</em></a>.</p><p>En <a href="aris-g.html">ARIS G</a> escribe sus propias letras y las transforma en ritmo con herramientas de inteligencia artificial. Las voces se generan con IA.</p><div class="press-actions"><a class="button primary" href="prensa-contacto.html">Contacto de prensa ↗</a><a href="prensa-biografia.html">Biografía para medios →</a></div></div></section></main><footer>© 2026 Aris Gómez Olalla<a href="#principal">Volver arriba ↑</a></footer><script>
 (()=>{
- const menu=document.querySelector('.filters');
- const panels=[...document.querySelectorAll('.panel,.amazon-feature')];
- function show(id){
-   for(const panel of panels) panel.hidden=id!=='all' && panel.id!==id;
-   for(const button of menu.children) button.setAttribute('aria-pressed',String(button.dataset.view===id));
- }
- menu.hidden=false;
- for(const button of menu.children)button.onclick=()=>show(button.dataset.view);
- window.addEventListener('hashchange',()=>{
-   const panel=document.getElementById(location.hash.slice(1))?.closest('.panel,.amazon-feature');
-   if(panel?.hidden){show('all');panel.scrollIntoView()}
+ const $=s=>document.querySelector(s), topChoice=$('#topChoice'), layout=$('#layout'), archive=$('#hemeroteca'), filters=$('.filters');
+ const front=$('.front'), portrait=$('.portrait'), heading=$('.heading'), styleB=$('#styleB'), rail=$('.mastheads'), lead=$('#actualidad');
+ const panels=[...document.querySelectorAll('.panel,.amazon-feature,.bio-block')];
+ const info=[['Entrevistas y reportajes','Faro de Vigo · Artículos y vídeo',portrait.querySelector('img')],['Libros','De la oscuridad a la libertad',$('.book-cover')],['Eventos','Los 15 de Amazon',$('.amazon-photo-grid img')],['Para medios','Biografía y contacto',$('.amazon-photo-grid figure:nth-child(2) img')]];
+ const containers=panels.map((panel,i)=>{
+  const d=document.createElement('details'), [title,label,img]=info[i];
+  d.className='folio';d.hidden=true;
+  d.innerHTML='<summary><span>0'+(i+1)+'</span><img alt="" src="'+img.src+'"><span><b>'+title+'</b><small>'+label+'</small></span></summary>';
+  panel.before(d);
+  return d;
  });
+ function topView(){
+  const isB=topChoice.value==='B';
+  styleB.disabled=!isB;front.hidden=!isB;heading.hidden=isB;
+  if(isB){front.prepend(portrait);lead.before(rail)}else{$('.cover').prepend(portrait);lead.after(rail)}
+ }
+ function render(){
+  const compact=layout.value==='2';
+  filters.hidden=compact;
+  const id=filters.querySelector('[aria-pressed=true]').dataset.view;
+  containers.forEach((d,i)=>{
+   d.hidden=!compact;
+   const panel=panels[i];
+   if(compact)d.append(panel);else d.after(panel);
+   panel.hidden=!compact&&i!==3&&id!=='all'&&id!==panel.id;
+  });
+ }
+ function focusSection(){
+  const target=panels.find(x=>'#'+x.id===location.hash);
+  if(!target)return;
+  if(layout.value==='2') containers[panels.indexOf(target)].open=true;
+  else if(target.hidden)filters.firstElementChild.click();
+  target.scrollIntoView();
+ }
+ for(const button of filters.children)button.onclick=()=>{
+  for(const item of filters.children)item.setAttribute('aria-pressed',String(item===button));
+  render();
+ };
+ topChoice.onchange=()=>{topView();window.scrollTo(0,0)};
+ layout.onchange=()=>{render();archive.scrollIntoView()};
+ if(location.hash==='#indice')layout.value='2';
+ topView();render();
+ if(location.hash==='#indice'||location.hash==='#hemeroteca')archive.scrollIntoView();
+ focusSection();window.addEventListener('hashchange',focusSection);
 })();
 </script><script>
 (()=>{
