@@ -666,3 +666,21 @@ for (const entry of await readdir(output, { withFileTypes: true })) {
   if (!/<\/head>/i.test(html)) throw new Error('Missing head in ' + entry.name);
   await writeFile(file, html.replace(/<\/head>/i, (head) => font + style + head));
 }
+
+// Track ordinary page views on every public URL, independently of outbound events.
+// Limit coverage to the sitemap; do not instrument unpublished or private files.
+const pageViewAnalytics = `<script>
+window.va = window.va || function(){ (window.vaq = window.vaq || []).push(arguments) };
+</script><script defer src="/_vercel/insights/script.js"></script>`;
+const publicSitemap = await readFile(path.join(output, 'sitemap.xml'), 'utf8');
+for (const [, location] of publicSitemap.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/g)) {
+  const url = new URL(location);
+  if (url.origin !== 'https://www.arisgomez.com') continue;
+  const name = url.pathname === '/' ? 'index.html' : url.pathname.slice(1);
+  if (!/^[\w-]+\.html$/i.test(name)) continue;
+  const file = path.join(output, name);
+  const html = await readFile(file, 'utf8');
+  if (html.includes('/_vercel/insights/script.js')) continue;
+  if (!/<\/body>/i.test(html)) throw new Error('Missing body in ' + name);
+  await writeFile(file, html.replace(/<\/body>/i, body => pageViewAnalytics + body));
+}
