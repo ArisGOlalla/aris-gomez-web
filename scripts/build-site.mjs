@@ -653,8 +653,19 @@ catalog=catalog.replace('<details class="sugus-personajes">','<details class="su
  .replace('</body>',`<script>function showCharacters(){if(location.hash==='#personajes')document.getElementById('personajes').open=true}showCharacters();window.addEventListener('hashchange',showCharacters)</script></body>`);
 await writeFile(catalogPath,catalog);
 
-// Keep the primary navigation in Manrope after all page-specific layouts are generated.
+// Use the homepage's menu appearance consistently after generating every page.
 const primaryMenuSelector = 'nav:is([aria-label="Menú principal"],[aria-label="Navegación principal"])';
+const primaryMenuStyles = `
+body>header:has(> ${primaryMenuSelector}){background:#0b070f!important;border-bottom:1px solid #e7c58c40!important;padding:0!important;margin:0!important;position:static!important}
+${primaryMenuSelector}{box-sizing:border-box!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+${primaryMenuSelector}>ul{box-sizing:border-box!important;display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:center!important;list-style:none!important;padding:14px 12px!important;gap:2px clamp(14px,2.4vw,36px)!important;margin:0!important}
+${primaryMenuSelector}>ul>li{margin:0!important;padding:0!important;list-style:none!important}
+${primaryMenuSelector}>ul>li>a{display:block!important;padding:7px 0!important;margin:0!important;font:400 13px/1.7 Manrope,system-ui,sans-serif!important;letter-spacing:normal!important;text-transform:none!important;white-space:nowrap!important;color:#fff6e8!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;text-decoration:none!important}
+${primaryMenuSelector}>ul>li>a:is(:hover,[aria-current]){color:#e7c58c!important}
+${primaryMenuSelector}>ul>li>a[aria-current]{box-shadow:0 1px #e7c58c!important}
+${primaryMenuSelector}>details.mobile-nav{display:none!important}
+@media(max-width:700px){${primaryMenuSelector}>ul{padding:9px!important}${primaryMenuSelector}>ul>li>a{font-size:12px!important}}
+`;
 for (const entry of await readdir(output, { withFileTypes: true })) {
   if (!entry.isFile() || !entry.name.endsWith('.html')) continue;
   const file = path.join(output, entry.name);
@@ -662,7 +673,7 @@ for (const entry of await readdir(output, { withFileTypes: true })) {
   if (!/<nav\b[^>]*aria-label="(?:Menú|Navegación) principal"/.test(html)) continue;
   const hasManrope = /<link\b[^>]*fonts\.googleapis\.com\/css2?\?[^>]*family=Manrope\b/i.test(html);
   const font = hasManrope ? '' : '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap">\n';
-  const style = '<style id="primary-menu-font">' + primaryMenuSelector + ' a{font-family:Manrope,system-ui,sans-serif!important}</style>\n';
+  const style = '<style id="primary-menu-font">' + primaryMenuStyles + '</style>\n';
   if (!/<\/head>/i.test(html)) throw new Error('Missing head in ' + entry.name);
   await writeFile(file, html.replace(/<\/head>/i, (head) => font + style + head));
 }
