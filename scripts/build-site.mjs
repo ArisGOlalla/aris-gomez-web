@@ -198,7 +198,7 @@ function enhanceBiography(html) {
       <article class="ag-bio-path-item">
         <span class="ag-bio-number">01 / LITERATURA</span>
         <h3>La palabra escrita</h3>
-        <p>Aris Gómez Olalla, que publica también como Aris Gómez, es autora de <cite><a href="/aris-de-la-oscuridad-a-la-libertad.html">ARIS: De la oscuridad a la libertad</a></cite>, autobiografía narrada en tercera persona publicada por Círculo Rojo; <cite><a href="/la-vida-psicologica-es-un-sugus.html">La vida psicológica es un SUGUS</a></cite>, sobre las emociones; y <cite><a href="/el-poligamo.html">El polígamo</a></cite>, novela de secretos y suspense. En <cite><a href="/el-silencio-del-hombre.html">El silencio del hombre</a></cite>, ensayo testimonial, reflexiona en primera persona sobre el control, la trata y la recuperación de la propia libertad.</p>
+        <p>Aris Gómez Olalla, que publica también como Aris Gómez, es autora de <cite><a href="/aris-de-la-oscuridad-a-la-libertad.html">ARIS: De la oscuridad a la libertad</a></cite>, autobiografía narrada en tercera persona publicada por Círculo Rojo; <cite><a href="/la-vida-psicologica-es-un-sugus.html">La vida psicológica es un SUGUS</a></cite>, sobre las emociones; y <cite><a href="/el-poligamo.html">El polígamo</a></cite>, novela de secretos y suspense. En <cite><a href="/el-silencio-del-hombre.html">El silencio del hombre: La mente oculta del proxeneta</a></cite>, ensayo testimonial, reflexiona en primera persona sobre el control, la trata y la recuperación de la propia libertad.</p>
         <a href="/libros.html">Ver publicaciones <span aria-hidden="true">↗</span></a>
       </article>
       <article class="ag-bio-path-item">
@@ -627,6 +627,7 @@ for(const book of titles){
    const editions=[...original.matchAll(/<a class="button[^"]*" href="(https:\/\/www.amazon.es\/dp\/[^"]+)"[^>]*>([^<]+)<\/a>/g)];
    if(editions.length!==3)throw Error('Check editions for '+slug);
    purchase='<section id="comprar" class="editions"><h2>Comprar en Amazon</h2><p>Elige una edición para consultar su precio.</p><div class="choices">'+editions.map(([,url,label])=>'<a class="button" href="'+url+'">'+label.replace('Comprar ','').replace(/^t/,'T')+' ↗</a>').join('')+'</div></section>';
+   if(slug==='el-silencio-del-hombre') purchase=purchase.replace('</section>', '<p style="margin-top:24px">Otra opción de compra: <a href="https://www.thriftbooks.com/w/el-silencio-del-hombre-la-mente-oculta-del-proxeneta-spanish-edition_aris-gmez/61207981/">ThriftBooks (EE. UU.) · tapa blanda ↗</a>. Consulta disponibilidad y envío en la librería.</p></section>');
  }
  const hero=`<main id="contenido"><div class="trail"><a href="libros.html#${anchor}">← Todos los libros</a></div>
  <section class="feature" aria-labelledby="book-title">${img.replace('<img ','<img fetchpriority="high" ')}
