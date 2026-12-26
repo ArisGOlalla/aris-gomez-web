@@ -554,6 +554,16 @@ await build();
 // Share covers and purchase links with the catalogue.
 const catalogPath=path.join(output,'libros.html');
 let catalog=await readFile(catalogPath,'utf8');
+// Add the matching ISBN listings to the memoir's catalogue dialog and detail page.
+const memoirRetailers = [
+  ['www.casadellibro.com', 'Casa del Libro', 'https://www.casadellibro.com/libro-aris-de-la-oscuridad-a-la-libertad/9791370463540/18281699'],
+  ['www.agapea.com', 'Agapea', 'https://www.agapea.com/libros/ARIS-DE-LA-OSCURIDAD-A-LA-LIBERTAD-9791370463540-i.htm']
+];
+catalog = catalog.replace(/(<dialog\b[^>]*id="dialog-aris"[\s\S]*?<\/dialog>)/, dialog => {
+  const buttons = memoirRetailers.map(([,name,url]) => `<a class="btn btn-outline" href="${url}" target="_blank" rel="noopener noreferrer">${name}</a>`).join('');
+  return dialog.replace(/(<div class="buttons">[\s\S]*?)(<\/div>)/, (_match,start,end) => start + buttons + end)
+    .replace('FNAC y Buscalibre. La obra', 'FNAC, Buscalibre, Casa del Libro y Agapea. La obra');
+});
 const titles=[
  ['aris-de-la-oscuridad-a-la-libertad','memorias','ARIS','De la oscuridad a la libertad','Memorias · Círculo Rojo','206 páginas · Mayo de 2026','Una autobiografía narrada en tercera persona sobre el camino que recorrió Aris para recuperar la libertad de decidir.','sobre-aris','aris'],
  ['el-silencio-del-hombre','el-silencio-del-hombre','El silencio del hombre','La mente oculta del proxeneta','Ensayo testimonial','15 capítulos · 208 páginas en papel','Una puerta abierta no siempre es una salida. ¿Qué ocurre cuando quien dice cuidarte empieza a controlar cada uno de tus pasos?','sinopsis'],
@@ -612,7 +622,7 @@ for(const book of titles){
      .replace(/<h3>Mabel Lozano y sus libros[\s\S]*?<\/section>/,'<h3>La música del libro</h3><p>La canción <a href="musica.html#creditos-muso-guerrera">Guerrera</a>, con letra de Aris Gómez e interpretada por MK MAIK, acompaña la historia.</p></section>');
    buy='Elegir librería';
    const options=catalog.split('id="dialog-aris"')[1].split('</dialog>')[0];
-   const names={'www.fnac.es':'Fnac','www.elcorteingles.es':'El Corte Inglés','libros.cc':'Libros.cc','www.buscalibre.es':'Buscalibre','www.amazon.es':'Buscar en Amazon'};
+   const names={'www.fnac.es':'Fnac','www.elcorteingles.es':'El Corte Inglés','libros.cc':'Libros.cc','www.buscalibre.es':'Buscalibre','www.amazon.es':'Buscar en Amazon',...Object.fromEntries(memoirRetailers.map(([host,name])=>[host,name]))};
    const links=[...options.matchAll(/href="(https:[^"]+)"/g)].map(m=>m[1]);
    purchase='<section class="editions" id="comprar"><h2>Dónde comprar el libro</h2><p>Círculo Rojo · ISBN 979-13-7046-354-0</p><div class="choices">'+Object.entries(names).map(([host,name])=>{
     const url=links.find(u=>new URL(u).hostname===host);
